@@ -17,6 +17,7 @@ A shared planner for both parents: who has the kids, what's on the calendar, wha
 
 - **School days** have Drop-off, Pickup and After school. **No-school days** have Daytime. **Evening** and **Overnight** apply every day. Each block can be turned on or off in Setup.
 - A child who isn't in school always gets the no-school blocks.
+- Office days: Setup tracks who's usually in the office and on which days (Baba: Wednesday and Thursday to start). Today and Week show In office / Not in office for each day (weekends only when set), and any day can be switched.
 - No-school days come from Google Calendar: a "No school" event marks the day, and the mark goes away if the event does. The planner only reads Google Calendar; it never changes it. Days someone set by hand are left alone.
 - A weekly choice ("every Wednesday") applies from the chosen day forward and fills only days nobody has set. One-off choices are kept.
 

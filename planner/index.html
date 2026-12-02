@@ -413,6 +413,12 @@ body.kiosk main { max-width: none; padding-block: 16px; }
 .pchip .px { font-size: 1rem; line-height: 1; }
 .mealcell.away { background: var(--sunk); border-style: solid; border-color: transparent; }
 .mealcell.away .mn { font-weight: 500; font-style: italic; }
+.seg-ctl.office { align-items: stretch; }
+.seg-ctl.office .oname { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; font-weight: 700; font-size: .85rem; border-right: 1px solid var(--line); }
+.wtype { display: flex; flex-wrap: wrap; gap: 4px; }
+.opill { max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+.opill.on { background: color-mix(in srgb, var(--c) 18%, var(--surface)); border-color: transparent; color: var(--fg); }
+.officerow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 4px 0; }
 /* school day + meals */
 .daytype { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-bottom: 8px; }
 .hint { font-size: .8rem; color: var(--gap); font-weight: 600; }
@@ -535,6 +541,7 @@ function settings() {
     careBlocks: s.careBlocks || (s.blocks ? [...s.blocks, 'daytime'] : DEFAULT_SETTINGS.careBlocks),
     schoolDays: s.schoolDays || DEFAULT_SETTINGS.schoolDays,
     mealSlots: s.mealSlots || DEFAULT_SETTINGS.mealSlots,
+    office: s.office || ((s.people || []).some(p => p.id === 'p-dad') ? { 'p-dad': [3, 4] } : {}),
     weather: s.weather && s.weather.key ? s.weather : null,
   };
 }
@@ -906,6 +913,7 @@ function careRows(ds) {
   const typeRow = `<div class="daytype"><div class="seg-ctl" role="group" aria-label="School day or not">
       <button type="button" data-act="daytype" data-ds="${ds}" data-v="1" aria-pressed="${school}">School day</button>
       <button type="button" data-act="daytype" data-ds="${ds}" data-v="0" aria-pressed="${!school}">No school</button></div>
+      ${officeToggles(ds)}
       ${hint ? `<span class="hint">Your calendar says “${esc(hint)}”</span>` : S.care[ds] && S.care[ds].schoolNote && !school ? `<span class="small muted">From your calendar: ${esc(S.care[ds].schoolNote)}</span>` : ''}</div>`;
   return typeRow + kids.map(k => `<div class="kidrow"><div class="kidname"><span class="dot" style="--c:${colorVar(k.color)}"></span><span>${esc(k.name)}</span></div><div class="blocks">${
     blocksFor(k, ds).map(b => { const o = ownerOf(k.id, b.key, ds); const gap = !o.v || (o.v !== 'na' && !person(o.v));
@@ -955,7 +963,7 @@ function renderKitchen() {
       <div class="k-actions">${'wakeLock' in navigator ? `<button class="btn" data-act="kwake">${cookLock ? 'Screen stays on' : 'Keep screen on'}</button>` : ''}<a class="btn" href="#today">Exit</a></div>
     </header>
     <div class="k-grid">
-      <section class="k-card k-span"><h2>${isSchool(t) ? 'School day' : 'No school'} · who has the kids</h2>${kCare(t)}</section>
+      <section class="k-card k-span"><h2>${isSchool(t) ? 'School day' : 'No school'}${officePeople(t).map(p => ` · ${esc(p.name)} ${inOffice(p.id, t) ? 'in office' : 'not in office'}`).join('')} · who has the kids</h2>${kCare(t)}</section>
       <section class="k-card"><h2>Today</h2>${kEvents(t, 6)}</section>
       <section class="k-card"><h2>Dinner</h2>${d ? `<button class="k-dinner" ${d.recipeId && recipe(d.recipeId) ? `data-act="kcook" data-id="${esc(d.recipeId)}"` : 'disabled'}>${esc(d.name)}${d.recipeId && recipe(d.recipeId) && (recipe(d.recipeId).steps || []).length ? '<span class="k-sub">Tap to cook</span>' : ''}</button>` : '<p class="k-empty">Not planned yet.</p>'}
         ${due.length ? `<h2 style="margin-top:14px">To do today</h2><ul class="k-tasks">${due.slice(0, 5).map(x => `<li>${esc(x.title)}${x.due < t ? ' <span class="late">overdue</span>' : ''}${person(x.owner) ? ` <span class="k-sub">· ${esc(person(x.owner).name)}</span>` : ''}</li>`).join('')}</ul>` : ''}</section>
@@ -1145,7 +1153,7 @@ function renderWeek() {
     return `<section class="wday${ds === t ? ' is-today' : ''}${ds === S.wkDay ? ' sel' : ''}" aria-label="${esc(longDate(ds))}">
       <div class="wday-h"><span><span class="dn">${DOW[dowOf(ds)]}</span> <span class="dd">${esc(shortDate(ds))}</span></span>${gn ? `<span class="gapn">${gn} gap${gn === 1 ? '' : 's'}</span>` : ''}</div>
       ${wxLine(ds)}
-      ${settings().kids.length ? `<div class="wtype"><button class="pill${school ? ' on' : ''}${hint ? ' warn' : ''}" data-act="daytype" data-ds="${ds}" data-v="${school ? 0 : 1}" aria-label="${school ? 'School day' : 'No school'}. Tap to switch.">${school ? 'School day' : 'No school'}${hint ? ' ?' : ''}</button></div>` : ''}
+      ${settings().kids.length ? `<div class="wtype"><button class="pill${school ? ' on' : ''}${hint ? ' warn' : ''}" data-act="daytype" data-ds="${ds}" data-v="${school ? 0 : 1}" aria-label="${school ? 'School day' : 'No school'}. Tap to switch.">${school ? 'School day' : 'No school'}${hint ? ' ?' : ''}</button>${officePeople(ds).map(p => { const on = inOffice(p.id, ds); return `<button class="pill opill${on ? ' on' : ''}" style="--c:${colorVar(p.color)}" data-act="office" data-ds="${ds}" data-p="${esc(p.id)}" data-v="${on ? 0 : 1}" aria-label="${esc(p.name)} ${on ? 'in office' : 'not in office'}. Tap to switch.">${esc(p.name)}: ${on ? 'office' : 'not in office'}</button>`; }).join('')}</div>` : ''}
       ${settings().kids.length ? `<div class="wcare">${settings().kids.map(k => `<div class="wkid">${settings().kids.length > 1 ? `<span class="kn"><span class="dot" style="--c:${colorVar(k.color)}"></span>${esc(k.name)}</span>` : ''}<div class="strip">${
         blocksFor(k, ds).map(b => { const o = ownerOf(k.id, b.key, ds); const gap = !o.v || (o.v !== 'na' && !person(o.v));
           return `<button class="seg ${gap ? 'gap' : o.v === 'na' ? 'na' : ''}" style="--c:${ownerColor(o.v)}" data-act="care" data-kid="${esc(k.id)}" data-block="${b.key}" data-ds="${ds}" aria-label="${esc(b.label)}: ${esc(ownerLabel(gap ? '' : o.v))}"><span class="sl">${esc(b.label)}</span><span class="so">${esc(gap ? 'Nobody' : o.v === 'na' ? '—' : ownerLabel(o.v))}</span></button>`; }).join('')
@@ -1333,6 +1341,13 @@ function renderFamily() {
         return `<td><select id="pt-${esc(k.id)}-${b.key}-${d}" data-act="pat" data-kid="${esc(k.id)}" data-block="${b.key}" data-d="${d}" aria-label="${esc(b.label)} ${DOW_LONG[d]}">${ownerOpts(v)}</select></td>`; }).join('')}</tr>`).join('')}
       </tbody></table></div>`).join('') : '<p class="empty">Turn on at least one care block above.</p>'}`; }).join('')}
   </section>
+  <section class="panel" aria-labelledby="h-office">
+    <div class="panel-head"><h2 id="h-office">Office days</h2></div>
+    <p class="small muted" style="margin:0 0 8px">Track who's usually in the office. Switch any single day on Today or in the Week view.</p>
+    ${st.people.map(p => { const days = st.office[p.id]; const on = Array.isArray(days);
+      return `<div class="officerow"><label class="toggles"><span><input type="checkbox" id="of-on-${esc(p.id)}" data-act="oftrack" data-p="${esc(p.id)}" ${on ? 'checked' : ''}> ${esc(p.name)}</span></label>
+        ${on ? `<div class="daypick">${order.map(d => `<label><input type="checkbox" id="of-${esc(p.id)}-${d}" data-act="ofday" data-p="${esc(p.id)}" data-d="${d}" ${days.includes(d) ? 'checked' : ''}><span>${DOW[d]}</span></label>`).join('')}</div>` : ''}</div>`; }).join('')}
+  </section>
   <section class="panel" aria-labelledby="h-meals">
     <div class="panel-head"><h2 id="h-meals">Meals to plan</h2></div>
     <div class="toggles">${MEAL_SLOTS.map(s => `<label><input type="checkbox" id="ms-${s.key}" data-act="mslot" data-key="${s.key}" ${st.mealSlots.includes(s.key) ? 'checked' : ''}> ${esc(s.label)}</label>`).join('')}</div>
@@ -1492,6 +1507,23 @@ async function applyNoSchool() {
   } finally { nsBusy = false; }
 }
 // Marking a day here never changes anyone's Google Calendar.
+// Office days: who's in the office is tracked per person. A day follows that person's usual office
+// days unless someone switched it for that date (care/<date>.office[personId]).
+const officePeople = ds => Object.keys(settings().office || {}).map(person).filter(Boolean)
+  // weekends only show it when it's a usual office day or someone set that day
+  .filter(p => !ds || ![0, 6].includes(dowOf(ds)) || (settings().office[p.id] || []).includes(dowOf(ds)) || (S.care[ds] && S.care[ds].office && typeof S.care[ds].office[p.id] === 'boolean'));
+function inOffice(pid, ds) { const d = S.care[ds]; const m = d && d.office && typeof d.office[pid] === 'boolean' ? d.office[pid] : null; return m !== null ? m : (settings().office[pid] || []).includes(dowOf(ds)); }
+function setOffice(ds, pid, val) {
+  const cur = S.care[ds] ? JSON.parse(JSON.stringify(S.care[ds])) : { date: ds, v: {} };
+  cur.date = ds; cur.v = cur.v || {}; cur.office = { ...(cur.office || {}), [pid]: val };
+  return write(() => S.db.doc('care/' + ds).set(cur));
+}
+function officeToggles(ds) {
+  return officePeople(ds).map(p => { const on = inOffice(p.id, ds);
+    return `<div class="seg-ctl office" role="group" aria-label="${esc(p.name)}: in office or not"><span class="oname"><span class="dot" style="--c:${colorVar(p.color)}"></span>${esc(p.name)}</span>
+      <button type="button" data-act="office" data-ds="${ds}" data-p="${esc(p.id)}" data-v="1" aria-pressed="${on}">In office</button>
+      <button type="button" data-act="office" data-ds="${ds}" data-p="${esc(p.id)}" data-v="0" aria-pressed="${!on}">Not in office</button></div>`; }).join('');
+}
 async function setDayType(ds, school) {
   const cur = S.care[ds] ? JSON.parse(JSON.stringify(S.care[ds])) : { date: ds, v: {} };
   cur.date = ds; cur.v = cur.v || {}; cur.school = school; cur.schoolSrc = 'manual'; delete cur.schoolNote; delete cur.schoolBy;
@@ -2437,6 +2469,7 @@ document.addEventListener('click', async e => {
   if (a === 'wk') { const d = Number(t.dataset.d); S.weekStart = d ? addDays(S.weekStart, d) : mondayOf(todayStr()); S.wkDay = d && S.wkDay ? addDays(S.wkDay, d) : todayStr(); syncWatches(); syncNoSchoolWatches(); schedule(); return; }
   if (a === 'gconnect') { connectGoogle(); return; }
   if (a === 'gperm') { try { await S.perms.manage(); location.reload(); } catch { toast("Open this page's Permissions menu to turn Google Calendar back on."); } return; }
+  if (a === 'office') { if (guard()) await setOffice(t.dataset.ds, t.dataset.p, t.dataset.v === '1'); return; }
   if (a === 'daytype') { if (guard()) await setDayType(t.dataset.ds, t.dataset.v === '1'); return; }
   if (a === 'marknoschool') { if (!guard()) return; const days = t.dataset.days.split(','); for (const ds of days) await setDayType(ds, false); toast(`Marked ${days.length} day${days.length === 1 ? '' : 's'} as no school`); return; }
   if (a === 'meal') { if (guard()) mealSheet(t.dataset.ds, t.dataset.slot); return; }
@@ -2472,6 +2505,8 @@ document.addEventListener('change', async e => {
   if (a === 'gdone') { const done = t.checked; await write(() => S.db.doc('groceries/' + t.dataset.id).update({ done })); return; }
   if (a === 'tdone') { if (guard()) await completeTask(t.dataset.id, t.checked); return; }
   if (a === 'blk') { const st = JSON.parse(JSON.stringify(settings())); st.careBlocks = BLOCKS.map(b => b.key).filter(k => k === t.dataset.key ? t.checked : st.careBlocks.includes(k)); S.settings = st; schedule(); await saveSettings(st); return; }
+  if (a === 'oftrack') { const st = JSON.parse(JSON.stringify(settings())); if (t.checked) st.office[t.dataset.p] = st.office[t.dataset.p] || [3, 4]; else delete st.office[t.dataset.p]; S.settings = st; schedule(); await saveSettings(st); return; }
+  if (a === 'ofday') { const st = JSON.parse(JSON.stringify(settings())); const d = Number(t.dataset.d), cur = st.office[t.dataset.p] || []; st.office[t.dataset.p] = [0,1,2,3,4,5,6].filter(x => x === d ? t.checked : cur.includes(x)); S.settings = st; schedule(); await saveSettings(st); return; }
   if (a === 'mslot') { const st = JSON.parse(JSON.stringify(settings())); st.mealSlots = MEAL_SLOTS.map(b => b.key).filter(k => k === t.dataset.key ? t.checked : st.mealSlots.includes(k)); S.settings = st; schedule(); await saveSettings(st); return; }
   if (a === 'schoolday') { const st = JSON.parse(JSON.stringify(settings())); const d = Number(t.dataset.d); st.schoolDays = [0,1,2,3,4,5,6].filter(x => x === d ? t.checked : st.schoolDays.includes(x)); S.settings = st; schedule(); await saveSettings(st); return; }
   if (a === 'kidschool') { const st = JSON.parse(JSON.stringify(settings())); const k = st.kids.find(x => x.id === t.dataset.id); if (!k) return; k.school = t.checked; S.settings = st; schedule(); await saveSettings(st); return; }
