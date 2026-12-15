@@ -1226,7 +1226,7 @@ function kidLines(ds) {
   if (!kids.length) return `<p class="empty">Add your kids in <a href="#family">Setup</a> to track who has them.</p>`;
   return kids.map(k => { const open = S.openKid === k.id + '|' + ds;
     return `<div class="kidline-wrap"><button class="kidline${open ? ' open' : ''}" data-act="kidexp" data-k="${esc(k.id)}" data-ds="${ds}" aria-expanded="${open}"><span class="kname"><span class="dot" style="--c:${colorVar(k.color)}"></span>${esc(k.name)}</span><span class="ksum">${kidSummary(k, ds)}</span><span class="chev" aria-hidden="true">›</span></button>
-      ${open ? `<div class="kidedit">${kidBlocks(k, ds)}<button class="textlink" data-act="newtrip" data-ds="${ds}">✈ Add a trip or stay</button></div>` : ''}</div>`; }).join('');
+      ${open ? `<div class="kidedit">${kidBlocks(k, ds)}</div>` : ''}</div>`; }).join('');
 }
 function kidBlocks(k, ds) {
   return `<div class="blocks">${blocksFor(k, ds).map(b => { const o = ownerOf(k.id, b.key, ds); const gap = !isCovered(o.v);
