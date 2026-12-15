@@ -419,6 +419,57 @@ body.kiosk main { max-width: none; padding-block: 16px; }
 .opill { max-width: 100%; overflow-wrap: anywhere; text-align: left; }
 .opill.on { background: color-mix(in srgb, var(--c) 18%, var(--surface)); border-color: transparent; color: var(--fg); }
 .officerow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 4px 0; }
+/* phones: tabs along the bottom */
+@media (max-width: 760px) {
+  nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; margin: 0; background: var(--surface); border-top: 1px solid var(--line); justify-content: space-around; gap: 0;
+    padding: 0 max(4px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(4px, env(safe-area-inset-left, 0px)); box-shadow: 0 -2px 12px rgba(20, 35, 50, .06); }
+  nav.tabs a { flex: 1; text-align: center; padding: 12px 2px 12px; border-bottom: 0; border-top: 3px solid transparent; font-size: .9rem; }
+  nav.tabs a[aria-current="page"] { border-top-color: var(--accent); border-bottom-color: transparent; }
+  .top-inner { padding-block: 10px; }
+  main { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  body.kiosk nav.tabs { display: none; }
+}
+/* calm Today */
+.calm { display: grid; gap: 14px; max-width: 760px; width: 100%; margin: 0 auto; }
+.calm .dayhead { align-items: flex-start; }
+.calm .dayhead h2 { margin-bottom: 2px; }
+.wxmini { font-size: .92rem; color: var(--muted); }
+.wxmini b { color: var(--fg); }
+.kidline-wrap { border-top: 1px solid var(--line); }
+.kidline-wrap:first-of-type { border-top: 0; }
+.calm .wtype { padding: 0 0 8px; }
+.kidline { width: 100%; display: grid; grid-template-columns: 120px minmax(0, 1fr) 16px; gap: 10px; align-items: baseline; text-align: left; border: 0; background: transparent; padding: 11px 2px; font: inherit; color: var(--fg); }
+.kidline:hover { background: var(--sunk); border-radius: 8px; }
+.kname { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.ksum { min-width: 0; overflow-wrap: anywhere; line-height: 1.5; }
+.ksum .sep { color: var(--line); margin: 0 6px; }
+.ksum b { font-weight: 600; }
+.who { font-weight: 700; }
+.gapword { color: var(--gap); }
+.gapword b { color: var(--gap); }
+.tripword { font-weight: 600; color: var(--accent); }
+.chev { color: var(--muted); transition: transform .15s; justify-self: end; }
+.kidline.open .chev { transform: rotate(90deg); }
+.kidedit { padding: 2px 2px 12px; display: grid; gap: 8px; }
+.calmline { margin: 8px 0 0; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.calmline .kname { min-width: 112px; }
+.calm-tasks { margin-top: 8px; }
+.gapsfold { margin-top: 10px; }
+.gapsfold summary { cursor: pointer; list-style: none; }
+.gapsfold summary::-webkit-details-marker { display: none; }
+.gapsfold .gaplist { margin-top: 8px; }
+@media (max-width: 480px) { .kidline { grid-template-columns: minmax(0, 1fr) 16px; } .kidline .ksum { grid-column: 1 / 2; } .kidline .chev { grid-row: 1; grid-column: 2; } .calmline .kname { min-width: 0; } }
+/* trips */
+.tripbanner { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; width: 100%; text-align: left; border: 0; border-radius: 12px; padding: 12px 16px; background: var(--accent-soft); color: var(--fg); font: inherit; }
+.tripbanner.slim { padding: 6px 10px; margin-top: 4px; font-size: .9rem; }
+.tripbar { display: block; width: calc(100% - 12px); margin: 6px 6px 0; border: 0; text-align: left; font: inherit; font-size: .76rem; font-weight: 700; padding: 3px 8px; background: var(--accent); color: var(--accent-ink); border-radius: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tripbar.start { border-top-left-radius: 999px; border-bottom-left-radius: 999px; }
+.tripbar.end { border-top-right-radius: 999px; border-bottom-right-radius: 999px; }
+.qchip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.seg.tripseg { background: var(--accent-soft); border: 1px solid transparent; }
+.seg.tripseg .so { color: var(--fg); }
+.calm a, .panel-head a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.seg-ctl button[aria-pressed="true"] .muted { color: inherit; opacity: .8; }
 /* school day + meals */
 .daytype { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-bottom: 8px; }
 .hint { font-size: .8rem; color: var(--gap); font-weight: 600; }
@@ -457,8 +508,7 @@ table.pattern caption { text-align: left; font-size: .72rem; text-transform: upp
     <nav class="tabs" id="tabs" aria-label="Sections">
       <a href="#today" data-v="today">Today</a>
       <a href="#week" data-v="week">Week</a>
-      <a href="#groceries" data-v="groceries">Meals &amp; groceries</a>
-      <a href="#tasks" data-v="tasks">Tasks</a>
+      <a href="#meals" data-v="meals">Meals</a>
       <a href="#lists" data-v="lists">Lists</a>
       <a href="#family" data-v="family">Setup</a>
     </nav>
@@ -508,7 +558,7 @@ const S = {
   db: null, user: null, mcp: null, perms: null,
   dbReady: false, dbMissing: false, canWrite: true,
   settings: null, patterns: {}, care: {}, events: [], groceries: [], tasks: [], gmeta: {}, meals: {},
-  lists: [], pantry: [], pWhere: 'pantry', recipes: [], ra: null, boxFilter: 'all', boxQuery: '', boxTag: '', me: null, isOwner: false, memo: {}, wkDay: null, qa: null, dict: null, wx: {}, wxState: 'idle', wxErr: null, wxAt: 0, wxSearch: null, rules: {}, nsEvents: {}, careReady: false, mealWeek: null, sample: undefined, downloads: null, plan: null, restore: null,
+  trips: [], openKid: '', lists: [], pantry: [], pWhere: 'pantry', recipes: [], ra: null, boxFilter: 'all', boxQuery: '', boxTag: '', me: null, isOwner: false, memo: {}, wkDay: null, qa: null, dict: null, wx: {}, wxState: 'idle', wxErr: null, wxAt: 0, wxSearch: null, rules: {}, nsEvents: {}, careReady: false, mealWeek: null, sample: undefined, downloads: null, plan: null, restore: null,
   g: {},            // calendarId -> { events, err, at }
   gCals: null,      // list from list_calendars
   gState: 'idle',   // idle | off | ask | on | unavailable
@@ -558,6 +608,8 @@ function toast(msg) {
 
 // ---------- care logic ----------
 function ownerOf(kidId, block, ds) {
+  const tr = tripFor(kidId, ds, block);
+  if (tr) return { v: tr.with && person(tr.with) ? tr.with : 'trip', src: 'trip', trip: tr };
   const day = S.care[ds];
   const o = day && day.v && day.v[kidId] ? day.v[kidId][block] : undefined;
   if (typeof o === 'string') return { v: o, src: 'day' };
@@ -685,7 +737,7 @@ async function searchPlace(q) {
 // ---------- instant updates ----------
 // Every write updates what's on screen right away (and puts it back if the save fails),
 // instead of waiting for the store to echo the change.
-const LOCAL = { tasks: 'tasks', events: 'events', groceries: 'groceries', recipes: 'recipes', checklists: 'lists' };
+const LOCAL = { tasks: 'tasks', events: 'events', groceries: 'groceries', recipes: 'recipes', checklists: 'lists', trips: 'trips' };
 const LOCALMAP = { gmeta: 'gmeta', meals: 'meals', care: 'care' };
 function localGet(path) {
   const [c, id, extra] = String(path).split('/'); if (extra !== undefined || !id) return undefined;
@@ -743,7 +795,7 @@ function saveCache() {
       const t = todayStr(), lo = addDays(t, -14), hi = addDays(t, 60);
       const pick = m => Object.fromEntries(Object.entries(m || {}).filter(([d]) => d >= lo && d <= hi));
       localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), settings: S.settings, patterns: S.patterns, rules: S.rules, care: pick(S.care), meals: pick(S.meals),
-        events: S.events, tasks: S.tasks, groceries: S.groceries, recipes: S.recipes, lists: S.lists, pantry: S.pantry, memo: S.memo, gmeta: S.gmeta,
+        events: S.events, tasks: S.tasks, trips: S.trips, groceries: S.groceries, recipes: S.recipes, lists: S.lists, pantry: S.pantry, memo: S.memo, gmeta: S.gmeta,
         g: S.g, gCals: S.gCals, wx: S.wx, wxAt: S.wxAt }));
     } catch {}
   }, 1000);
@@ -752,7 +804,7 @@ function loadCache() {
   try {
     const c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
     if (!c || !c.settings || Date.now() - (c.at || 0) > 14 * 864e5) return false;
-    for (const k of ['settings', 'patterns', 'rules', 'care', 'meals', 'events', 'tasks', 'groceries', 'recipes', 'lists', 'pantry', 'memo', 'gmeta', 'g', 'gCals', 'wx', 'wxAt']) if (c[k] !== undefined && c[k] !== null) S[k] = c[k];
+    for (const k of ['settings', 'patterns', 'rules', 'care', 'meals', 'events', 'tasks', 'groceries', 'recipes', 'lists', 'trips', 'pantry', 'memo', 'gmeta', 'g', 'gCals', 'wx', 'wxAt']) if (c[k] !== undefined && c[k] !== null) S[k] = c[k];
     return true;
   } catch { return false; }
 }
@@ -814,10 +866,11 @@ function wireDictation(d) {
 const nextOnOrAfter = (start, dw) => addDays(start, (dw - dowOf(start) + 7) % 7);
 function ownerLabel(v) {
   if (v === 'na') return 'Not needed';
+  if (v === 'trip') return 'On a trip';
   if (!v) return 'Nobody yet';
   const p = person(v); return p ? p.name : 'Nobody yet';
 }
-function ownerColor(v) { const p = person(v); return p ? colorVar(p.color) : 'var(--o8)'; }
+function ownerColor(v) { if (v === 'trip') return 'var(--accent)'; const p = person(v); return p ? colorVar(p.color) : 'var(--o8)'; }
 // A day is a school day if marked so; otherwise it follows the usual school weekdays.
 function dayMark(ds) { const d = S.care[ds]; return d && typeof d.school === 'boolean' ? d.school : null; }
 function isSchool(ds) { const m = dayMark(ds); return m !== null ? m : settings().schoolDays.includes(dowOf(ds)); }
@@ -840,7 +893,7 @@ function gapsFrom(start, days) {
     const ds = addDays(start, i);
     for (const k of settings().kids) for (const b of blocksFor(k, ds)) {
       const o = ownerOf(k.id, b.key, ds);
-      if (!o.v || (o.v !== 'na' && !person(o.v))) out.push({ ds, kid: k, block: b });
+      if (!isCovered(o.v)) out.push({ ds, kid: k, block: b });
     }
   }
   return out;
@@ -916,7 +969,7 @@ function careRows(ds) {
       ${officeToggles(ds)}
       ${hint ? `<span class="hint">Your calendar says “${esc(hint)}”</span>` : S.care[ds] && S.care[ds].schoolNote && !school ? `<span class="small muted">From your calendar: ${esc(S.care[ds].schoolNote)}</span>` : ''}</div>`;
   return typeRow + kids.map(k => `<div class="kidrow"><div class="kidname"><span class="dot" style="--c:${colorVar(k.color)}"></span><span>${esc(k.name)}</span></div><div class="blocks">${
-    blocksFor(k, ds).map(b => { const o = ownerOf(k.id, b.key, ds); const gap = !o.v || (o.v !== 'na' && !person(o.v));
+    blocksFor(k, ds).map(b => { const o = ownerOf(k.id, b.key, ds); const gap = !isCovered(o.v);
       const cls = gap ? 'gap' : o.v === 'na' ? 'na' : '';
       return `<button class="block ${cls}" style="--c:${ownerColor(o.v)}" data-act="care" data-kid="${esc(k.id)}" data-block="${b.key}" data-ds="${ds}"><span class="bl">${esc(b.label)}${o.src === 'day' ? ' · changed' : ''}</span><span class="bo">${esc(ownerLabel(gap ? '' : o.v))}</span></button>`; }).join('')
   }</div></div>`).join('');
@@ -943,7 +996,7 @@ function kCare(ds, compact) {
   const kids = settings().kids;
   if (!kids.length) return '<p class="k-empty">Add your kids in Setup.</p>';
   return kids.map(k => `<div class="k-kid"><div class="k-kname"><span class="dot" style="--c:${colorVar(k.color)}"></span>${esc(k.name)}</div>
-    <div class="k-blocks">${compact && blocksFor(k, ds).every(b => ownerOf(k.id, b.key, ds).v === 'na') ? '<span class="k-empty">No care needed</span>' : ''}${blocksFor(k, ds).map(b => { const o = ownerOf(k.id, b.key, ds); const gap = !o.v || (o.v !== 'na' && !person(o.v));
+    <div class="k-blocks">${compact && blocksFor(k, ds).every(b => ownerOf(k.id, b.key, ds).v === 'na') ? '<span class="k-empty">No care needed</span>' : ''}${blocksFor(k, ds).map(b => { const o = ownerOf(k.id, b.key, ds); const gap = !isCovered(o.v);
       if (o.v === 'na' && compact) return '';
       return `<div class="k-block${gap ? ' gap' : o.v === 'na' ? ' na' : ''}" style="--c:${ownerColor(o.v)}"><span class="k-bl">${esc(b.label)}</span><span class="k-bo">${esc(gap ? 'Nobody yet' : ownerLabel(o.v))}</span></div>`; }).join('')}</div></div>`).join('');
 }
@@ -1072,56 +1125,176 @@ function addPantryNames(names, where) {
   return savePantry([...(S.pantry || []), ...add]);
 }
 
+// ---------- trips & stays ----------
+// One entry covers a stretch of time: a family trip (everyone away together) or a stay
+// (some kids with someone, e.g. a sleepover at the grandparents'). It fills every care block it covers.
+const PARTS = [{ key: 'morning', label: 'Morning' }, { key: 'day', label: 'Daytime' }, { key: 'afternoon', label: 'Afternoon' }, { key: 'evening', label: 'Evening' }, { key: 'night', label: 'Overnight' }];
+const BLOCK_PART = { dropoff: 0, daytime: 1, pickup: 2, after: 2, evening: 3, overnight: 4 };
+const partIdx = k => { const i = PARTS.findIndex(p => p.key === k); return i < 0 ? 0 : i; };
+const tripKids = tr => (tr.kids && tr.kids.length ? tr.kids : settings().kids.map(k => k.id));
+function tripFor(kidId, ds, block) {
+  for (const tr of S.trips || []) {
+    if (!tr.from || !tr.to || ds < tr.from || ds > tr.to || !tripKids(tr).includes(kidId)) continue;
+    if (block) {
+      const bp = BLOCK_PART[block] ?? 1;
+      if (ds === tr.from && bp < partIdx(tr.fromPart || 'morning')) continue;
+      if (ds === tr.to && bp > partIdx(tr.toPart || 'night')) continue;
+    }
+    return tr;
+  }
+  return null;
+}
+const tripsOn = ds => (S.trips || []).filter(tr => tr.from && tr.to && ds >= tr.from && ds <= tr.to).sort((a, b) => a.from.localeCompare(b.from));
+const tripName = tr => tr.name || (tr.with && person(tr.with) ? `With ${person(tr.with).name}` : 'Trip');
+const isCovered = v => v === 'na' || v === 'trip' || !!person(v);
+function tripWhen(tr) {
+  const p = (d, part, edge) => `${DOW[dowOf(d)]} ${shortDate(d)}${part && part !== edge ? ` ${PARTS[partIdx(part)].label.toLowerCase()}` : ''}`;
+  return tr.from === tr.to ? `${p(tr.from)}` : `${p(tr.from, tr.fromPart, 'morning')} → ${p(tr.to, tr.toPart, 'night')}`;
+}
+function tripSheet(tr, ds) {
+  const isNew = !tr;
+  const st = settings();
+  const x = tr ? { ...tr } : { id: uid(), name: '', kids: [], with: '', from: ds || todayStr(), fromPart: 'morning', to: ds || todayStr(), toPart: 'night' };
+  const allKids = !x.kids || !x.kids.length;
+  const partOpts = v => PARTS.map(p => `<option value="${p.key}" ${v === p.key ? 'selected' : ''}>${p.label}</option>`).join('');
+  openSheet(`
+    <h3>${isNew ? 'Add a trip or stay' : 'Edit trip'}</h3>
+    ${isNew ? `<div class="qchips"><button type="button" class="qchip" data-x="preset" data-p="trip">✈ Family trip</button><button type="button" class="qchip" data-x="preset" data-p="sleep">🌙 Sleepover</button><button type="button" class="qchip" data-x="preset" data-p="day">☀ Day with someone</button></div>` : ''}
+    <form id="tripform" class="opts" style="gap:12px">
+      <label class="field"><span>Name</span><input type="text" id="tr-name" value="${esc(x.name || '')}" placeholder="Visiting Mama's parents, sleepover at Aya's…"></label>
+      <label class="field"><span>Who are the kids with?</span><select id="tr-with"><option value="">All of us (family trip)</option>${st.people.map(p => `<option value="${esc(p.id)}" ${x.with === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></label>
+      ${st.kids.length > 1 ? `<div class="field"><span>Kids</span><div class="daypick">${st.kids.map(k => `<label><input type="checkbox" name="tr-kid" value="${esc(k.id)}" ${allKids || x.kids.includes(k.id) ? 'checked' : ''}><span>${esc(k.name)}</span></label>`).join('')}</div></div>` : ''}
+      <div class="fieldrow"><label class="field"><span>From</span><input type="date" id="tr-from" value="${esc(x.from)}" required></label><label class="field"><span>Starting</span><select id="tr-fromp">${partOpts(x.fromPart || 'morning')}</select></label></div>
+      <div class="fieldrow"><label class="field"><span>To</span><input type="date" id="tr-to" value="${esc(x.to)}" required></label><label class="field"><span>Through</span><select id="tr-top">${partOpts(x.toPart || 'night')}</select></label></div>
+      <p class="gnote" style="margin:0">Every care block in this stretch is filled in for the kids you picked. Change the dates here to change it.</p>
+      <div class="actions">
+        ${!isNew ? '<button type="button" class="btn danger left" data-x="del">Delete</button>' : ''}
+        <button type="button" class="btn" data-act="close">Cancel</button>
+        <button type="submit" class="btn primary">${isNew ? 'Add' : 'Save'}</button>
+      </div>
+    </form>`, sh => {
+    const q = s => sh.querySelector(s);
+    sh.addEventListener('click', async e => {
+      const b = e.target.closest('[data-x]'); if (!b) return;
+      if (b.dataset.x === 'preset') {
+        const p = b.dataset.p, from = q('#tr-from').value || todayStr();
+        if (p === 'trip') { q('#tr-with').value = ''; q('#tr-fromp').value = 'morning'; q('#tr-top').value = 'night'; if (q('#tr-to').value <= from) q('#tr-to').value = addDays(from, 2); q('#tr-name').focus(); }
+        if (p === 'sleep') { q('#tr-fromp').value = 'evening'; q('#tr-to').value = addDays(from, 1); q('#tr-top').value = 'morning'; const gp = st.people.find(x => !NOT_HOSTS.test(x.name.trim())); if (gp && !q('#tr-with').value) q('#tr-with').value = gp.id; }
+        if (p === 'day') { q('#tr-fromp').value = 'morning'; q('#tr-to').value = from; q('#tr-top').value = 'afternoon'; const gp = st.people.find(x => !NOT_HOSTS.test(x.name.trim())); if (gp && !q('#tr-with').value) q('#tr-with').value = gp.id; }
+        sh.querySelectorAll('[data-x="preset"]').forEach(c => c.classList.toggle('on', c === b));
+      }
+      if (b.dataset.x === 'del') { if (b.dataset.sure) { closeSheet(); await write(() => S.db.doc('trips/' + x.id).delete(), 'Trip deleted'); } else { b.dataset.sure = '1'; b.textContent = 'Tap again to delete'; } }
+    });
+    q('#tripform').addEventListener('submit', async e => {
+      e.preventDefault();
+      let from = q('#tr-from').value, to = q('#tr-to').value; if (!from || !to) return;
+      if (to < from) [from, to] = [to, from];
+      const kidBoxes = [...sh.querySelectorAll('input[name="tr-kid"]')];
+      const kids = kidBoxes.length && kidBoxes.some(i => !i.checked) ? kidBoxes.filter(i => i.checked).map(i => i.value) : [];
+      if (kidBoxes.length && !kids.length && kidBoxes.every(i => !i.checked)) { toast('Pick at least one child'); return; }
+      const next = { name: q('#tr-name').value.trim(), with: q('#tr-with').value, kids, from, to, fromPart: q('#tr-fromp').value, toPart: q('#tr-top').value, createdAt: x.createdAt || Date.now() };
+      closeSheet();
+      await write(() => S.db.doc('trips/' + x.id).set(next), isNew ? `Added ${tripName(next)}` : 'Saved');
+    });
+  });
+}
+
+// ---------- calm Today ----------
+// One line per child: who has them, merged where the same person has several blocks in a row.
+function kidSummary(k, ds) {
+  const tr = tripFor(k.id, ds);
+  const blocks = blocksFor(k, ds).map(b => ({ b, o: ownerOf(k.id, b.key, ds) }));
+  if (tr && blocks.every(x => x.o.src === 'trip')) return `<span class="tripword">✈ ${esc(tripName(tr))}</span>`;
+  const parts = []; let cur = null;
+  for (const { b, o } of blocks) {
+    if (o.v === 'na') { cur = null; continue; }
+    const covered = isCovered(o.v);
+    const who = !covered ? 'nobody yet' : o.v === 'trip' ? (o.trip ? tripName(o.trip) : 'Trip') : ownerLabel(o.v);
+    if (cur && cur.who === who && cur.covered === covered) cur.labels.push(b.label);
+    else { cur = { who, covered, labels: [b.label], c: ownerColor(o.v) }; parts.push(cur); }
+  }
+  if (!parts.length) return '<span class="muted">No care needed</span>';
+  if (parts.length === 1 && parts[0].covered) return `<span class="who" style="--c:${parts[0].c}">${esc(parts[0].who)}</span> <span class="muted">all day</span>`;
+  return parts.map(p => `<span class="${p.covered ? '' : 'gapword'}">${esc(p.labels.join(', '))}: <b>${esc(p.who)}</b></span>`).join('<span class="sep">·</span>');
+}
+function dayPills(ds) {
+  const school = isSchool(ds), hint = calNoSchool(ds);
+  return `<div class="wtype">${settings().kids.length ? `<button class="pill${school ? ' on' : ''}${hint ? ' warn' : ''}" data-act="daytype" data-ds="${ds}" data-v="${school ? 0 : 1}" aria-label="${school ? 'School day' : 'No school'}. Tap to switch.">${school ? 'School day' : 'No school'}${hint ? ' ?' : ''}</button>` : ''}${officePeople(ds).map(p => { const on = inOffice(p.id, ds); return `<button class="pill opill${on ? ' on' : ''}" style="--c:${colorVar(p.color)}" data-act="office" data-ds="${ds}" data-p="${esc(p.id)}" data-v="${on ? 0 : 1}" aria-label="${esc(p.name)} ${on ? 'in office' : 'not in office'}. Tap to switch.">${esc(p.name)}: ${on ? 'office' : 'not in office'}</button>`; }).join('')}</div>`;
+}
+function kidLines(ds) {
+  const kids = settings().kids;
+  if (!kids.length) return `<p class="empty">Add your kids in <a href="#family">Setup</a> to track who has them.</p>`;
+  return kids.map(k => { const open = S.openKid === k.id + '|' + ds;
+    return `<div class="kidline-wrap"><button class="kidline${open ? ' open' : ''}" data-act="kidexp" data-k="${esc(k.id)}" data-ds="${ds}" aria-expanded="${open}"><span class="kname"><span class="dot" style="--c:${colorVar(k.color)}"></span>${esc(k.name)}</span><span class="ksum">${kidSummary(k, ds)}</span><span class="chev" aria-hidden="true">›</span></button>
+      ${open ? `<div class="kidedit">${kidBlocks(k, ds)}<button class="textlink" data-act="newtrip" data-ds="${ds}">✈ Add a trip or stay</button></div>` : ''}</div>`; }).join('');
+}
+function kidBlocks(k, ds) {
+  return `<div class="blocks">${blocksFor(k, ds).map(b => { const o = ownerOf(k.id, b.key, ds); const gap = !isCovered(o.v);
+    const cls = gap ? 'gap' : o.v === 'na' ? 'na' : '';
+    return `<button class="block ${cls}" style="--c:${ownerColor(o.v)}" data-act="care" data-kid="${esc(k.id)}" data-block="${b.key}" data-ds="${ds}"><span class="bl">${esc(b.label)}${o.src === 'day' ? ' · changed' : o.src === 'trip' ? ' · trip' : ''}</span><span class="bo">${esc(gap ? 'Nobody yet' : o.v === 'trip' ? tripName(o.trip) : ownerLabel(o.v))}</span></button>`; }).join('')}</div>`;
+}
+function tripBanner(ds) {
+  const trs = tripsOn(ds); if (!trs.length) return '';
+  return trs.map(tr => `<button class="tripbanner" data-act="trip" data-id="${esc(tr.id)}"><span>✈ <b>${esc(tripName(tr))}</b></span><span class="small">${esc(tripWhen(tr))}</span></button>`).join('');
+}
+function wxMini(ds) {
+  const w = wxDay(ds);
+  if (w && w.day) return `<span class="wxmini" title="${esc(w.day.phrase || '')}">${wxIcon(w.day.icon)} <b class="tnum">${esc(w.day.temperature)}°</b>/${esc(w.night.temperature)}°${rainPct(w) >= 30 ? ` · ${rainPct(w)}% rain` : ''}</span>`;
+  if (S.mcp && S.wxState === 'ask' && settings().weather) return `<button class="textlink" data-act="wxconnect">Show weather</button>`;
+  return '';
+}
 function renderToday() {
   const t = todayStr(), tm = addDays(t, 1);
-  const thisWk = mondayOf(t);
   const items = itemsOn(t).map(i => ({ ...i, ds: t }));
-  const tItems = itemsOn(tm).map(i => ({ ...i, ds: tm }));
-  const dueTasks = S.tasks.filter(x => !x.done && x.due && x.due <= tm).sort((a, b) => a.due.localeCompare(b.due));
-  const openG = S.groceries.filter(g => !g.done).length;
-  const hasPattern = Object.keys(S.patterns || {}).length > 0 || Object.keys(S.rules || {}).length > 0;
-  return `
-  <div class="dayhead"><h2>${esc(longDate(t))}</h2><span class="muted">Here's what's happening today.</span><span class="dh-actions">${S.sample ? '<button class="btn primary" data-act="quickadd">✦ Quick add</button>' : ''}<a class="btn" href="#kitchen">Kitchen display</a></span></div>
+  const tItems = itemsOn(tm);
+  const due = S.tasks.filter(x => !x.done && x.due && x.due <= t).sort((a, b) => a.due.localeCompare(b.due));
+  const dinner = mealAt(t, 'dinner');
+  const gaps = weekGaps(mondayOf(t));
+  return `<div class="calm">
+  <div class="dayhead"><div><h2>${esc(longDate(t))}</h2>${wxMini(t)}</div><span class="dh-actions">${S.sample ? '<button class="btn primary" data-act="quickadd">✦ Quick add</button>' : ''}</span></div>
   ${gBlock()}
   ${noSchoolBanner(t, 14)}
-  <div class="today-grid">
-    <div class="stack">
-      <section class="panel" aria-labelledby="h-care">
-        <div class="panel-head"><h2 id="h-care">Who has the kids today</h2><span class="small muted">Tap a block to change it</span></div>
-        ${careRows(t)}
-      </section>
-      <section class="panel" aria-labelledby="h-cal">
-        <div class="panel-head"><h2 id="h-cal">Today's calendar</h2><button class="btn" data-act="newev" data-ds="${t}">Add event</button></div>
-        <div class="evlist">${items.length ? items.map(i => evItem(i)).join('') : '<p class="empty">Nothing on the calendar today.</p>'}</div>
-      </section>
-      <section class="panel" aria-labelledby="h-tom">
-        <div class="panel-head"><h2 id="h-tom">Tomorrow · ${esc(longDate(tm))}</h2></div>
-        ${settings().kids.length ? careRows(tm) : ''}
-        <div class="evlist" style="margin-top:8px">${tItems.length ? tItems.map(i => evItem(i)).join('') : '<p class="empty">Nothing on the calendar tomorrow.</p>'}</div>
-      </section>
-    </div>
-    <div class="stack">
-      ${weatherPanel(t)}
-      <section class="panel" aria-labelledby="h-gaps">
-        <div class="panel-head"><h2 id="h-gaps">Care gaps</h2></div>
-        ${!settings().kids.length ? '<p class="empty">No kids added yet.</p>' : [[thisWk, 'This week'], [addDays(thisWk, 7), 'Next week']].map(([ws, label]) => {
-          const g = weekGaps(ws);
-          const byDay = {}; g.forEach(x => { (byDay[x.ds] = byDay[x.ds] || []).push(x); });
-          return `<div class="gapweek"><div class="gapweek-h"><h3 class="eyebrow">${label} · ${esc(shortDate(ws))}–${esc(shortDate(addDays(ws, 6)))}</h3>${g.length ? `<span class="chip" style="--c:var(--gap)">${g.length} open</span>` : '<span class="allgood small">All covered</span>'}</div>
-          ${g.length ? `<div class="gaplist">${Object.entries(byDay).map(([ds, xs]) => `<div class="gapday"><b>${esc(DOW[dowOf(ds)])} ${esc(shortDate(ds))}</b><span class="gapbtns">${xs.map(x => `<button class="gapitem" data-act="care" data-kid="${esc(x.kid.id)}" data-block="${x.block.key}" data-ds="${ds}">${settings().kids.length > 1 ? `${esc(x.kid.name)} · ` : ''}${esc(x.block.label)}</button>`).join('')}</span></div>`).join('')}</div>` : ''}</div>`;
-        }).join('')}
-        ${!hasPattern && settings().kids.length ? `<p class="small muted" style="margin:8px 0 0">Set who usually covers each day in <a href="#family">Setup</a> and most gaps fill in on their own.</p>` : ''}
-      </section>
-      <section class="panel" aria-labelledby="h-tasks">
-        <div class="panel-head"><h2 id="h-tasks">Due today and tomorrow</h2><a href="#tasks" class="small">All tasks</a></div>
-        ${dueTasks.length ? `<ul class="checklist">${dueTasks.map(taskLi).join('')}</ul>` : '<p class="empty">Nothing due.</p>'}
-      </section>
-      <section class="panel" aria-labelledby="h-groc">
-        <div class="panel-head"><h2 id="h-groc">Food</h2><a href="#groceries" class="small">Meals &amp; groceries</a></div>
-        ${settings().mealSlots.includes('dinner') ? `<p style="margin:0 0 6px"><span class="eyebrow">Dinner tonight</span><br>${mealAt(t, 'dinner') ? `<button class="linkish" data-act="meal" data-ds="${t}" data-slot="dinner">${esc(mealAt(t, 'dinner').name)}</button>` : '<span class="muted">Not planned yet</span>'}</p>` : ''}
-        <p class="empty" style="padding:0">${openG ? `${openG} item${openG === 1 ? '' : 's'} on the grocery list.` : 'The grocery list is empty.'}</p>
-      </section>
-    </div>
+  ${tripBanner(t)}
+  <section class="panel" aria-label="Who has the kids today">
+    ${dayPills(t)}
+    ${kidLines(t)}
+  </section>
+  <section class="panel" aria-labelledby="h-cal">
+    <div class="panel-head"><h2 id="h-cal">Today</h2><button class="btn small" data-act="newev" data-ds="${t}">+ Event</button></div>
+    <div class="evlist">${items.length ? items.map(i => evItem(i)).join('') : '<p class="empty">Nothing on the calendar.</p>'}</div>
+    ${dinner ? `<p class="calmline"><span class="eyebrow">Dinner</span> <button class="linkish" data-act="meal" data-ds="${t}" data-slot="dinner">${esc(dinner.name)}</button></p>` : ''}
+    ${due.length ? `<ul class="checklist calm-tasks">${due.map(taskLi).join('')}</ul>` : ''}
+  </section>
+  <section class="panel" aria-labelledby="h-tom">
+    <div class="panel-head"><h2 id="h-tom">Tomorrow · ${esc(DOW_LONG[dowOf(tm)])}</h2><a class="small" href="#week">Week ›</a></div>
+    ${tripBanner(tm).replace(/tripbanner/g, 'tripbanner slim')}
+    ${settings().kids.map(k => `<p class="calmline"><span class="kname"><span class="dot" style="--c:${colorVar(k.color)}"></span>${esc(k.name)}</span> <span class="ksum">${kidSummary(k, tm)}</span></p>`).join('')}
+    <p class="calmline muted">${tItems.length ? `${tItems.length} event${tItems.length === 1 ? '' : 's'}: ${esc(tItems.slice(0, 3).map(i => i.title).join(', '))}${tItems.length > 3 ? '…' : ''}` : 'Nothing on the calendar.'}</p>
+    ${gaps.length ? `<details class="gapsfold"><summary><span class="chip" style="--c:var(--gap)">${gaps.length} care gap${gaps.length === 1 ? '' : 's'} this week</span></summary>
+      <div class="gaplist">${Object.entries(gaps.reduce((m, x) => { (m[x.ds] = m[x.ds] || []).push(x); return m; }, {})).map(([ds, xs]) => `<div class="gapday"><b>${esc(DOW[dowOf(ds)])} ${esc(shortDate(ds))}</b><span class="gapbtns">${xs.map(x => `<button class="gapitem" data-act="care" data-kid="${esc(x.kid.id)}" data-block="${x.block.key}" data-ds="${ds}">${settings().kids.length > 1 ? `${esc(x.kid.name)} · ` : ''}${esc(x.block.label)}</button>`).join('')}</span></div>`).join('')}</div></details>` : ''}
+  </section>
+  </div>`;
+}
+
+// ---------- Lists: tasks and checklists ----------
+function renderListsPage() {
+  return renderTasks() + renderLists();
+}
+
+// ---------- Meals: a light weekly plan plus meal ideas ----------
+function renderMeals() {
+  const ws = S.mealWeek, days = [...Array(7)].map((_, i) => addDays(ws, i)), t = todayStr();
+  return `<div class="two">
+  <section class="panel" aria-labelledby="h-m">
+    <div class="panel-head"><h2 id="h-m">Meals · ${esc(shortDate(ws))} – ${esc(shortDate(addDays(ws, 6)))}</h2>
+      <span class="weekbar"><button class="iconbtn" data-act="mwk" data-d="-7" aria-label="Previous week">‹</button><button class="btn" data-act="mwk" data-d="0">This week</button><button class="iconbtn" data-act="mwk" data-d="7" aria-label="Next week">›</button></span></div>
+    <div class="mealgrid">${days.map(ds => `<div class="mealday${ds === t ? ' is-today' : ''}"><div class="md-h"><b>${DOW[dowOf(ds)]}</b> <span class="muted">${esc(shortDate(ds))}</span>${busyNote(ds) ? `<span class="busy">${esc(busyNote(ds))}</span>` : ''}</div>
+      <div class="md-slots">${(() => { const ds2 = daySlots(ds); const more = ds2.length < MEAL_SLOTS.length;
+        return ds2.map(s => { const m = mealAt(ds, s.key);
+          return `<button class="mealcell${m ? '' : ' empty'}${m && m.kind ? ' away' : ''}" data-act="meal" data-ds="${ds}" data-slot="${s.key}">${ds2.length > 1 || s.key !== 'dinner' ? `<span class="sl">${esc(s.label)}</span>` : ''}<span class="mn">${m ? esc(m.name) : '+ Add'}</span></button>`; }).join('')
+          + (more ? `<button class="mealmore" data-act="mextra" data-ds="${ds}" aria-label="Add another meal on ${esc(longDate(ds))}">+ Meal</button>` : ''); })()}</div></div>`).join('')}</div>
+  </section>
+  ${renderIdeas()}
   </div>`;
 }
 
@@ -1135,6 +1308,7 @@ function renderWeek() {
   <div class="weekbar">
     <h2>${esc(shortDate(ws))} – ${esc(shortDate(we))}</h2>
     ${S.sample ? '<button class="btn primary" data-act="quickadd">✦ Quick add</button>' : ''}
+    <button class="btn" data-act="newtrip" data-ds="${S.wkDay || ws}">✈ Trip</button>
     ${gapCount ? `<span class="chip" style="--c:var(--gap)">${gapCount} care gap${gapCount === 1 ? '' : 's'}</span>` : ''}
     <button class="iconbtn" data-act="wk" data-d="-7" aria-label="Previous week">‹</button>
     <button class="btn" data-act="wk" data-d="0">This week</button>
@@ -1153,10 +1327,12 @@ function renderWeek() {
     return `<section class="wday${ds === t ? ' is-today' : ''}${ds === S.wkDay ? ' sel' : ''}" aria-label="${esc(longDate(ds))}">
       <div class="wday-h"><span><span class="dn">${DOW[dowOf(ds)]}</span> <span class="dd">${esc(shortDate(ds))}</span></span>${gn ? `<span class="gapn">${gn} gap${gn === 1 ? '' : 's'}</span>` : ''}</div>
       ${wxLine(ds)}
-      ${settings().kids.length ? `<div class="wtype"><button class="pill${school ? ' on' : ''}${hint ? ' warn' : ''}" data-act="daytype" data-ds="${ds}" data-v="${school ? 0 : 1}" aria-label="${school ? 'School day' : 'No school'}. Tap to switch.">${school ? 'School day' : 'No school'}${hint ? ' ?' : ''}</button>${officePeople(ds).map(p => { const on = inOffice(p.id, ds); return `<button class="pill opill${on ? ' on' : ''}" style="--c:${colorVar(p.color)}" data-act="office" data-ds="${ds}" data-p="${esc(p.id)}" data-v="${on ? 0 : 1}" aria-label="${esc(p.name)} ${on ? 'in office' : 'not in office'}. Tap to switch.">${esc(p.name)}: ${on ? 'office' : 'not in office'}</button>`; }).join('')}</div>` : ''}
-      ${settings().kids.length ? `<div class="wcare">${settings().kids.map(k => `<div class="wkid">${settings().kids.length > 1 ? `<span class="kn"><span class="dot" style="--c:${colorVar(k.color)}"></span>${esc(k.name)}</span>` : ''}<div class="strip">${
-        blocksFor(k, ds).map(b => { const o = ownerOf(k.id, b.key, ds); const gap = !o.v || (o.v !== 'na' && !person(o.v));
-          return `<button class="seg ${gap ? 'gap' : o.v === 'na' ? 'na' : ''}" style="--c:${ownerColor(o.v)}" data-act="care" data-kid="${esc(k.id)}" data-block="${b.key}" data-ds="${ds}" aria-label="${esc(b.label)}: ${esc(ownerLabel(gap ? '' : o.v))}"><span class="sl">${esc(b.label)}</span><span class="so">${esc(gap ? 'Nobody' : o.v === 'na' ? '—' : ownerLabel(o.v))}</span></button>`; }).join('')
+      ${tripsOn(ds).map(tr => `<button class="tripbar${tr.from === ds ? ' start' : ''}${tr.to === ds ? ' end' : ''}" data-act="trip" data-id="${esc(tr.id)}" title="${esc(tripName(tr))} · ${esc(tripWhen(tr))}">✈ ${esc(tripName(tr))}</button>`).join('')}
+      ${settings().kids.length && !tripsOn(ds).some(tr => !tr.with && tripKids(tr).length === settings().kids.length && tr.from < ds && tr.to > ds) ? `<div class="wtype"><button class="pill${school ? ' on' : ''}${hint ? ' warn' : ''}" data-act="daytype" data-ds="${ds}" data-v="${school ? 0 : 1}" aria-label="${school ? 'School day' : 'No school'}. Tap to switch.">${school ? 'School day' : 'No school'}${hint ? ' ?' : ''}</button>${officePeople(ds).map(p => { const on = inOffice(p.id, ds); return `<button class="pill opill${on ? ' on' : ''}" style="--c:${colorVar(p.color)}" data-act="office" data-ds="${ds}" data-p="${esc(p.id)}" data-v="${on ? 0 : 1}" aria-label="${esc(p.name)} ${on ? 'in office' : 'not in office'}. Tap to switch.">${esc(p.name)}: ${on ? 'office' : 'not in office'}</button>`; }).join('')}</div>` : ''}
+      ${settings().kids.length ? `<div class="wcare">${settings().kids.map(k => `<div class="wkid">${settings().kids.length > 1 ? `<span class="kn"><span class="dot" style="--c:${colorVar(k.color)}"></span>${esc(k.name)}</span>` : ''}<div class="strip">${ (() => { const tr = tripFor(k.id, ds); const bl = blocksFor(k, ds);
+          return tr && bl.length && bl.every(b => ownerOf(k.id, b.key, ds).src === 'trip') ? `<button class="seg tripseg" data-act="trip" data-id="${esc(tr.id)}"><span class="so">${tr.with && person(tr.with) ? `With ${esc(person(tr.with).name)}` : 'On the trip'}</span></button>` : ''; })() || 
+        blocksFor(k, ds).map(b => { const o = ownerOf(k.id, b.key, ds); const gap = !isCovered(o.v);
+          return `<button class="seg ${gap ? 'gap' : o.v === 'na' ? 'na' : ''}" style="--c:${ownerColor(o.v)}" data-act="care" data-kid="${esc(k.id)}" data-block="${b.key}" data-ds="${ds}" aria-label="${esc(b.label)}: ${esc(ownerLabel(gap ? '' : o.v))}"><span class="sl">${esc(b.label)}</span><span class="so">${esc(gap ? 'Nobody' : o.v === 'na' ? '—' : o.v === 'trip' ? tripName(o.trip) : ownerLabel(o.v))}</span></button>`; }).join('')
       }</div></div>`).join('')}</div>` : ''}
       <div class="wev">${its.map(i => evItem(i, true)).join('')}</div>
       ${(() => { const due = tasksDue(ds); const late = ds === t ? S.tasks.filter(x => !x.done && x.due && x.due < t) : [];
@@ -1359,13 +1535,9 @@ function renderFamily() {
       ${S.gState === 'on' ? `
         <p class="small muted" style="margin:0 0 8px">Pick the calendars to show. This choice is saved on this device only, since each parent sees their own Google account.</p>
         <div class="callist"><label><input type="checkbox" id="cal-primary" data-act="cal" data-id="primary" ${S.selCals.includes('primary') ? 'checked' : ''}> <span class="src" style="--c:${calColor('primary')}"><i></i></span>My main calendar</label>${S.gCals ? S.gCals.map(c => `<label><input type="checkbox" id="cal-${esc(c.id)}" data-act="cal" data-id="${esc(c.id)}" ${S.selCals.includes(c.id) ? 'checked' : ''}> <span class="src" style="--c:${calColor(c.id)}"><i></i></span>${esc(c.summary || c.id)}</label>`).join('') : '<p class="empty">Loading calendars…</p>'}</div>
-        <p class="gnote" style="margin-top:10px">Google Tasks don't come through: the Google Calendar connection only sees calendar events. Keep family to-dos in <a href="#tasks">Tasks</a> so both of you can see them.</p>` : ''}
+        <p class="gnote" style="margin-top:10px">Google Tasks don't come through: the Google Calendar connection only sees calendar events. Keep family to-dos in <a href="#lists">Lists</a> so both of you can see them.</p>` : ''}
     </section>
-    <section class="panel" aria-labelledby="h-st">
-      <div class="panel-head"><h2 id="h-st">Grocery stores</h2></div>
-      ${st.stores.map((s, i) => `<div class="rowedit"><input type="text" id="sn-${i}" value="${esc(s)}" data-act="srename" data-i="${i}" aria-label="Store name"><button class="xbtn" data-act="srm" data-i="${i}" aria-label="Remove ${esc(s)}">×</button></div>`).join('')}
-      <form class="addrow" data-add="stores" style="margin-top:8px"><input type="text" id="add-stores" placeholder="Store name" aria-label="Store name" required><button class="btn" type="submit">Add store</button></form>
-    </section>
+
   </div>
   <section class="panel" aria-labelledby="h-wxp">
     <div class="panel-head"><h2 id="h-wxp">Weather</h2><span class="small muted">${st.weather ? `Showing ${esc(st.weather.name)}` : 'No town chosen yet'}</span></div>
@@ -1403,7 +1575,7 @@ function render() {
   else if (!S.canWrite) top = `<div class="banner">You can view this planner but not change it. Ask the owner for edit access.</div>`;
   const v = S.view;
   document.body.classList.toggle('kiosk', v === 'kitchen');
-  const body = v === 'kitchen' ? renderKitchen() : v === 'week' ? renderWeek() : v === 'tasks' ? renderTasks() : v === 'lists' ? renderLists() : v === 'groceries' ? renderGroceries() : v === 'family' ? renderFamily() : renderToday();
+  const body = v === 'kitchen' ? renderKitchen() : v === 'week' ? renderWeek() : v === 'lists' ? renderListsPage() : v === 'meals' ? renderMeals() : v === 'family' ? renderFamily() : renderToday();
   main.innerHTML = top + body;
   for (const [id, val] of Object.entries(keep)) { const el = document.getElementById(id); if (el && el.tagName !== 'SELECT' && document.activeElement !== el && el.dataset.act !== 'rename' && el.dataset.act !== 'srename') { if (!el.value) el.value = val; } }
   if (focusId) { const el = document.getElementById(focusId); if (el) { el.value = keep[focusId] ?? el.value; el.focus(); if (sel) try { el.setSelectionRange(sel[0], sel[1]); } catch {} } }
@@ -1596,7 +1768,7 @@ function renderIdeas() {
   const counts = { all: all.filter(r => r.rating !== 'nope').length, fav: all.filter(isFav).length, try: all.filter(r => !r.timesPlanned && !isFav(r) && r.rating !== 'nope').length, nope: all.filter(r => r.rating === 'nope').length };
   const usedTags = TAGS.filter(t => all.some(r => (r.tags || []).includes(t)));
   return `<section class="panel" aria-labelledby="h-ideas">
-    <div class="panel-head"><h2 id="h-ideas">Recipe box</h2><button class="btn primary" data-act="ridea-new">+ Add recipe</button></div>
+    <div class="panel-head"><h2 id="h-ideas">Meal ideas</h2><button class="btn primary" data-act="ridea-new">+ Add idea</button></div>
     ${all.length ? `<div class="boxbar">
       <div class="seg-ctl" role="group" aria-label="Show">${[['all', 'All'], ['fav', 'Favorites'], ['try', 'To try'], ...(counts.nope ? [['nope', 'Not again']] : [])].map(([k, l]) => `<button type="button" data-act="boxf" data-f="${k}" aria-pressed="${(S.boxFilter || 'all') === k}">${l} <span class="tnum muted">${counts[k]}</span></button>`).join('')}</div>
       ${all.length > 5 ? `<input type="search" id="box-q" placeholder="Search recipes or ingredients" value="${esc(S.boxQuery || '')}" aria-label="Search recipes">` : ''}
@@ -1608,7 +1780,7 @@ function renderIdeas() {
         <span class="small muted">${esc(madeLine(r))}</span>
       </button></li>`).join('')}</ul>`
       : all.length ? '<p class="empty">Nothing here yet.</p>'
-      : '<p class="empty">Save recipes you want to try or love to make: from Instagram, a website or anywhere. Paste the link plus the caption or a screenshot, and Claude pulls out the ingredients and steps. Or save any meal from your meal plan.</p>'}
+      : '<p class="empty">Keep meals you want to make: from Instagram, a website or your head. Add one with a link and a screenshot or just a name, then slot it into any day.</p>'}
   </section>`;
 }
 function ideaFormHtml(r, opts) {
@@ -1742,12 +1914,10 @@ function ideaSheet(id) {
       <h4 class="eyebrow">Plan it</h4>
       <div class="fieldrow"><label class="field"><span>Day</span><input type="date" id="pi-date" value="${firstFree}" required></label>
         <label class="field"><span>Meal</span><select id="pi-slot">${slots.map(s => `<option value="${s.key}" ${s.key === 'dinner' ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}</select></label></div>
-      ${(r.ingredients || []).length ? '<label class="toggles small"><span><input type="checkbox" id="pi-list" checked> Add the ingredients to the grocery list</span></label>' : ''}
       <button type="submit" class="btn primary">Add to meal plan</button>
     </form>
     <div class="actions">
       <button type="button" class="btn danger left" data-x="del">Delete</button>
-      ${(r.ingredients || []).length ? '<button type="button" class="btn" data-x="list">Add to grocery list</button>' : ''}
       <button type="button" class="btn" data-x="edit">Edit</button>
       <button type="button" class="btn" data-act="close">Close</button>
     </div>`, sh => {
@@ -1807,15 +1977,15 @@ function mealSheet(ds, slot) {
   openSheet(`
     <h3>${esc(label)} · ${esc(longDate(ds))}</h3>
     <div class="field"><span>Quick picks</span><div class="qchips">${quickMeals(slot).map(q => `<button type="button" class="qchip" data-x="qpick" data-name="${esc(q.name)}" data-kind="${q.kind}">${esc(q.name)}</button>`).join('')}</div></div>
+    ${S.recipes.filter(r => r.rating !== 'nope').length ? `<div class="field"><span>From your ideas</span><div class="qchips">${[...S.recipes].filter(r => r.rating !== 'nope').sort((a, b) => (isFav(b) - isFav(a)) || (a.lastPlanned || '').localeCompare(b.lastPlanned || '')).slice(0, 8).map(r => `<button type="button" class="qchip" data-x="ipick" data-id="${esc(r.id)}">${isFav(r) ? '★ ' : ''}${esc(r.title)}</button>`).join('')}</div></div>` : ''}
     <form id="mealform" class="opts" style="gap:12px">
-      ${S.recipes.length ? `<label class="field"><span>From your meal ideas</span><select id="mf-idea"><option value="">Choose one…</option>${[...S.recipes].sort((a, b) => (a.title || '').localeCompare(b.title || '')).map(r => `<option value="${esc(r.id)}" ${m.recipeId === r.id ? 'selected' : ''}>${esc(r.title)}</option>`).join('')}</select></label>` : ''}
+      ${S.recipes.length > 8 ? `<label class="field"><span>All meal ideas</span><select id="mf-idea"><option value="">Choose one…</option>${[...S.recipes].sort((a, b) => (a.title || '').localeCompare(b.title || '')).map(r => `<option value="${esc(r.id)}" ${m.recipeId === r.id ? 'selected' : ''}>${esc(r.title)}</option>`).join('')}</select></label>` : ''}
       ${m.recipeId && recipe(m.recipeId) ? '<button type="button" class="textlink" data-x="recipe">View the recipe and steps</button>' : mealAt(ds, slot) ? '<button type="button" class="textlink" data-x="tobox">Save this meal to the recipe box</button>' : ''}
       <label class="field"><span>Meal</span><span class="withmic"><input type="text" id="mf-name" value="${esc(m.name)}" placeholder="Sheet-pan chicken fajitas" required>${micBtn('mf-name')}</span></label>
-      <label class="field"><span>Ingredients to buy, one per line</span><span class="withmic"><textarea id="mf-ing" rows="6" placeholder="1.5 lb chicken thighs&#10;3 bell peppers&#10;tortillas">${esc((m.ingredients || []).map(x => (x.qty ? x.qty + ' ' : '') + x.item).join('\n'))}</textarea>${micBtn('mf-ing')}</span></label>
+      <details class="pbulk"${(m.ingredients || []).length ? ' open' : ''}><summary>Ingredients (optional)</summary><span class="withmic"><textarea id="mf-ing" rows="5" placeholder="One per line">${esc((m.ingredients || []).map(x => (x.qty ? x.qty + ' ' : '') + x.item).join('\n'))}</textarea>${micBtn('mf-ing')}</span></details>
       <label class="field"><span>Notes</span><span class="withmic"><input type="text" id="mf-notes" value="${esc(m.notes || '')}" placeholder="Recipe link, who's cooking…">${micBtn('mf-notes')}</span></label>
       <div class="actions">
         ${mealAt(ds, slot) ? '<button type="button" class="btn danger left" data-x="clear">Remove</button>' : ''}
-        ${mealAt(ds, slot) && (m.ingredients || []).length ? '<button type="button" class="btn" data-x="list">Add to grocery list</button>' : ''}
         <button type="button" class="btn" data-act="close">Cancel</button>
         <button type="submit" class="btn primary">Save</button>
       </div>
@@ -1823,6 +1993,7 @@ function mealSheet(ds, slot) {
     sh.addEventListener('click', async e => {
       const x = e.target.closest('[data-x]'); if (!x) return;
       if (x.dataset.x === 'recipe') { ideaSheet(m.recipeId); return; }
+      if (x.dataset.x === 'ipick') { const r = recipe(x.dataset.id); if (!r) return; closeSheet(); await saveMeal(ds, slot, { name: r.title, ingredients: r.ingredients || [], notes: safeUrl(r.url), source: 'idea', recipeId: r.id }) && toast(`${(MEAL_SLOTS.find(s => s.key === slot) || {}).label || 'Meal'}: ${r.title}`); return; }
       if (x.dataset.x === 'qpick') { closeSheet(); await saveMeal(ds, slot, { name: x.dataset.name, kind: x.dataset.kind, ingredients: [], notes: '' }) && toast(`${(MEAL_SLOTS.find(s => s.key === slot) || {}).label || 'Meal'}: ${x.dataset.name}`); return; }
       if (x.dataset.x === 'tobox') {
         const id = uid(), link = safeUrl((m.notes || '').trim());
@@ -1930,7 +2101,7 @@ async function usePlan(toList) {
 }
 
 // ---------- backups ----------
-const BACKUP_COLLECTIONS = ['care', 'events', 'groceries', 'tasks', 'gmeta', 'meals', 'recipes', 'checklists'];
+const BACKUP_COLLECTIONS = ['care', 'events', 'groceries', 'tasks', 'gmeta', 'meals', 'recipes', 'checklists', 'trips'];
 async function collectBackup() {
   const out = { app: 'family-planner', version: 2, exportedAt: new Date().toISOString(), family: {} };
   for (const id of ['settings', 'patterns', 'pantry', 'grocerymemo']) { const s = await S.db.doc('family/' + id).get(); if (s.exists) out.family[id] = s.data(); }
@@ -2065,12 +2236,12 @@ function qaHtml() {
   else if (Q.status === 'ready') res = Q.items.length ? `
     <h4 class="eyebrow" style="margin:4px 0 0">Found ${Q.items.length} item${Q.items.length === 1 ? '' : 's'}</h4>
     <ul class="checklist qalist">${Q.items.map((it, i) => `<li><input type="checkbox" id="qa-pick-${i}" data-i="${i}" class="qapick" ${it.pick ? 'checked' : ''} aria-label="Add ${esc(it.title)}">
-      <span class="grow"><span class="qtype ${it.type}">${it.type === 'event' ? 'Event' : it.type === 'task' ? 'Task' : 'No school'}</span> <b>${esc(it.title)}</b><br>
+      <span class="grow"><span class="qtype ${it.type}">${it.type === 'event' ? 'Event' : it.type === 'task' ? 'Task' : it.type === 'trip' ? (it.owner ? 'Stay' : 'Trip') : 'No school'}</span> <b>${esc(it.title)}</b><br>
       <span class="small muted">${esc(qaWhen(it))}${it.kids && it.kids.length ? ' · ' + esc(it.kids.map(id => (kid(id) || {}).name).filter(Boolean).join(', ')) : ''}${it.owner && person(it.owner) ? ' · ' + esc(person(it.owner).name) : ''}</span>
       ${it.notes ? `<br><span class="small muted">${esc(it.notes)}</span>` : ''}</span></li>`).join('')}</ul>
     <p class="gnote" style="margin:0">You can change anything after it's added.</p>` : '<p class="empty">Nothing with a date turned up. Try adding more detail.</p>';
   return `<h3>Quick add</h3>
-    <p class="small muted" style="margin:0">Type or say what's coming up, paste a school email, or add a photo or screenshot. Claude finds the events, to-dos and no-school days.</p>
+    <p class="small muted" style="margin:0">Type or say what's coming up, paste a school email, or add a photo or screenshot. Claude finds the events, to-dos, trips and no-school days.</p>
     <form id="qaform" class="opts" style="gap:10px">
       <span class="withmic"><textarea id="qa-text" rows="4" placeholder="Dentist Tue 3pm for Zephyr, Baba takes her. Picture day is Friday, bring $15 by Thursday.">${esc(Q.text || '')}</textarea>${micBtn('qa-text')}</span>
       <div class="qafiles">
@@ -2087,6 +2258,7 @@ function qaHtml() {
     </form>`;
 }
 function qaWhen(it) {
+  if (it.type === 'trip') return tripWhen({ from: it.from, to: it.to, fromPart: it.fromPart, toPart: it.toPart });
   const d = it.type === 'task' ? it.due : it.date;
   if (!d) return 'No date';
   const base = `${DOW[dowOf(d)]} ${shortDate(d)}`;
@@ -2140,6 +2312,7 @@ Find every dated thing in the message below${imgs.length ? ' and in the attached
 - "event": something happening at a time or on a day (appointments, parties, picture day, concerts, early pickup).
 - "task": something someone must do by a date (return a form, pay a fee, buy a gift, sign up). Use the deadline as "due".
 - "noschool": a day with no school (holidays, teacher days, breaks). One item per date; a break gives one item per weekday, at most 60.
+- "trip": time the kids are away from home or with someone else for part of a day or longer: a family trip, a sleepover, a day at the grandparents'. Give "from" and "to" dates, "fromPart" and "toPart" (one of morning, day, afternoon, evening, night), "kids" (empty means all of them) and "with" (the person they're with, or "" when the whole family travels together). A sleepover usually runs from evening to the next morning.
 Work out real dates from words like "Tuesday" or "next Friday" (the next one on or after today). Skip things already past. Use 24-hour "HH:MM" times. Only name kids and people from the lists above, and only when the message clearly says so.
 
 <message>
@@ -2148,7 +2321,7 @@ ${texts}
 </message>
 
 Reply with only JSON in this shape:
-{"items":[{"type":"event","title":"Dentist","date":"YYYY-MM-DD","allDay":false,"time":"15:00","endTime":"","kids":["Zephyr"],"owner":"Baba","notes":""},{"type":"task","title":"Return field trip form","due":"YYYY-MM-DD","owner":"","notes":"$15"},{"type":"noschool","date":"YYYY-MM-DD","title":"Teacher in-service day"}]}`;
+{"items":[{"type":"event","title":"Dentist","date":"YYYY-MM-DD","allDay":false,"time":"15:00","endTime":"","kids":["Zephyr"],"owner":"Baba","notes":""},{"type":"task","title":"Return field trip form","due":"YYYY-MM-DD","owner":"","notes":"$15"},{"type":"noschool","date":"YYYY-MM-DD","title":"Teacher in-service day"},{"type":"trip","title":"Sleepover at Grandma's","from":"YYYY-MM-DD","fromPart":"evening","to":"YYYY-MM-DD","toPart":"morning","kids":["Zephyr"],"with":"Grandma"}]}`;
   const dOk = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
   const tOk = s => (typeof s === 'string' && /^\d{2}:\d{2}$/.test(s)) ? s : '';
   const kidId = n => { const k = st.kids.find(k => k.name.toLowerCase() === String(n).toLowerCase()); return k && k.id; };
@@ -2157,6 +2330,8 @@ Reply with only JSON in this shape:
     const res = await S.sample.json(prompt, imgs.length ? { images: imgs } : {});
     const items = (res && Array.isArray(res.items) ? res.items : []).map(x => {
       if (!x || !x.title) return null;
+      if (x.type === 'trip') { if (!dOk(x.from)) return null; const to = dOk(x.to) && x.to >= x.from ? x.to : x.from; if (to < t) return null; const okPart = v => PARTS.some(p => p.key === v) ? v : '';
+        return { type: 'trip', title: String(x.title), from: x.from, to, fromPart: okPart(x.fromPart) || 'morning', toPart: okPart(x.toPart) || 'night', kids: (Array.isArray(x.kids) ? x.kids : []).map(kidId).filter(Boolean), owner: pplId(x.with), pick: true }; }
       if (x.type === 'task') return { type: 'task', title: String(x.title), due: dOk(x.due) ? x.due : '', owner: pplId(x.owner), notes: String(x.notes || ''), pick: true };
       if (!dOk(x.date) || x.date < t) return null;
       if (x.type === 'noschool') return { type: 'noschool', title: String(x.title), date: x.date, pick: true };
@@ -2188,6 +2363,8 @@ async function qaAdd() {
       if (await write(() => S.db.doc('events/' + id).set(ev))) n++;
     } else if (it.type === 'task') {
       if (await write(() => S.db.doc('tasks/' + uid()).set({ title: it.title, due: it.due, owner: it.owner, notes: it.notes, repeat: '', done: false, createdAt: Date.now() }))) n++;
+    } else if (it.type === 'trip') {
+      if (await write(() => S.db.doc('trips/' + uid()).set({ name: it.title, with: it.owner || '', kids: it.kids || [], from: it.from, to: it.to, fromPart: it.fromPart, toPart: it.toPart, createdAt: Date.now() }))) n++;
     } else if (it.type === 'noschool') {
       if (await setDayType(it.date, false)) n++;
     }
@@ -2436,6 +2613,10 @@ document.addEventListener('click', async e => {
   if (a === 'wxpick') { const st = JSON.parse(JSON.stringify(settings())); st.weather = { name: t.dataset.name, key: t.dataset.key }; S.settings = st; S.wxSearch = null; schedule(); if (await saveSettings(st)) { toast(`Weather: ${t.dataset.name}`); if (S.wxState === 'on') startWeather(); } return; }
   if (a === 'scrim') { if (e.target === t) closeSheet(); return; }
   if (a === 'close') { closeSheet(); return; }
+  if (a === 'newtrip') { if (guard()) tripSheet(null, t.dataset.ds); return; }
+  if (a === 'trip') { const tr = (S.trips || []).find(x => x.id === t.dataset.id); if (tr && guard()) tripSheet(tr); return; }
+  if (a === 'kidexp') { const key = t.dataset.k + '|' + t.dataset.ds; S.openKid = S.openKid === key ? '' : key; schedule(); return; }
+  if (a === 'care' && ownerOf(t.dataset.kid, t.dataset.block, t.dataset.ds).src === 'trip') { if (guard()) tripSheet(ownerOf(t.dataset.kid, t.dataset.block, t.dataset.ds).trip); return; }
   if (a === 'care') { if (!settings().people.length) { toast('Add who can cover care in Setup first.'); location.hash = '#family'; return; } careSheet(t.dataset.kid, t.dataset.block, t.dataset.ds); return; }
   if (a === 'newev') { if (guard()) eventSheet(null, t.dataset.ds); return; }
   if (a === 'ev') { const ev = S.events.find(x => x.id === t.dataset.id); if (ev && guard()) eventSheet(ev, t.dataset.ds); return; }
@@ -2563,7 +2744,8 @@ document.addEventListener('input', e => { if (e.target.id === 'box-q') { clearTi
 
 function route() {
   const h = (location.hash || '').slice(1);
-  S.view = ['today','week','groceries','tasks','lists','family','kitchen'].includes(h) ? h : 'today';
+  const alias = { groceries: 'meals', tasks: 'lists' };
+  S.view = ['today','week','meals','lists','family','kitchen'].includes(alias[h] || h) ? (alias[h] || h) : 'today';
   if (S.view !== 'kitchen' && !document.querySelector('.cooking')) keepAwake(false);
   if (S.view === 'kitchen' && loadLocal('fp.kwake', false)) keepAwake(true);
   if (S.view === 'family' && S.mcp && S.gState === 'on' && !S.gCals) loadCalendars();
@@ -2621,6 +2803,7 @@ setInterval(() => { if (todayStr() !== lastDay) { lastDay = todayStr(); S.weekSt
     db.collection('meals').where('date', '>=', addDays(todayStr(), -60)).onSnapshot(s => { const m = {}; s.docs.forEach(d => { m[d.id] = d.data(); }); S.meals = m; schedule(); }, err);
     setTimeout(() => maybeAutoBackup(false), 4000);
     db.doc('family/grocerymemo').onSnapshot(s => { const d = s.exists ? s.data() : null; S.memo = (d && d.items) || {}; schedule(); }, err);
+    db.collection('trips').onSnapshot(s => { S.trips = s.docs.map(d => ({ id: d.id, ...d.data() })); schedule(); }, err);
     db.collection('checklists').onSnapshot(s => { S.lists = s.docs.map(d => ({ id: d.id, ...d.data() })); schedule(); }, err);
     db.doc('family/pantry').onSnapshot(s => { const d = s.exists ? s.data() : null; S.pantry = (d && Array.isArray(d.items)) ? d.items : []; schedule(); }, err);
     db.collection('recipes').onSnapshot(s => { S.recipes = s.docs.map(d => ({ id: d.id, ...d.data() })); schedule(); }, err);

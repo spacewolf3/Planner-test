@@ -6,12 +6,17 @@ A shared planner for both parents: who has the kids, what's on the calendar, wha
 
 | Tab | What it's for |
 | --- | --- |
-| **Today** | Quick add (see below), school day or not, who has each child for each part of the day, today's and tomorrow's events, the weather, care gaps for this week and next, tasks due, and tonight's dinner. |
-| **Week** | Seven days (one at a time on phones: tap a day or swipe) with the weather, a care strip per child (gaps in red), events and dinner. Tap a block to assign it for one day or every week from that day on. |
-| **Meals & groceries** | A weekly meal plan (the meals turned on in Setup, plus "+ Meal" to add another meal to just one day), a recipe box (recipes from Instagram, websites, anywhere, or your own meals), suggestions from Claude that can fill the plan and the grocery list, and one shared grocery list grouped by store, with one-tap quick add for recent and common items. |
-| **Tasks** | Family to-dos with a person, a due date and notes. Tap a task to edit it. Tasks can repeat (daily to yearly); ticking one off creates the next. Tasks also appear in the Week view on their due day (overdue ones on today). |
-| **Lists** | Reusable checklists (camping, day trips, school mornings…): tick items as you pack, then "Uncheck all" for next time. Starter lists are available. |
-| **Setup** | Kids, who can cover care, usual school days, care blocks, the usual weekly schedule, meals to plan, calendars, stores, weather location and backups. |
+| **Today** | A calm summary: one line per child for who has them (tap to change), school day and office pills, today's events, dinner and anything due, and a look at tomorrow. Quick add sits at the top. |
+| **Week** | Seven days (one at a time on phones) with the weather, trips shown as bars, care per child, events, tasks and dinner. **✈ Trip** adds a trip or stay. |
+| **Meals** | A light weekly meal plan with quick picks (leftovers, eating out, dinner at someone's place) and a list of meal ideas to slot in. |
+| **Lists** | Family to-dos (with due dates, people and repeats) and reusable checklists. |
+| **Setup** | Kids, who can cover care, school and office days, care blocks, the usual weekly schedule, meals to plan, calendars, weather, kitchen display and backups. |
+
+On phones the tabs sit along the bottom of the screen.
+
+## Trips and stays
+
+One entry covers a stretch of time: a family trip ("Visiting Mama's parents, Dec 20 – Jan 2") or a stay with someone ("Sleepover at Aya's, Friday evening → Saturday morning"). It fills every care block it covers for the kids picked, shows as a bar across the Week view, and is edited or removed in one place. Quick add understands both.
 
 ## How care is organized
 
@@ -25,13 +30,11 @@ A shared planner for both parents: who has the kids, what's on the calendar, wha
 
 Type or say what's coming up, paste a school email, or add a photo or screenshot. Claude finds the events, to-dos and no-school days in it; you tick the ones to add.
 
-## Recipe box
+## Meal ideas
 
 Save a recipe you want to try: paste its link plus the caption or recipe text, or add screenshots, and Claude pulls out the name, ingredients and steps. The planner can't open links itself. From a saved idea, plan it for a day (and add its ingredients to the grocery list), or pick it from a day's meal. Recipes can be tagged (Quick, Kid-friendly, Slow cooker…), marked a family favorite or "not again", and filtered or searched. Each recipe counts how often it's been planned. "Cook it" opens a big-text view of the ingredients and steps that keeps the screen on. Any meal in the plan can be saved to the box. Claude's meal suggestions favor family favorites, skip "not again" recipes and avoid recent repeats.
 
-## Pantry & freezer and quick picks
-
-The Meals & groceries tab keeps a list of what you usually have in the pantry, fridge and freezer (add items one at a time or paste a list). Claude's meal suggestions use it, recipe ingredients you have aren't added to the grocery list, and "+ list" moves an item that's running low onto the grocery list. A day's meal can also be a quick pick: Leftovers, Eating out, Takeout, or dinner at someone's place (one for each caregiver in Setup who isn't a parent).
+The grocery list, pantry list and meal suggestions from Claude have been set aside for now; anything saved in them is kept.
 
 ## Kitchen display
 
