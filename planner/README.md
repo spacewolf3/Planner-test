@@ -1,4 +1,4 @@
-# Family Planner
+# Zhang-Wolfe Family Planner
 
 A shared planner for both parents: who has the kids, what's on the calendar, what's for dinner and what needs buying. Runs as a claude.ai artifact, from a phone, tablet or computer.
 
@@ -6,11 +6,12 @@ A shared planner for both parents: who has the kids, what's on the calendar, wha
 
 | Tab | What it's for |
 | --- | --- |
-| **Today** | A calm summary: one line per child for who has them (tap to change), school day and office pills, today's events, dinner and anything due, and a look at tomorrow. Quick add sits at the top. |
-| **Week** | Seven days (one at a time on phones) with the weather, trips shown as bars, care per child, events, tasks and dinner. **✈ Trip** adds a trip or stay. |
+| **Calendar** | Opens on today: who has each child (tap to change), school day and office pills, the day's events, dinner and anything due, and a look at the next day. A strip of the week's days sits on top; tap a day, use ‹ ›, or swipe on a phone. **Week** opens out to all seven days with weather, trip bars, care, events, tasks and dinner; tap a day's name to go back to it. **✈ Trip** is in the Week view. Quick add sits at the top. |
+| **Tasks** | The family's to-dos in one place: each has an owner, a due date, an area (Home, Kids, School, Health, Money & admin, Gifts & social, Errands, Car & travel), notes and an optional repeat. Grouped as Overdue, Today, This week, Later and Someday. Cards at the top show how many open tasks each person owns, with overdue counts; tap one to see just theirs. Reusable checklists sit below. |
 | **Meals** | A light weekly meal plan with quick picks (leftovers, eating out, dinner at someone's place) and a list of meal ideas to slot in. |
-| **Lists** | Family to-dos (with due dates, people and repeats) and reusable checklists. |
 | **Setup** | Kids, who can cover care, school and office days, care blocks, the usual weekly schedule, meals to plan, calendars, weather, kitchen display and backups. |
+
+Old links still work: #today and #week open the Calendar, #lists opens Tasks.
 
 On phones the tabs sit along the bottom of the screen.
 
@@ -22,7 +23,7 @@ One entry covers a stretch of time: a family trip ("Visiting Mama's parents, Dec
 
 - **School days** have Drop-off, Pickup and After school. **No-school days** have Daytime. **Evening** and **Overnight** apply every day. Each block can be turned on or off in Setup.
 - A child who isn't in school always gets the no-school blocks.
-- Office days: Setup tracks who's usually in the office and on which days (Baba: Wednesday and Thursday to start). Today and Week show In office / Not in office for each day (weekends only when set), and any day can be switched.
+- Office days: Setup tracks who's usually in the office and on which days (Baba: Wednesday and Thursday to start). The Calendar shows In office / Not in office for each day (weekends only when set), and any day can be switched.
 - No-school days come from Google Calendar: a "No school" event marks the day, and the mark goes away if the event does. The planner only reads Google Calendar; it never changes it. Days someone set by hand are left alone.
 - A weekly choice ("every Wednesday") applies from the chosen day forward and fills only days nobody has set. One-off choices are kept.
 
@@ -38,7 +39,7 @@ The grocery list, pantry list and meal suggestions from Claude have been set asi
 
 ## Kitchen display
 
-Add `#kitchen` to the planner's link (or tap Kitchen display on Today) for a full-screen, big-text view meant for a tablet or old phone on the counter: the time, weather, who has the kids today, today's events, dinner (tap to cook) and tasks due, and tomorrow. It updates by itself, dims from 9pm to 6am, and can keep the screen on.
+Add `#kitchen` to the planner's link (or tap Kitchen display in Setup) for a full-screen, big-text view meant for a tablet or old phone on the counter: the time, weather, who has the kids today, today's events, dinner (tap to cook) and tasks due, and tomorrow. It updates by itself, dims from 9pm to 6am, and can keep the screen on.
 
 ## Connections
 
@@ -47,7 +48,7 @@ The page uses the viewer's own claude.ai connectors, so each person connects the
 | Connector | Used for |
 | --- | --- |
 | Google Calendar | Showing events and finding no-school days (read only) |
-| AccuWeather® | Daily forecast on Today and in the Week view |
+| AccuWeather® | Daily forecast in the Calendar, day and week |
 | Google Drive | Backups |
 
 It also uses Claude (quick add and meal ideas), voice input where the browser supports it, and file downloads (backups).

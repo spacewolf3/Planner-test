@@ -1,89 +1,107 @@
-<title>Family Planner</title>
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zhang-Wolfe Family Planner</title>
+<meta name="claude:search" content="A shared family planner with a day view that opens into a week, who has the kids each part of the day, family tasks with owners and due dates, dinner plans and checklists. Clean lines and racing-livery stripes in powder blue and orange. Also called a family calendar, household organizer or kitchen schedule.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="artifact-thumbnail" href="thumb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <style>
 /* Layout: sticky header with tabs; one working column (max 1180px); week = 7 columns on desktop, stacked day cards on phones. */
 :root {
-  --bg: #f3f5f7;
+  --bg: #f4f6f8;
   --surface: #ffffff;
-  --sunk: #e8ecf0;
-  --line: #d5dce3;
-  --fg: #17212b;
-  --muted: #5b6875;
-  --accent: #1f6f78;
+  --sunk: #e9eef3;
+  --line: #d3dbe3;
+  --fg: #0c1a2b;
+  --muted: #56657a;
+  --accent: #0f3557;
   --accent-ink: #ffffff;
-  --accent-soft: #d8eced;
-  --gap: #c4332b;
-  --gap-soft: #fbe3e1;
-  --ok: #2c7a4b;
+  --accent-soft: #dcecf8;
+  --gulf: #9ccbea;
+  --gulf-deep: #6fb1dd;
+  --orange: #f26b1d;
+  --navy: #0c1a2b;
+  --gap: #c0262d;
+  --gap-soft: #fbe4e3;
+  --ok: #1f7a4d;
   --na: #a3adb8;
-  --o1: #1f8a8a; --o2: #d0683f; --o3: #7a5bc7; --o4: #c79a1e;
-  --o5: #3f8f4f; --o6: #2f6fca; --o7: #c74a86; --o8: #607080;
-  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --radius: 10px;
-  --shadow: 0 1px 2px rgba(20, 35, 50, .06), 0 4px 14px rgba(20, 35, 50, .06);
+  --o1: #2f86b8; --o2: #e8742c; --o3: #6d5bc7; --o4: #c4961c;
+  --o5: #3c8c56; --o6: #1f5fae; --o7: #c74a86; --o8: #607080;
+  --font-display: "Archivo", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Archivo", "Helvetica Neue", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --radius: 6px;
+  --shadow: 0 1px 2px rgba(12, 26, 43, .06), 0 6px 18px rgba(12, 26, 43, .07);
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #11171d; --surface: #19222a; --sunk: #222c35; --line: #2f3b46;
-    --fg: #e6ecf1; --muted: #98a6b3; --accent: #5cc0c4; --accent-ink: #0d2427; --accent-soft: #1d3b3f;
+    --bg: #08121d; --surface: #0f1d2b; --sunk: #172838; --line: #233649;
+    --fg: #e8eff6; --muted: #93a6ba; --accent: #9ccbea; --accent-ink: #08121d; --accent-soft: #16324a;
+    --gulf: #13324d; --gulf-deep: #9ccbea; --orange: #ff7f33; --navy: #e8eff6;
     --gap: #ff7a70; --gap-soft: #3d1f1d; --ok: #6fcf94; --na: #5d6a76;
-    --o1: #4cc2c0; --o2: #f08a5d; --o3: #a58bf0; --o4: #e6be48;
+    --o1: #6cb8e6; --o2: #f59a5c; --o3: #a58bf0; --o4: #e6be48;
     --o5: #6cc27c; --o6: #6aa2f0; --o7: #ec7bb0; --o8: #95a5b5;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25);
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.28);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #11171d; --surface: #19222a; --sunk: #222c35; --line: #2f3b46;
-  --fg: #e6ecf1; --muted: #98a6b3; --accent: #5cc0c4; --accent-ink: #0d2427; --accent-soft: #1d3b3f;
+  --bg: #08121d; --surface: #0f1d2b; --sunk: #172838; --line: #233649;
+  --fg: #e8eff6; --muted: #93a6ba; --accent: #9ccbea; --accent-ink: #08121d; --accent-soft: #16324a;
+  --gulf: #13324d; --gulf-deep: #9ccbea; --orange: #ff7f33; --navy: #e8eff6;
   --gap: #ff7a70; --gap-soft: #3d1f1d; --ok: #6fcf94; --na: #5d6a76;
-  --o1: #4cc2c0; --o2: #f08a5d; --o3: #a58bf0; --o4: #e6be48;
+  --o1: #6cb8e6; --o2: #f59a5c; --o3: #a58bf0; --o4: #e6be48;
   --o5: #6cc27c; --o6: #6aa2f0; --o7: #ec7bb0; --o8: #95a5b5;
-  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25);
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.28);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.45; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
-h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -.01em; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15.5px; line-height: 1.45; overflow-x: clip; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--gulf); }
+h1, h2, h3 { font-family: var(--font-display); font-stretch: 112%; text-wrap: balance; margin: 0; letter-spacing: -.005em; }
 h2 { font-size: 1.05rem; font-weight: 700; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tnum { font-variant-numeric: tabular-nums; }
 
-header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
-.top-inner { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 10px 0; }
-.brand { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.brand h1 { font-size: 1.35rem; font-weight: 700; }
-.brand .sync { font-size: .78rem; color: var(--muted); }
-nav.tabs { display: flex; gap: 2px; overflow-x: auto; margin-top: 6px; scrollbar-width: none; }
-nav.tabs a { padding: 9px 12px 10px; text-decoration: none; color: var(--muted); font-weight: 600; border-bottom: 3px solid transparent; white-space: nowrap; }
-nav.tabs a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent); }
-nav.tabs .badge { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 4px; border-radius: 9px; background: var(--gap); color: #fff; font-size: .72rem; text-align: center; line-height: 18px; }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--gulf); color: var(--navy); overflow: hidden; }
+/* livery: an orange band with a navy pinstripe along the bottom, and slanted stripes at the right */
+header.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: linear-gradient(var(--orange) 0 5px, transparent 5px 6px, var(--accent) 6px 9px); }
+header.top .livery { position: absolute; right: -40px; top: 0; bottom: 0; width: min(46vw, 420px); pointer-events: none; }
+.top-inner { position: relative; max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 12px 9px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.roundel { flex: none; width: 40px; height: 40px; }
+.brand h1 { font-size: 1.45rem; font-weight: 800; font-stretch: 125%; letter-spacing: .005em; line-height: 1; text-transform: none; }
+.brand h1 small { display: block; font-size: .72rem; font-weight: 600; font-stretch: 100%; letter-spacing: 0; margin-top: 3px; opacity: .78; }
+.brand .sync { font-size: .78rem; margin-left: auto; opacity: .8; }
+nav.tabs { display: flex; gap: 2px; overflow-x: auto; margin-top: 8px; scrollbar-width: none; }
+nav.tabs a { padding: 8px 14px 9px; text-decoration: none; color: var(--navy); opacity: .75; font-weight: 700; font-stretch: 112%; border-bottom: 3px solid transparent; white-space: nowrap; }
+nav.tabs a:hover { opacity: 1; }
+nav.tabs a[aria-current="page"] { opacity: 1; border-bottom-color: var(--navy); }
+nav.tabs .badge { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 5px; border-radius: 9px; background: var(--gap); color: #fff; font-size: .72rem; text-align: center; line-height: 18px; font-stretch: 100%; }
 
 main { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 18px 48px; display: grid; gap: 18px; }
 .banner { padding: 10px 14px; border-radius: var(--radius); background: var(--sunk); color: var(--fg); font-size: .9rem; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .banner.warn { background: var(--gap-soft); }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; min-width: 0; }
 .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
-.eyebrow { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.eyebrow { font-size: .8rem; color: var(--muted); font-weight: 700; font-stretch: 112%; }
 .muted { color: var(--muted); }
 .small { font-size: .85rem; }
 .empty { color: var(--muted); font-size: .9rem; padding: 6px 0; }
 
-.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 7px 12px; font-weight: 600; font-size: .9rem; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 4px; padding: 7px 12px; font-weight: 600; font-size: .9rem; }
 .btn:hover { background: var(--sunk); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .btn.primary:hover { filter: brightness(1.07); }
 .btn.danger { color: var(--gap); }
 .btn.ghost { border-color: transparent; background: transparent; }
 .btn:disabled { opacity: .5; cursor: default; }
-.iconbtn { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; width: 34px; height: 34px; display: inline-grid; place-items: center; font-weight: 700; }
+.iconbtn { border: 1px solid var(--line); background: var(--surface); border-radius: 4px; width: 34px; height: 34px; display: inline-grid; place-items: center; font-weight: 700; }
 
 .today-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; }
 .stack { display: grid; gap: 18px; min-width: 0; }
@@ -289,19 +307,6 @@ button.due.nodue { color: var(--muted); opacity: .8; }
 .late { color: var(--gap); font-weight: 600; }
 .wadds { display: flex; gap: 4px; margin: 4px 6px 8px; }
 .wadds .wadd { flex: 1; margin: 0; }
-.daystrip { display: none; }
-@media (max-width: 760px) {
-  .daystrip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-  .dsday { position: relative; display: grid; justify-items: center; gap: 0; padding: 6px 0; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
-  .dsday .dsd { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-  .dsday .dsn { font-size: 1.05rem; font-weight: 700; }
-  .dsday.today .dsn { color: var(--accent); }
-  .dsday.on { background: var(--accent); border-color: var(--accent); }
-  .dsday.on .dsd, .dsday.on .dsn { color: var(--accent-ink); }
-  .dsgap { position: absolute; top: 4px; right: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--gap); }
-  .week .wday:not(.sel) { display: none; }
-  .week { touch-action: pan-y; }
-}
 a.btn { text-decoration: none; color: var(--fg); display: inline-block; }
 a.btn.primary { color: var(--accent-ink); }
 .quickadd { margin-top: 10px; display: grid; gap: 6px; }
@@ -422,13 +427,75 @@ body.kiosk main { max-width: none; padding-block: 16px; }
 /* phones: tabs along the bottom */
 @media (max-width: 760px) {
   nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; margin: 0; background: var(--surface); border-top: 1px solid var(--line); justify-content: space-around; gap: 0;
-    padding: 0 max(4px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(4px, env(safe-area-inset-left, 0px)); box-shadow: 0 -2px 12px rgba(20, 35, 50, .06); }
-  nav.tabs a { flex: 1; text-align: center; padding: 12px 2px 12px; border-bottom: 0; border-top: 3px solid transparent; font-size: .9rem; }
-  nav.tabs a[aria-current="page"] { border-top-color: var(--accent); border-bottom-color: transparent; }
-  .top-inner { padding-block: 10px; }
-  main { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+    padding: 0 max(4px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(4px, env(safe-area-inset-left, 0px)); box-shadow: 0 -2px 12px rgba(12, 26, 43, .08); }
+  nav.tabs a { flex: 1; text-align: center; padding: 13px 2px; border-bottom: 0; border-top: 3px solid transparent; font-size: .9rem; color: var(--fg); opacity: .6; }
+  nav.tabs a[aria-current="page"] { opacity: 1; border-top-color: var(--orange); border-bottom-color: transparent; }
+  .top-inner { padding-block: 12px 18px; }
+  .brand h1 { font-size: 1.3rem; }
+  main { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
   body.kiosk nav.tabs { display: none; }
 }
+/* calendar: one tab, day view opening into the week */
+.calbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.calnav { display: inline-flex; gap: 6px; }
+.calnav .btn.now { border-color: var(--accent); }
+.calttl { font-weight: 700; font-stretch: 112%; color: var(--muted); }
+.calacts { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.calacts .seg-ctl button { padding: 7px 14px; }
+.daystrip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; max-width: 760px; width: 100%; margin: 0 auto; }
+.dsday { position: relative; display: grid; justify-items: center; gap: 1px; padding: 8px 0 6px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+.dsday:hover { border-color: var(--muted); }
+.dsday .dsd { font-size: .74rem; color: var(--muted); font-weight: 600; }
+.dsday .dsn { font-size: 1.2rem; font-weight: 800; font-stretch: 118%; line-height: 1.1; }
+.dsday.today .dsn { color: var(--orange); }
+.dsdots { height: 4px; display: flex; justify-content: center; }
+.dsdots i { display: block; height: 3px; border-radius: 2px; background: var(--muted); opacity: .5; }
+.dsday.on { background: var(--accent); border-color: var(--accent); }
+.dsday.on .dsd, .dsday.on .dsn { color: var(--accent-ink); }
+.dsday.on .dsdots i { background: var(--accent-ink); }
+.dsday.today::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: -1px; height: 3px; background: var(--orange); }
+.dsgap { position: absolute; top: 5px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--gap); }
+.wdaygo { border: 0; background: none; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.wdaygo:hover .dn { text-decoration: underline; text-underline-offset: 3px; }
+.wday.is-today .wday-h { box-shadow: inset 0 3px 0 var(--orange); }
+.dayhead .eyebrow { display: block; color: var(--orange); }
+.dayhead h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; line-height: 1.05; }
+.linkish.faint { color: var(--muted); font-weight: 600; }
+@media (max-width: 480px) { .calacts { margin-left: 0; width: 100%; } .calacts .seg-ctl { margin-left: auto; } .calttl { display: none; } }
+/* tasks */
+h2.big { font-size: clamp(1.35rem, 3vw, 1.7rem); font-weight: 800; }
+.tasks { display: grid; gap: 14px; }
+.tasks .panel-head { margin-bottom: 0; }
+.load { display: grid; gap: 10px; }
+.loadbar { display: flex; height: 12px; gap: 3px; }
+.loadbar i { display: block; background: var(--c); min-width: 6px; transform: skewX(-20deg); }
+.loadrows { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.loadrow { display: grid; gap: 0; text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 4px; padding: 8px 12px 9px; color: var(--fg); position: relative; overflow: hidden; }
+.loadrow::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c); }
+.loadrow:hover { background: var(--sunk); }
+.loadrow.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.loadrow .ln { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+.loadrow .dot { background: var(--c); }
+.lnum { font-size: 1.9rem; font-weight: 800; font-stretch: 118%; line-height: 1.05; }
+.lsub { font-size: .8rem; color: var(--muted); }
+.tadd { display: grid; gap: 8px; padding: 12px; background: var(--sunk); border-radius: 4px; }
+.tadd .withmic { flex: none; }
+.tadd-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.tadd-row select { flex: 1 1 130px; }
+.tadd-row input[type="date"] { flex: 1 1 150px; width: auto; }
+.tadd-row .btn.primary { flex: 0 0 auto; }
+@media (max-width: 560px) { .tadd-row .btn.primary { flex: 1 1 100%; } }
+.qchip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.tfilters { display: flex; flex-wrap: wrap; gap: 6px; }
+.tgroup { font-size: 1rem; font-weight: 800; margin: 6px 0 -6px; display: flex; gap: 8px; align-items: baseline; }
+.tgroup span { color: var(--muted); font-weight: 600; font-size: .85rem; }
+.tgroup.late { color: var(--gap); }
+.tmeta { display: inline-flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-left: 6px; vertical-align: 1px; }
+.chip.anyone { --c: var(--na); color: var(--muted); }
+.tarea { font-size: .76rem; color: var(--muted); font-weight: 600; }
+.tarea::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 5px; background: var(--gulf-deep); transform: rotate(45deg); vertical-align: 1px; }
+.tdone summary { cursor: pointer; }
+.tdone .checklist { margin-top: 6px; }
 /* calm Today */
 .calm { display: grid; gap: 14px; max-width: 760px; width: 100%; margin: 0 auto; }
 .calm .dayhead { align-items: flex-start; }
@@ -503,13 +570,20 @@ table.pattern caption { text-align: left; font-size: .72rem; text-transform: upp
 </style>
 
 <header class="top">
+  <svg class="livery" viewBox="0 0 420 120" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <polygon points="150,0 214,0 134,120 70,120" fill="var(--orange)"/>
+    <polygon points="226,0 238,0 158,120 146,120" fill="var(--accent)"/>
+    <polygon points="250,0 266,0 186,120 170,120" fill="var(--orange)"/>
+    <circle cx="372" cy="60" r="92" fill="none" stroke="var(--accent)" stroke-opacity=".14" stroke-width="18"/>
+  </svg>
   <div class="top-inner">
-    <div class="brand"><h1>Family Planner</h1><span class="sync" id="sync"></span></div>
+    <div class="brand">
+      <svg class="roundel" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff" stroke="var(--accent)" stroke-width="2"/><text x="20" y="24.4" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="12.5" fill="#0c1a2b" textLength="22" lengthAdjust="spacingAndGlyphs">ZW</text></svg>
+      <h1>Zhang-Wolfe<small>Family planner</small></h1><span class="sync" id="sync"></span></div>
     <nav class="tabs" id="tabs" aria-label="Sections">
-      <a href="#today" data-v="today">Today</a>
-      <a href="#week" data-v="week">Week</a>
+      <a href="#calendar" data-v="calendar">Calendar</a>
+      <a href="#tasks" data-v="tasks">Tasks</a>
       <a href="#meals" data-v="meals">Meals</a>
-      <a href="#lists" data-v="lists">Lists</a>
       <a href="#family" data-v="family">Setup</a>
     </nav>
   </div>
@@ -553,12 +627,12 @@ const DEFAULT_SETTINGS = {
 
 // ---------- state ----------
 const S = {
-  view: 'today',
-  weekStart: null,
+  view: 'calendar',
+  weekStart: null, day: null, calMode: loadLocal('fp.calmode', 'day'), tOwner: '', tArea: '',
   db: null, user: null, mcp: null, perms: null,
   dbReady: false, dbMissing: false, canWrite: true,
   settings: null, patterns: {}, care: {}, events: [], groceries: [], tasks: [], gmeta: {}, meals: {},
-  trips: [], openKid: '', lists: [], pantry: [], pWhere: 'pantry', recipes: [], ra: null, boxFilter: 'all', boxQuery: '', boxTag: '', me: null, isOwner: false, memo: {}, wkDay: null, qa: null, dict: null, wx: {}, wxState: 'idle', wxErr: null, wxAt: 0, wxSearch: null, rules: {}, nsEvents: {}, careReady: false, mealWeek: null, sample: undefined, downloads: null, plan: null, restore: null,
+  trips: [], openKid: '', lists: [], pantry: [], pWhere: 'pantry', recipes: [], ra: null, boxFilter: 'all', boxQuery: '', boxTag: '', me: null, isOwner: false, memo: {}, qa: null, dict: null, wx: {}, wxState: 'idle', wxErr: null, wxAt: 0, wxSearch: null, rules: {}, nsEvents: {}, careReady: false, mealWeek: null, sample: undefined, downloads: null, plan: null, restore: null,
   g: {},            // calendarId -> { events, err, at }
   gCals: null,      // list from list_calendars
   gState: 'idle',   // idle | off | ask | on | unavailable
@@ -1013,7 +1087,7 @@ function renderKitchen() {
     <header class="k-top">
       <div><div class="k-date">${esc(longDate(t))}</div><div class="k-time tnum" id="k-time">${esc(clock())}</div></div>
       ${w && w.day ? `<div class="k-wx"><span class="k-wxi" aria-hidden="true">${wxIcon(w.day.icon)}</span><span><b class="tnum">${esc(w.day.temperature)}°</b> / ${esc(w.night.temperature)}°<br><span class="k-sub">${esc(w.day.phrase || '')}${rainPct(w) >= 30 ? ` · ${rainPct(w)}% rain` : ''}</span></span></div>` : ''}
-      <div class="k-actions">${'wakeLock' in navigator ? `<button class="btn" data-act="kwake">${cookLock ? 'Screen stays on' : 'Keep screen on'}</button>` : ''}<a class="btn" href="#today">Exit</a></div>
+      <div class="k-actions">${'wakeLock' in navigator ? `<button class="btn" data-act="kwake">${cookLock ? 'Screen stays on' : 'Keep screen on'}</button>` : ''}<a class="btn" href="#calendar">Exit</a></div>
     </header>
     <div class="k-grid">
       <section class="k-card k-span"><h2>${isSchool(t) ? 'School day' : 'No school'}${officePeople(t).map(p => ` · ${esc(p.name)} ${inOffice(p.id, t) ? 'in office' : 'not in office'}`).join('')} · who has the kids</h2>${kCare(t)}</section>
@@ -1243,37 +1317,62 @@ function wxMini(ds) {
   if (S.mcp && S.wxState === 'ask' && settings().weather) return `<button class="textlink" data-act="wxconnect">Show weather</button>`;
   return '';
 }
-function renderToday() {
-  const t = todayStr(), tm = addDays(t, 1);
-  const items = itemsOn(t).map(i => ({ ...i, ds: t }));
-  const tItems = itemsOn(tm);
-  const due = S.tasks.filter(x => !x.done && x.due && x.due <= t).sort((a, b) => a.due.localeCompare(b.due));
-  const dinner = mealAt(t, 'dinner');
-  const gaps = weekGaps(mondayOf(t));
-  return `<div class="calm">
-  <div class="dayhead"><div><h2>${esc(longDate(t))}</h2>${wxMini(t)}</div><span class="dh-actions">${S.sample ? '<button class="btn primary" data-act="quickadd">✦ Quick add</button>' : ''}</span></div>
+function dayWord(ds) { const t = todayStr(); return ds === t ? 'Today' : ds === addDays(t, 1) ? 'Tomorrow' : ds === addDays(t, -1) ? 'Yesterday' : DOW_LONG[dowOf(ds)]; }
+function renderDay(ds) {
+  const t = todayStr(), nx = addDays(ds, 1);
+  const items = itemsOn(ds).map(i => ({ ...i, ds }));
+  const nItems = itemsOn(nx);
+  const due = S.tasks.filter(x => !x.done && x.due && (ds === t ? x.due <= t : x.due === ds)).sort((a, b) => a.due.localeCompare(b.due));
+  const dinnerOn = settings().mealSlots.includes('dinner'), dinner = mealAt(ds, 'dinner');
+  const gaps = weekGaps(mondayOf(ds));
+  return `<div class="calm" id="dayview">
+  <div class="dayhead"><div><span class="eyebrow">${esc(dayWord(ds))}</span><h2>${esc(longDate(ds))}</h2>${wxMini(ds)}</div></div>
   ${gBlock()}
-  ${noSchoolBanner(t, 14)}
-  ${tripBanner(t)}
-  <section class="panel" aria-label="Who has the kids today">
-    ${dayPills(t)}
-    ${kidLines(t)}
+  ${ds >= t ? noSchoolBanner(ds, 14) : ''}
+  ${tripBanner(ds)}
+  <section class="panel" aria-label="Who has the kids">
+    ${dayPills(ds)}
+    ${kidLines(ds)}
   </section>
   <section class="panel" aria-labelledby="h-cal">
-    <div class="panel-head"><h2 id="h-cal">Today</h2><button class="btn small" data-act="newev" data-ds="${t}">+ Event</button></div>
+    <div class="panel-head"><h2 id="h-cal">Schedule</h2><span class="dh-actions"><button class="btn small" data-act="newev" data-ds="${ds}">+ Event</button><button class="btn small" data-act="newtask" data-ds="${ds}">+ Task</button></span></div>
     <div class="evlist">${items.length ? items.map(i => evItem(i)).join('') : '<p class="empty">Nothing on the calendar.</p>'}</div>
-    ${dinner ? `<p class="calmline"><span class="eyebrow">Dinner</span> <button class="linkish" data-act="meal" data-ds="${t}" data-slot="dinner">${esc(dinner.name)}</button></p>` : ''}
+    ${dinnerOn || dinner ? `<p class="calmline"><span class="eyebrow">Dinner</span> <button class="linkish${dinner ? '' : ' faint'}" data-act="meal" data-ds="${ds}" data-slot="dinner">${dinner ? esc(dinner.name) : '+ Add'}</button></p>` : ''}
     ${due.length ? `<ul class="checklist calm-tasks">${due.map(taskLi).join('')}</ul>` : ''}
   </section>
   <section class="panel" aria-labelledby="h-tom">
-    <div class="panel-head"><h2 id="h-tom">Tomorrow · ${esc(DOW_LONG[dowOf(tm)])}</h2><a class="small" href="#week">Week ›</a></div>
-    ${tripBanner(tm).replace(/tripbanner/g, 'tripbanner slim')}
-    ${settings().kids.map(k => `<p class="calmline"><span class="kname"><span class="dot" style="--c:${colorVar(k.color)}"></span>${esc(k.name)}</span> <span class="ksum">${kidSummary(k, tm)}</span></p>`).join('')}
-    <p class="calmline muted">${tItems.length ? `${tItems.length} event${tItems.length === 1 ? '' : 's'}: ${esc(tItems.slice(0, 3).map(i => i.title).join(', '))}${tItems.length > 3 ? '…' : ''}` : 'Nothing on the calendar.'}</p>
+    <div class="panel-head"><h2 id="h-tom">${ds === t ? 'Tomorrow' : 'Next day'} · ${esc(DOW_LONG[dowOf(nx)])}</h2><button class="textlink" data-act="cgo" data-ds="${nx}">Open ›</button></div>
+    ${tripBanner(nx).replace(/tripbanner/g, 'tripbanner slim')}
+    ${settings().kids.map(k => `<p class="calmline"><span class="kname"><span class="dot" style="--c:${colorVar(k.color)}"></span>${esc(k.name)}</span> <span class="ksum">${kidSummary(k, nx)}</span></p>`).join('')}
+    <p class="calmline muted">${nItems.length ? `${nItems.length} event${nItems.length === 1 ? '' : 's'}: ${esc(nItems.slice(0, 3).map(i => i.title).join(', '))}${nItems.length > 3 ? '…' : ''}` : 'Nothing on the calendar.'}</p>
     ${gaps.length ? `<details class="gapsfold"><summary><span class="chip" style="--c:var(--gap)">${gaps.length} care gap${gaps.length === 1 ? '' : 's'} this week</span></summary>
-      <div class="gaplist">${Object.entries(gaps.reduce((m, x) => { (m[x.ds] = m[x.ds] || []).push(x); return m; }, {})).map(([ds, xs]) => `<div class="gapday"><b>${esc(DOW[dowOf(ds)])} ${esc(shortDate(ds))}</b><span class="gapbtns">${xs.map(x => `<button class="gapitem" data-act="care" data-kid="${esc(x.kid.id)}" data-block="${x.block.key}" data-ds="${ds}">${settings().kids.length > 1 ? `${esc(x.kid.name)} · ` : ''}${esc(x.block.label)}</button>`).join('')}</span></div>`).join('')}</div></details>` : ''}
+      <div class="gaplist">${Object.entries(gaps.reduce((m, x) => { (m[x.ds] = m[x.ds] || []).push(x); return m; }, {})).map(([d, xs]) => `<div class="gapday"><b>${esc(DOW[dowOf(d)])} ${esc(shortDate(d))}</b><span class="gapbtns">${xs.map(x => `<button class="gapitem" data-act="care" data-kid="${esc(x.kid.id)}" data-block="${x.block.key}" data-ds="${d}">${settings().kids.length > 1 ? `${esc(x.kid.name)} · ` : ''}${esc(x.block.label)}</button>`).join('')}</span></div>`).join('')}</div></details>` : ''}
   </section>
   </div>`;
+}
+
+// ---------- Calendar: one day, opening out into its week ----------
+function setDay(ds) {
+  S.day = ds; const ws = mondayOf(ds);
+  if (ws !== S.weekStart) { S.weekStart = ws; syncWatches(); syncNoSchoolWatches(); }
+  schedule();
+}
+function weekStrip(ws) {
+  const t = todayStr();
+  return `<div class="daystrip" role="tablist" aria-label="Days this week">${[...Array(7)].map((_, i) => { const ds = addDays(ws, i); const gn = ds >= t ? gapsFrom(ds, 1).length : 0; const n = itemsOn(ds).length;
+    return `<button type="button" role="tab" class="dsday${ds === S.day ? ' on' : ''}${ds === t ? ' today' : ''}" aria-selected="${ds === S.day}" data-act="cgo" data-ds="${ds}"><span class="dsd">${DOW[dowOf(ds)]}</span><span class="dsn tnum">${parseYmd(ds).getDate()}</span><span class="dsdots">${n ? `<i style="width:${Math.min(n, 4) * 6}px"></i>` : ''}</span>${gn ? '<i class="dsgap" aria-label="has care gaps"></i>' : ''}</button>`; }).join('')}</div>`;
+}
+function renderCalendar() {
+  const ds = S.day, wk = S.calMode === 'week', ws = mondayOf(ds), we = addDays(ws, 6), t = todayStr();
+  const step = wk ? 7 : 1;
+  const onNow = wk ? (t >= ws && t <= we) : ds === t;
+  return `<div class="calbar">
+    <div class="calnav"><button class="iconbtn" data-act="cnav" data-d="${-step}" aria-label="Previous ${wk ? 'week' : 'day'}">‹</button><button class="btn${onNow ? ' now' : ''}" data-act="cgo" data-ds="${t}">Today</button><button class="iconbtn" data-act="cnav" data-d="${step}" aria-label="Next ${wk ? 'week' : 'day'}">›</button></div>
+    <span class="calttl">${wk ? `${esc(shortDate(ws))} – ${esc(shortDate(we))}` : `Week of ${esc(shortDate(ws))}`}</span>
+    <span class="calacts">${S.sample ? '<button class="btn primary" data-act="quickadd">✦ Quick add</button>' : ''}${wk ? `<button class="btn" data-act="newtrip" data-ds="${ds}">✈ Trip</button>` : ''}
+      <span class="seg-ctl" role="group" aria-label="View"><button data-act="cmode" data-m="day" aria-pressed="${!wk}">Day</button><button data-act="cmode" data-m="week" aria-pressed="${wk}">Week</button></span></span>
+  </div>
+  ${wk ? renderWeek() : weekStrip(ws) + renderDay(ds)}`;
 }
 
 // ---------- Lists: tasks and checklists ----------
@@ -1299,33 +1398,21 @@ function renderMeals() {
 }
 
 function renderWeek() {
-  const ws = S.weekStart, we = addDays(ws, 6), t = todayStr();
+  const ws = mondayOf(S.day), t = todayStr();
   const people = settings().people;
   const days = [...Array(7)].map((_, i) => addDays(ws, i));
   const gapCount = weekGaps(ws).length;
-  if (!S.wkDay || S.wkDay < ws || S.wkDay > we) S.wkDay = t >= ws && t <= we ? t : ws;
   return `
-  <div class="weekbar">
-    <h2>${esc(shortDate(ws))} – ${esc(shortDate(we))}</h2>
-    ${S.sample ? '<button class="btn primary" data-act="quickadd">✦ Quick add</button>' : ''}
-    <button class="btn" data-act="newtrip" data-ds="${S.wkDay || ws}">✈ Trip</button>
-    ${gapCount ? `<span class="chip" style="--c:var(--gap)">${gapCount} care gap${gapCount === 1 ? '' : 's'}</span>` : ''}
-    <button class="iconbtn" data-act="wk" data-d="-7" aria-label="Previous week">‹</button>
-    <button class="btn" data-act="wk" data-d="0">This week</button>
-    <button class="iconbtn" data-act="wk" data-d="7" aria-label="Next week">›</button>
-  </div>
   ${gBlock()}
   ${noSchoolBanner(ws, 7)}
-  ${people.length ? `<div class="legend">${people.map(p => `<span class="chip" style="--c:${colorVar(p.color)}">${esc(p.name)}</span>`).join('')}<span class="chip" style="--c:var(--gap)">Nobody yet</span></div>` : ''}
-  <div class="daystrip" role="tablist" aria-label="Day">${days.map(ds => { const gn = ds >= t ? gapsFrom(ds, 1).length : 0;
-    return `<button type="button" role="tab" class="dsday${ds === S.wkDay ? ' on' : ''}${ds === t ? ' today' : ''}" aria-selected="${ds === S.wkDay}" data-act="wkday" data-ds="${ds}"><span class="dsd">${DOW[dowOf(ds)].slice(0, 2)}</span><span class="dsn tnum">${parseYmd(ds).getDate()}</span>${gn ? '<i class="dsgap" aria-label="has gaps"></i>' : ''}</button>`; }).join('')}</div>
+  ${people.length || gapCount ? `<div class="legend">${people.map(p => `<span class="chip" style="--c:${colorVar(p.color)}">${esc(p.name)}</span>`).join('')}${gapCount ? `<span class="chip" style="--c:var(--gap)">${gapCount} care gap${gapCount === 1 ? '' : 's'}</span>` : ''}</div>` : ''}
   <div class="week" id="weekgrid">${days.map(ds => {
     const its = itemsOn(ds).map(i => ({ ...i, ds }));
     const gn = ds >= t ? gapsFrom(ds, 1).length : 0;
     const school = isSchool(ds), hint = calNoSchool(ds);
     const dinner = settings().mealSlots.includes('dinner') ? mealAt(ds, 'dinner') : null;
-    return `<section class="wday${ds === t ? ' is-today' : ''}${ds === S.wkDay ? ' sel' : ''}" aria-label="${esc(longDate(ds))}">
-      <div class="wday-h"><span><span class="dn">${DOW[dowOf(ds)]}</span> <span class="dd">${esc(shortDate(ds))}</span></span>${gn ? `<span class="gapn">${gn} gap${gn === 1 ? '' : 's'}</span>` : ''}</div>
+    return `<section class="wday${ds === t ? ' is-today' : ''}" aria-label="${esc(longDate(ds))}">
+      <div class="wday-h"><button class="wdaygo" data-act="cday" data-ds="${ds}" aria-label="Open ${esc(longDate(ds))}"><span class="dn">${DOW[dowOf(ds)]}</span> <span class="dd">${esc(shortDate(ds))}</span></button>${gn ? `<span class="gapn">${gn} gap${gn === 1 ? '' : 's'}</span>` : ''}</div>
       ${wxLine(ds)}
       ${tripsOn(ds).map(tr => `<button class="tripbar${tr.from === ds ? ' start' : ''}${tr.to === ds ? ' end' : ''}" data-act="trip" data-id="${esc(tr.id)}" title="${esc(tripName(tr))} · ${esc(tripWhen(tr))}">✈ ${esc(tripName(tr))}</button>`).join('')}
       ${settings().kids.length && !tripsOn(ds).some(tr => !tr.with && tripKids(tr).length === settings().kids.length && tr.from < ds && tr.to > ds) ? `<div class="wtype"><button class="pill${school ? ' on' : ''}${hint ? ' warn' : ''}" data-act="daytype" data-ds="${ds}" data-v="${school ? 0 : 1}" aria-label="${school ? 'School day' : 'No school'}. Tap to switch.">${school ? 'School day' : 'No school'}${hint ? ' ?' : ''}</button>${officePeople(ds).map(p => { const on = inOffice(p.id, ds); return `<button class="pill opill${on ? ' on' : ''}" style="--c:${colorVar(p.color)}" data-act="office" data-ds="${ds}" data-p="${esc(p.id)}" data-v="${on ? 0 : 1}" aria-label="${esc(p.name)} ${on ? 'in office' : 'not in office'}. Tap to switch.">${esc(p.name)}: ${on ? 'office' : 'not in office'}</button>`; }).join('')}</div>` : ''}
@@ -1344,27 +1431,78 @@ function renderWeek() {
   }).join('')}</div>`;
 }
 
+// ---------- Tasks: the family's whole to-do load ----------
+const AREAS = [
+  { key: 'home', label: 'Home' }, { key: 'kids', label: 'Kids' }, { key: 'school', label: 'School' }, { key: 'health', label: 'Health' },
+  { key: 'money', label: 'Money & admin' }, { key: 'social', label: 'Gifts & social' }, { key: 'errands', label: 'Errands' }, { key: 'car', label: 'Car & travel' },
+];
+const areaLabel = k => (AREAS.find(a => a.key === k) || {}).label || '';
+const sundayOf = ds => addDays(mondayOf(ds), 6);
+function dueChoices() {
+  const t = todayStr(), d = dowOf(t);
+  const sat = d === 6 ? t : d === 0 ? t : addDays(t, 6 - d);
+  return [{ label: 'Today', ds: t }, { label: 'Tomorrow', ds: addDays(t, 1) }, { label: 'This weekend', ds: sat }, { label: 'Next week', ds: addDays(mondayOf(t), 7) }];
+}
+function dueText(ds) {
+  const t = todayStr();
+  if (ds === t) return 'Today'; if (ds === addDays(t, 1)) return 'Tomorrow';
+  if (ds > t && ds <= sundayOf(t)) return DOW_LONG[dowOf(ds)];
+  return shortDate(ds);
+}
 function taskLi(x) {
   const p = person(x.owner); const late = x.due && x.due < todayStr() && !x.done;
   return `<li class="${x.done ? 'done' : ''}"><input type="checkbox" id="tk-${esc(x.id)}" data-act="tdone" data-id="${esc(x.id)}" ${x.done ? 'checked' : ''} aria-label="Done: ${esc(x.title)}">
-    <button type="button" class="grow tedit" data-act="tedit" data-id="${esc(x.id)}" aria-label="Edit ${esc(x.title)}"><span class="tt">${esc(x.title)}</span>${p ? ` <span class="chip" style="--c:${colorVar(p.color)}">${esc(p.name)}</span>` : ''}${x.repeat ? ` <span class="rep" title="${esc(repeatLabel(x.repeat))}">↻ ${esc(repeatLabel(x.repeat).replace('Every ', '').replace(/^day$/, 'daily').replace(/^week$/, 'weekly').replace(/^month$/, 'monthly').replace(/^year$/, 'yearly'))}</span>` : ''}${x.notes ? `<span class="tnote">${esc(x.notes)}</span>` : ''}</button>
-    <button type="button" class="due tnum${late ? ' late' : ''}${x.due ? '' : ' nodue'}" data-act="tedit" data-id="${esc(x.id)}" aria-label="Change due date">${x.due ? `${late ? 'Overdue · ' : ''}${esc(x.due === todayStr() ? 'Today' : x.due === addDays(todayStr(), 1) ? 'Tomorrow' : shortDate(x.due))}` : '+ Date'}</button>
+    <button type="button" class="grow tedit" data-act="tedit" data-id="${esc(x.id)}" aria-label="Edit ${esc(x.title)}"><span class="tt">${esc(x.title)}</span>${x.repeat ? ` <span class="rep" title="${esc(repeatLabel(x.repeat))}">↻ ${esc(repeatLabel(x.repeat).replace('Every ', '').replace(/^day$/, 'daily').replace(/^week$/, 'weekly').replace(/^month$/, 'monthly').replace(/^year$/, 'yearly'))}</span>` : ''}
+      <span class="tmeta">${p ? `<span class="chip" style="--c:${colorVar(p.color)}">${esc(p.name)}</span>` : '<span class="chip anyone">Anyone</span>'}${x.area ? `<span class="tarea">${esc(areaLabel(x.area))}</span>` : ''}</span>${x.notes ? `<span class="tnote">${esc(x.notes)}</span>` : ''}</button>
+    <button type="button" class="due tnum${late ? ' late' : ''}${x.due ? '' : ' nodue'}" data-act="tedit" data-id="${esc(x.id)}" aria-label="Change due date">${x.due ? esc(dueText(x.due)) : '+ Date'}</button>
     <button class="xbtn" data-act="tdel" data-id="${esc(x.id)}" aria-label="Delete ${esc(x.title)}">×</button></li>`;
 }
+function loadBoard(open) {
+  const t = todayStr(), ppl = settings().people;
+  const rows = [...ppl.map(p => ({ id: p.id, name: p.name, c: colorVar(p.color) })), { id: '-', name: 'Anyone', c: 'var(--na)' }]
+    .map(r => { const xs = open.filter(x => (x.owner && person(x.owner) ? x.owner : '-') === r.id); return { ...r, n: xs.length, late: xs.filter(x => x.due && x.due < t).length, wk: xs.filter(x => x.due && x.due >= t && x.due <= sundayOf(t)).length }; })
+    .filter(r => r.n || S.tOwner === r.id);
+  const total = open.length || 1;
+  return `<div class="load">
+    <div class="loadbar" aria-hidden="true">${rows.filter(r => r.n).map(r => `<i style="flex:${r.n};--c:${r.c}"></i>`).join('')}</div>
+    <div class="loadrows">${rows.map(r => `<button class="loadrow${S.tOwner === r.id ? ' on' : ''}" style="--c:${r.c}" data-act="tfo" data-v="${esc(r.id)}" aria-pressed="${S.tOwner === r.id}"><span class="ln"><span class="dot"></span>${esc(r.name)}</span><span class="lnum tnum">${r.n}</span><span class="lsub">${r.n ? `${Math.round(r.n / total * 100)}% of open` : 'Nothing open'}${r.late ? ` · <b class="late">${r.late} overdue</b>` : ''}${r.wk ? ` · ${r.wk} this week` : ''}</span></button>`).join('')}</div>
+  </div>`;
+}
 function renderTasks() {
-  const open = S.tasks.filter(x => !x.done).sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || (a.createdAt || 0) - (b.createdAt || 0));
-  const done = S.tasks.filter(x => x.done).sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0)).slice(0, 15);
-  const people = settings().people;
-  return `<section class="panel" aria-labelledby="h-t">
-    <div class="panel-head"><h2 id="h-t">Family to-dos</h2><span class="small muted">${open.length} open</span></div>
-    <form class="addrow" id="tform">
-      <span class="withmic"><input type="text" id="t-title" placeholder="Sign permission slip, book dentist…" aria-label="New task" required>${micBtn('t-title')}</span>
-      <select id="t-owner" aria-label="Who's doing it"><option value="">Anyone</option>${people.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select>
-      <input type="date" id="t-due" aria-label="Due date">
-      <button class="btn primary" type="submit">Add task</button>
+  const t = todayStr(), sun = sundayOf(t);
+  const all = S.tasks.filter(x => !x.done);
+  const pick = x => (!S.tOwner || (S.tOwner === '-' ? !(x.owner && person(x.owner)) : x.owner === S.tOwner)) && (!S.tArea || x.area === S.tArea);
+  const open = all.filter(pick).sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || (a.createdAt || 0) - (b.createdAt || 0));
+  const done = S.tasks.filter(x => x.done && pick(x)).sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0)).slice(0, 20);
+  const groups = [
+    { h: 'Overdue', xs: open.filter(x => x.due && x.due < t), cls: 'late' },
+    { h: 'Today', xs: open.filter(x => x.due === t) },
+    { h: 'This week', xs: open.filter(x => x.due > t && x.due <= sun) },
+    { h: 'Later', xs: open.filter(x => x.due > sun) },
+    { h: 'Someday', xs: open.filter(x => !x.due), sub: 'No date yet' },
+  ].filter(g => g.xs.length);
+  const people = settings().people, used = new Set(all.map(x => x.area).filter(Boolean));
+  const fo = S.tOwner ? (S.tOwner === '-' ? 'Anyone' : (person(S.tOwner) || {}).name) : '';
+  return `<section class="panel tasks" aria-labelledby="h-t">
+    <div class="panel-head"><h2 id="h-t" class="big">Family to-dos</h2>${S.sample ? '<button class="btn" data-act="quickadd">✦ Quick add</button>' : ''}</div>
+    ${all.length ? loadBoard(all) : ''}
+    <form class="tadd" id="tform">
+      <span class="withmic"><input type="text" id="t-title" placeholder="Renew passports, RSVP to the party, book the dentist…" aria-label="New task" required>${micBtn('t-title')}</span>
+      <div class="tadd-row">
+        <select id="t-owner" aria-label="Who owns it"><option value="">Anyone</option>${people.map(p => `<option value="${esc(p.id)}"${S.tOwner === p.id ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+        <select id="t-area" aria-label="Area"><option value="">No area</option>${AREAS.map(a => `<option value="${a.key}"${S.tArea === a.key ? ' selected' : ''}>${esc(a.label)}</option>`).join('')}</select>
+        <input type="date" id="t-due" aria-label="Due date">
+        <button class="btn primary" type="submit">Add task</button>
+      </div>
+      <div class="qchips">${dueChoices().map(c => `<button type="button" class="qchip tqd" data-act="tq" data-ds="${c.ds}" aria-pressed="false">${esc(c.label)}</button>`).join('')}</div>
     </form>
-    ${open.length ? `<ul class="checklist" style="margin-top:10px">${open.map(taskLi).join('')}</ul>` : '<p class="empty" style="margin-top:10px">No open tasks. Add the first one above.</p>'}
-    ${done.length ? `<h3 class="eyebrow group-h">Recently done</h3><ul class="checklist">${done.map(taskLi).join('')}</ul>` : ''}
+    <div class="tfilters" role="group" aria-label="Filter by area">
+      <button class="qchip${S.tArea ? '' : ' on'}" data-act="tfa" data-v="${esc(S.tArea)}">All areas</button>${AREAS.filter(a => used.has(a.key) || S.tArea === a.key).map(a => `<button class="qchip${S.tArea === a.key ? ' on' : ''}" data-act="tfa" data-v="${a.key}" aria-pressed="${S.tArea === a.key}">${esc(a.label)}</button>`).join('')}
+      ${fo ? `<button class="qchip on" data-act="tfo" data-v="${esc(S.tOwner)}">${esc(fo)} ×</button>` : ''}
+    </div>
+    ${groups.length ? groups.map(g => `<h3 class="tgroup ${g.cls || ''}">${esc(g.h)} <span class="tnum">${g.xs.length}</span></h3><ul class="checklist">${g.xs.map(taskLi).join('')}</ul>`).join('')
+      : `<p class="empty">${all.length ? 'Nothing open here. Clear a filter to see the rest.' : 'Nothing open. Add whatever is on your mind above: one place for both of you to see it.'}</p>`}
+    ${done.length ? `<details class="tdone"><summary class="eyebrow">Done recently · ${done.length}</summary><ul class="checklist">${done.map(taskLi).join('')}</ul></details>` : ''}
   </section>`;
 }
 
@@ -1535,7 +1673,7 @@ function renderFamily() {
       ${S.gState === 'on' ? `
         <p class="small muted" style="margin:0 0 8px">Pick the calendars to show. This choice is saved on this device only, since each parent sees their own Google account.</p>
         <div class="callist"><label><input type="checkbox" id="cal-primary" data-act="cal" data-id="primary" ${S.selCals.includes('primary') ? 'checked' : ''}> <span class="src" style="--c:${calColor('primary')}"><i></i></span>My main calendar</label>${S.gCals ? S.gCals.map(c => `<label><input type="checkbox" id="cal-${esc(c.id)}" data-act="cal" data-id="${esc(c.id)}" ${S.selCals.includes(c.id) ? 'checked' : ''}> <span class="src" style="--c:${calColor(c.id)}"><i></i></span>${esc(c.summary || c.id)}</label>`).join('') : '<p class="empty">Loading calendars…</p>'}</div>
-        <p class="gnote" style="margin-top:10px">Google Tasks don't come through: the Google Calendar connection only sees calendar events. Keep family to-dos in <a href="#lists">Lists</a> so both of you can see them.</p>` : ''}
+        <p class="gnote" style="margin-top:10px">Google Tasks don't come through: the Google Calendar connection only sees calendar events. Keep family to-dos in <a href="#tasks">Tasks</a> so both of you can see them.</p>` : ''}
     </section>
 
   </div>
@@ -1575,7 +1713,7 @@ function render() {
   else if (!S.canWrite) top = `<div class="banner">You can view this planner but not change it. Ask the owner for edit access.</div>`;
   const v = S.view;
   document.body.classList.toggle('kiosk', v === 'kitchen');
-  const body = v === 'kitchen' ? renderKitchen() : v === 'week' ? renderWeek() : v === 'lists' ? renderListsPage() : v === 'meals' ? renderMeals() : v === 'family' ? renderFamily() : renderToday();
+  const body = v === 'kitchen' ? renderKitchen() : v === 'tasks' ? renderListsPage() : v === 'meals' ? renderMeals() : v === 'family' ? renderFamily() : renderCalendar();
   main.innerHTML = top + body;
   for (const [id, val] of Object.entries(keep)) { const el = document.getElementById(id); if (el && el.tagName !== 'SELECT' && document.activeElement !== el && el.dataset.act !== 'rename' && el.dataset.act !== 'srename') { if (!el.value) el.value = val; } }
   if (focusId) { const el = document.getElementById(focusId); if (el) { el.value = keep[focusId] ?? el.value; el.focus(); if (sel) try { el.setSelectionRange(sel[0], sel[1]); } catch {} } }
@@ -1586,7 +1724,7 @@ function render() {
   // keep the current tab visible when the tab bar scrolls (phones)
   const nav = document.getElementById('tabs'), cur = nav.querySelector('a[aria-current="page"]');
   if (cur && nav.scrollWidth > nav.clientWidth) { const l = cur.offsetLeft - nav.offsetLeft, r = l + cur.offsetWidth; if (l < nav.scrollLeft || r > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = Math.max(0, l - 24); }
-  const wk = document.querySelector('#tabs a[data-v="week"]'); wk.innerHTML = `Week${gapsN ? `<span class="badge" aria-label="${gapsN} care gaps">${gapsN}</span>` : ''}`;
+  const wk = document.querySelector('#tabs a[data-v="calendar"]'); wk.innerHTML = `Calendar${gapsN ? `<span class="badge" aria-label="${gapsN} care gaps">${gapsN}</span>` : ''}`;
 }
 let rq = 0; function scheduleRaw() { cancelAnimationFrame(rq); rq = requestAnimationFrame(render); }
 
@@ -2375,7 +2513,7 @@ async function qaAdd() {
 
 function taskSheet(x, due) {
   const isNew = !x;
-  const t = x ? JSON.parse(JSON.stringify(x)) : { id: uid(), title: '', due: due || '', owner: '', notes: '', done: false };
+  const t = x ? JSON.parse(JSON.stringify(x)) : { id: uid(), title: '', due: due || '', owner: S.tOwner && S.tOwner !== '-' ? S.tOwner : '', area: S.tArea || '', notes: '', done: false };
   const ppl = settings().people;
   openSheet(`
     <h3>${isNew ? 'New task' : 'Edit task'}</h3>
@@ -2383,8 +2521,10 @@ function taskSheet(x, due) {
       <label class="field"><span>Task</span><span class="withmic"><input type="text" id="tf-title" value="${esc(t.title)}" placeholder="Sign permission slip, book dentist…" required>${micBtn('tf-title')}</span></label>
       <div class="fieldrow">
         <label class="field"><span>Due</span><input type="date" id="tf-due" value="${esc(t.due || '')}"></label>
-        <label class="field"><span>Who's doing it</span><select id="tf-owner"><option value="">Anyone</option>${ppl.map(p => `<option value="${esc(p.id)}" ${t.owner === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></label>
+        <label class="field"><span>Who owns it</span><select id="tf-owner"><option value="">Anyone</option>${ppl.map(p => `<option value="${esc(p.id)}" ${t.owner === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></label>
       </div>
+      <div class="qchips">${dueChoices().map(c => `<button type="button" class="qchip" data-x="due" data-ds="${c.ds}">${esc(c.label)}</button>`).join('')}</div>
+      <label class="field"><span>Area</span><select id="tf-area"><option value="">No area</option>${AREAS.map(a => `<option value="${a.key}" ${t.area === a.key ? 'selected' : ''}>${esc(a.label)}</option>`).join('')}</select></label>
       ${t.due ? '<button type="button" class="textlink" data-x="nodate">Remove the due date</button>' : ''}
       <label class="field"><span>Repeats</span><select id="tf-repeat">${REPEATS.map(r => `<option value="${r.key}" ${(t.repeat || '') === r.key ? 'selected' : ''}>${esc(r.label)}</option>`).join('')}</select></label>
       <label class="field"><span>Notes</span><span class="withmic"><textarea id="tf-notes" rows="3" placeholder="Phone number, part number, where it is…">${esc(t.notes || '')}</textarea>${micBtn('tf-notes')}</span></label>
@@ -2398,6 +2538,7 @@ function taskSheet(x, due) {
     sh.addEventListener('click', async e => {
       const b = e.target.closest('[data-x]'); if (!b) return;
       if (b.dataset.x === 'nodate') { sh.querySelector('#tf-due').value = ''; b.remove(); }
+      if (b.dataset.x === 'due') sh.querySelector('#tf-due').value = b.dataset.ds;
       if (b.dataset.x === 'del') { if (b.dataset.sure) { closeSheet(); await write(() => S.db.doc('tasks/' + t.id).delete(), 'Task deleted'); } else { b.dataset.sure = '1'; b.textContent = 'Tap again to delete'; } }
     });
     sh.querySelector('#taskform').addEventListener('submit', async e => {
@@ -2407,7 +2548,7 @@ function taskSheet(x, due) {
       const done = q('#tf-done') ? q('#tf-done').checked : false;
       const repeat = q('#tf-repeat').value;
       let due = q('#tf-due').value; if (repeat && !due) due = todayStr();
-      const next = { title, due, owner: q('#tf-owner').value, notes: q('#tf-notes').value.trim(), repeat, done: !!t.done, doneAt: t.doneAt || 0, nextId: t.nextId || '', createdAt: t.createdAt || Date.now() };
+      const next = { title, due, owner: q('#tf-owner').value, area: q('#tf-area').value, notes: q('#tf-notes').value.trim(), repeat, done: !!t.done, doneAt: t.doneAt || 0, nextId: t.nextId || '', createdAt: t.createdAt || Date.now() };
       closeSheet();
       const ok = await write(() => S.db.doc('tasks/' + t.id).set(next), isNew ? 'Task added' : 'Task saved');
       if (ok && !isNew && done !== !!t.done) { S.tasks = S.tasks.map(y => y.id === t.id ? { ...next, id: t.id } : y); await completeTask(t.id, done); }
@@ -2438,7 +2579,7 @@ async function completeTask(id, done) {
     let msg = 'Done';
     if (x.repeat && !x.nextId) {
       const nid = uid(); const due = nextDue(x.due || todayStr(), x.repeat);
-      const ok = await write(() => S.db.doc('tasks/' + nid).set({ title: x.title, owner: x.owner || '', notes: x.notes || '', repeat: x.repeat, due, done: false, createdAt: Date.now() }));
+      const ok = await write(() => S.db.doc('tasks/' + nid).set({ title: x.title, owner: x.owner || '', area: x.area || '', notes: x.notes || '', repeat: x.repeat, due, done: false, createdAt: Date.now() }));
       if (ok) { upd.nextId = nid; msg = `Done. Next one due ${due === addDays(todayStr(), 1) ? 'tomorrow' : shortDate(due)}`; }
     }
     await write(() => S.db.doc('tasks/' + id).update(upd), msg);
@@ -2547,7 +2688,7 @@ function gRange() {
   const t = todayStr();
   const ws = S.weekStart;
   const start = ws < t ? ws : t;
-  const a = addDays(ws, 7), b = addDays(t, 2);
+  const a = addDays(ws, 8), b = addDays(t, 2);
   return { start, end: a > b ? a : b };
 }
 function syncWatches() {
@@ -2646,8 +2787,13 @@ document.addEventListener('click', async e => {
   if (a === 'ridea-new') { if (guard()) ideaAddSheet(); return; }
   if (a === 'ridea') { ideaSheet(t.dataset.id); return; }
   if (a === 'quickadd') { if (guard()) qaSheet(); return; }
-  if (a === 'wkday') { S.wkDay = t.dataset.ds; schedule(); return; }
-  if (a === 'wk') { const d = Number(t.dataset.d); S.weekStart = d ? addDays(S.weekStart, d) : mondayOf(todayStr()); S.wkDay = d && S.wkDay ? addDays(S.wkDay, d) : todayStr(); syncWatches(); syncNoSchoolWatches(); schedule(); return; }
+  if (a === 'cgo') { setDay(t.dataset.ds); return; }
+  if (a === 'cday') { S.calMode = 'day'; saveLocal('fp.calmode', 'day'); setDay(t.dataset.ds); scrollTo(0, 0); return; }
+  if (a === 'cnav') { setDay(addDays(S.day, Number(t.dataset.d))); return; }
+  if (a === 'cmode') { S.calMode = t.dataset.m; saveLocal('fp.calmode', S.calMode); schedule(); return; }
+  if (a === 'tfo') { S.tOwner = S.tOwner === t.dataset.v ? '' : t.dataset.v; schedule(); return; }
+  if (a === 'tfa') { S.tArea = S.tArea === t.dataset.v ? '' : t.dataset.v; schedule(); return; }
+  if (a === 'tq') { const inp = document.getElementById('t-due'); if (inp) { inp.value = t.dataset.ds; document.querySelectorAll('.tqd').forEach(b => b.setAttribute('aria-pressed', b === t)); } return; }
   if (a === 'gconnect') { connectGoogle(); return; }
   if (a === 'gperm') { try { await S.perms.manage(); location.reload(); } catch { toast("Open this page's Permissions menu to turn Google Calendar back on."); } return; }
   if (a === 'office') { if (guard()) await setOffice(t.dataset.ds, t.dataset.p, t.dataset.v === '1'); return; }
@@ -2725,9 +2871,9 @@ document.addEventListener('submit', async e => {
   }
   if (f.id === 'tform') {
     const title = f.querySelector('#t-title').value.trim(); if (!title) return;
-    const owner = f.querySelector('#t-owner').value, due = f.querySelector('#t-due').value;
-    f.querySelector('#t-title').value = ''; f.querySelector('#t-due').value = '';
-    await write(() => S.db.collection('tasks').doc(uid()).set({ title, owner, due, done: false, createdAt: Date.now() }), 'Task added');
+    const owner = f.querySelector('#t-owner').value, due = f.querySelector('#t-due').value, area = f.querySelector('#t-area').value;
+    f.querySelector('#t-title').value = ''; f.querySelector('#t-due').value = ''; f.querySelectorAll('.tqd').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    await write(() => S.db.collection('tasks').doc(uid()).set({ title, owner, due, area, done: false, createdAt: Date.now() }), 'Task added');
     return;
   }
   if (f.dataset.add) {
@@ -2744,8 +2890,10 @@ document.addEventListener('input', e => { if (e.target.id === 'box-q') { clearTi
 
 function route() {
   const h = (location.hash || '').slice(1);
-  const alias = { groceries: 'meals', tasks: 'lists' };
-  S.view = ['today','week','meals','lists','family','kitchen'].includes(alias[h] || h) ? (alias[h] || h) : 'today';
+  const alias = { groceries: 'meals', lists: 'tasks', today: 'calendar', week: 'calendar' };
+  if (h === 'today') { S.calMode = 'day'; S.day = todayStr(); S.weekStart = mondayOf(S.day); }
+  if (h === 'week') S.calMode = 'week';
+  S.view = ['calendar','meals','tasks','family','kitchen'].includes(alias[h] || h) ? (alias[h] || h) : 'calendar';
   if (S.view !== 'kitchen' && !document.querySelector('.cooking')) keepAwake(false);
   if (S.view === 'kitchen' && loadLocal('fp.kwake', false)) keepAwake(true);
   if (S.view === 'family' && S.mcp && S.gState === 'on' && !S.gCals) loadCalendars();
@@ -2754,25 +2902,24 @@ function route() {
 window.addEventListener('hashchange', route);
 // Phones: swipe left/right on the Week view to move a day.
 let swipe = null;
-document.addEventListener('touchstart', e => { const g = e.target.closest && e.target.closest('#weekgrid'); swipe = g && e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+document.addEventListener('touchstart', e => { const g = e.target.closest && e.target.closest('#dayview, .daystrip'); swipe = g && e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
 document.addEventListener('touchend', e => {
-  if (!swipe || S.view !== 'week' || !matchMedia('(max-width: 760px)').matches) { swipe = null; return; }
+  if (!swipe || S.view !== 'calendar' || S.calMode !== 'day' || !matchMedia('(max-width: 760px)').matches) { swipe = null; return; }
   const dx = e.changedTouches[0].clientX - swipe.x, dy = e.changedTouches[0].clientY - swipe.y; swipe = null;
   if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) * 0.6) return;
-  const next = addDays(S.wkDay || todayStr(), dx < 0 ? 1 : -1), ws = mondayOf(next);
-  if (ws !== S.weekStart) { S.weekStart = ws; syncWatches(); syncNoSchoolWatches(); }
-  S.wkDay = next; schedule();
+  setDay(addDays(S.day, dx < 0 ? 1 : -1));
 }, { passive: true });
 
 // ---------- boot ----------
 function defaultMealWeek() { const t = todayStr(); return dowOf(t) === 0 ? addDays(t, 1) : mondayOf(t); }
-S.weekStart = mondayOf(todayStr());
+S.day = todayStr();
+S.weekStart = mondayOf(S.day);
 S.mealWeek = defaultMealWeek();
 S.fromCache = loadCache();
 route();
 // a new day while the page stays open
 let lastDay = todayStr();
-setInterval(() => { if (todayStr() !== lastDay) { lastDay = todayStr(); S.weekStart = mondayOf(lastDay); syncWatches(); syncNoSchoolWatches(); schedule(); } }, 60000);
+setInterval(() => { if (todayStr() !== lastDay) { const was = lastDay; lastDay = todayStr(); if (S.day === was) setDay(lastDay); else schedule(); } }, 60000);
 
 (async () => {
   const c = window.claude;
