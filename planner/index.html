@@ -773,6 +773,90 @@ h2.big { font-size: 2rem; font-weight: 400; }
   main { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
   body.kiosk nav.tabs { display: none; }
 }
+
+/* person filter avatars */
+.whobar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--surface); background: var(--c); color: #fff; font-family: var(--font-display); font-size: 1.25rem; display: grid; place-items: center; padding: 0; box-shadow: 0 0 0 1px var(--line); transition: opacity .15s, transform .15s; }
+.avatar.on { box-shadow: 0 0 0 2px var(--pepita); transform: scale(1.06); }
+.avatar.dim { opacity: .35; }
+.avatar .sr, .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.whoall { border: 0; background: none; font-family: var(--font-mono); font-size: .78rem; color: var(--cognac); text-decoration: underline; text-underline-offset: 3px; padding: 8px 6px; }
+/* person stripe on events, dots for everyone on it */
+.ev.who { box-shadow: inset 3px 0 0 var(--c); border-radius: 2px 6px 6px 2px; padding-left: 10px; }
+.wev .ev.who { background: color-mix(in srgb, var(--c) 7%, var(--surface)); }
+.pdots { display: inline-flex; gap: 2px; margin-left: 6px; vertical-align: 1px; }
+.pdots i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px var(--surface); }
+.elist li { box-shadow: inset 2px 0 0 var(--c); padding-left: 8px; }
+/* week columns: tinted today, big date numerals */
+.wday-h .dnum { font-family: var(--font-display); font-size: 1.5rem; line-height: 1; margin-left: 4px; }
+.wday.is-today { background: color-mix(in srgb, var(--pepita) 9%, var(--surface)); }
+.wday.is-today .dnum { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--cognac); color: var(--parchment); font-size: 1.25rem; }
+.wday.past { opacity: .7; }
+.week .wday { min-height: 260px; }
+/* month */
+.calttl.big { font-family: var(--font-display); font-size: 1.6rem; color: var(--fg); }
+.month { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.mhead, .mrow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.mhead span { padding: 8px 10px; font-family: var(--font-mono); font-size: .74rem; color: var(--brass); border-bottom: 1px solid var(--brass); }
+.mcell { min-height: 118px; padding: 4px 5px 6px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mrow .mcell:last-child { border-right: 0; }
+.mcell.other { background: color-mix(in srgb, var(--sunk) 45%, var(--surface)); }
+.mcell.other .mnum { color: var(--muted); }
+.mcell.past .mchip { opacity: .6; }
+.mcell.today { background: color-mix(in srgb, var(--pepita) 10%, var(--surface)); }
+.mnum { position: relative; align-self: flex-start; border: 0; background: none; padding: 2px 4px; font-family: var(--font-display); font-size: 1.35rem; line-height: 1; color: var(--fg); }
+.mcell.today .mnum span { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--cognac); color: var(--parchment); font-size: 1.1rem; }
+.mnum .dsgap { top: 0; right: -8px; }
+.mchip { display: block; width: 100%; text-align: left; border: 0; border-radius: 2px; padding: 2px 5px; font-size: .8rem; line-height: 1.3; background: color-mix(in srgb, var(--c, var(--brass)) 12%, var(--surface)); box-shadow: inset 2px 0 0 var(--c, var(--brass)); color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mchip .mt { font-family: var(--font-mono); font-size: .68rem; color: var(--muted); }
+.mchip.trip { background: var(--green); color: var(--accent-ink); box-shadow: none; font-family: var(--font-mono); font-size: .7rem; }
+.mchip.dinner { --c: var(--cognac); font-style: italic; }
+.mchip.task { --c: var(--pepita); }
+.mmore { border: 0; background: none; text-align: left; padding: 0 5px; font-family: var(--font-mono); font-size: .68rem; color: var(--cognac); }
+@media (max-width: 760px) {
+  .mcell { min-height: 64px; padding: 2px; }
+  .mchip { font-size: 0; padding: 0; height: 5px; border-radius: 3px; background: var(--c, var(--brass)); box-shadow: none; }
+  .mchip.trip { background: var(--green); }
+  .mmore { font-size: .62rem; padding: 0 2px; }
+  .mnum { font-size: 1.05rem; padding: 2px; }
+  .mhead span { padding: 6px 4px; text-align: center; }
+}
+/* agenda */
+.agenda { display: grid; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 18px; }
+.aday { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+.aday:first-child { border-top: 0; }
+.aday.today .anum { color: var(--cognac); }
+.ahead { display: flex; gap: 8px; align-items: flex-start; border: 0; background: none; padding: 0; text-align: left; color: inherit; }
+.anum { font-family: var(--font-display); font-size: 2.6rem; line-height: .9; }
+.adow { font-family: var(--font-mono); font-size: .72rem; color: var(--brass); padding-top: 4px; }
+.abody { display: grid; gap: 4px; min-width: 0; }
+.adinner { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; text-align: left; border: 0; background: none; padding: 7px 6px; font-style: italic; color: var(--cognac); }
+@media (max-width: 520px) { .aday { grid-template-columns: 1fr; gap: 6px; } .anum { font-size: 2rem; } .agenda { padding: 0 12px; } }
+/* drag and drop */
+[draggable="true"] { cursor: grab; -webkit-user-drag: element; }
+.dragging { opacity: .45; }
+body.is-dragging [data-drop] { transition: background .12s, box-shadow .12s; }
+[data-drop].over { box-shadow: inset 0 0 0 2px var(--pepita) !important; background: color-mix(in srgb, var(--pepita) 16%, var(--surface)) !important; }
+/* floating add button */
+.fab { position: fixed; right: max(22px, env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 7; width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--brass-light); background: var(--cognac); color: var(--parchment); font-size: 2rem; line-height: 1; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(43,29,22,.35); }
+.fab:hover { background: var(--cognac-deep); }
+@media (max-width: 760px) { .fab { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); width: 56px; height: 56px; } }
+.opt .ico { width: 22px; height: 22px; color: var(--cognac); }
+/* photos */
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.ph { position: relative; aspect-ratio: 1; border-radius: 3px; overflow: hidden; background: var(--sunk); }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ph .xbtn { position: absolute; top: 4px; right: 4px; background: rgba(43,29,22,.7); color: #fff; border-radius: 12px; font-size: .85rem; padding: 1px 7px; }
+.ph .xbtn.sure { background: var(--gap); font-size: .72rem; }
+.k-photo { padding: 0; overflow: hidden; min-height: 260px; }
+.k-photo img { width: 100%; height: 100%; max-height: 420px; object-fit: cover; display: block; }
+#saver { position: fixed; inset: 0; z-index: 50; background: #0d0a08; cursor: pointer; }
+#saver .sv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 1.6s ease; }
+#saver .sv.on { opacity: 1; }
+.sv-clock { position: absolute; left: 32px; bottom: 28px; display: grid; color: #f2e8d3; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+.sv-clock span:first-child { font-family: var(--font-display); font-size: 5rem; line-height: 1; }
+.sv-clock span:last-child { font-family: var(--font-mono); font-size: 1rem; }
+@media (prefers-reduced-motion: reduce) { #saver .sv { transition: none; } .avatar { transition: none; } }
 </style>
 
 <header class="top">
@@ -829,7 +913,7 @@ const DEFAULT_SETTINGS = {
 
 // ---------- state ----------
 const S = {
-  view: 'dash', sub: loadLocal('fp.sub', {}), crewSel: '', dinners: [], guests: [], notes: [],
+  view: 'dash', sub: loadLocal('fp.sub', {}), who: loadLocal('fp.who', ''), photos: [], assets: null, crewSel: '', dinners: [], guests: [], notes: [],
   weekStart: null, day: null, calMode: loadLocal('fp.calmode', 'day'), tOwner: '', tArea: '',
   db: null, user: null, mcp: null, perms: null,
   dbReady: false, dbMissing: false, canWrite: true,
@@ -1224,16 +1308,17 @@ function calColor(id) { const i = Math.max(0, S.selCals.indexOf(id)); return col
 // ---------- rendering ----------
 function evItem(it, compact) {
   const meta = [];
-  let owner = '', kids = [];
-  if (it.kind === 'p') { owner = it.e.owner; kids = it.e.kids || []; }
-  else { const m = S.gmeta[it.ev.id]; if (m) { owner = m.owner; kids = m.kids || []; } }
-  for (const kId of kids) { const k = kid(kId); if (k) meta.push(`<span class="chip" style="--c:${colorVar(k.color)}">${esc(k.name)}</span>`); }
-  if (owner && person(owner)) meta.push(`<span class="chip" style="--c:${ownerColor(owner)}">${esc(person(owner).name)} on it</span>`);
+  let owners = [], kids = [];
+  if (it.kind === 'p') { owners = ownersOf(it.e); kids = it.e.kids || []; }
+  else { const m = S.gmeta[it.ev.id]; if (m) { owners = ownersOf(m); kids = m.kids || []; } }
+  const ids = whoIds(it);
+  if (!compact) for (const kId of kids) { const k = kid(kId); if (k) meta.push(`<span class="chip" style="--c:${colorVar(k.color)}">${esc(k.name)}</span>`); }
+  if (!compact) for (const o of owners) if (person(o)) meta.push(`<span class="chip" style="--c:${ownerColor(o)}">${esc(person(o).name)}</span>`);
   if (it.kind === 'g') meta.push(`<span class="src" style="--c:${calColor(it.cal)}"><i></i>${esc(calName(it.cal))}</span>`);
   else if (it.e.repeat && it.e.repeat.days && it.e.repeat.days.length) meta.push('<span>Repeats</span>');
   const t = it.allDay ? 'All day' : fmtTime(it.start);
   const data = it.kind === 'p' ? `data-act="ev" data-id="${esc(it.e.id)}"` : `data-act="gev" data-id="${esc(it.ev.id)}" data-cal="${esc(it.cal)}"`;
-  return `<button class="ev" ${data} data-ds="${esc(it.ds || '')}"><span class="t tnum">${esc(t)}</span><span><span class="ttl">${esc(it.title)}</span>${meta.length ? `<span class="meta">${meta.join('')}</span>` : ''}</span></button>`;
+  return `<button class="ev${ids.length ? ' who' : ''}" style="--c:${ids.length ? memberColor(ids[0]) : 'transparent'}" ${data} data-ds="${esc(it.ds || '')}"${canDragEv(it) ? ` draggable="true" data-drag="ev|${esc(it.e.id)}"` : ''}><span class="t tnum">${esc(t)}</span><span><span class="ttl">${esc(it.title)}</span>${compact ? dotsFor(ids) : ''}${meta.length ? `<span class="meta">${meta.join('')}</span>` : ''}</span></button>`;
 }
 function careRows(ds) {
   const kids = settings().kids;
@@ -1296,6 +1381,7 @@ function renderKitchen() {
       <section class="k-card"><h2>Today</h2>${kEvents(t, 6)}</section>
       <section class="k-card"><h2>Dinner</h2>${d ? `<button class="k-dinner" ${d.recipeId && recipe(d.recipeId) ? `data-act="kcook" data-id="${esc(d.recipeId)}"` : 'disabled'}>${esc(d.name)}${d.recipeId && recipe(d.recipeId) && (recipe(d.recipeId).steps || []).length ? '<span class="k-sub">Tap to cook</span>' : ''}</button>` : '<p class="k-empty">Not planned yet.</p>'}
         ${due.length ? `<h2 style="margin-top:14px">To do today</h2><ul class="k-tasks">${due.slice(0, 5).map(x => `<li>${esc(x.title)}${x.due < t ? ' <span class="late">overdue</span>' : ''}${person(x.owner) ? ` <span class="k-sub">· ${esc(person(x.owner).name)}</span>` : ''}</li>`).join('')}</ul>` : ''}</section>
+      ${(S.photos || []).length ? `<section class="k-card k-photo"><img id="k-photo" src="${esc(photoUrl(S.photos[kPhotoN % S.photos.length]))}" alt="Family photo"></section>` : ''}
       <section class="k-card k-span k-tom"><h2>Tomorrow · ${esc(DOW_LONG[dowOf(tm)])}${isSchool(tm) ? '' : ' · no school'}</h2><div class="k-tomgrid"><div>${kCare(tm, true)}</div><div>${kEvents(tm, 4)}</div></div></section>
     </div>
   </div>`;
@@ -1498,7 +1584,7 @@ function dayPills(ds) {
   return `<div class="wtype">${settings().kids.length ? `<button class="pill${school ? ' on' : ''}${hint ? ' warn' : ''}" data-act="daytype" data-ds="${ds}" data-v="${school ? 0 : 1}" aria-label="${school ? 'School day' : 'No school'}. Tap to switch.">${school ? 'School day' : 'No school'}${hint ? ' ?' : ''}</button>` : ''}${officePeople(ds).map(p => { const on = inOffice(p.id, ds); return `<button class="pill opill${on ? ' on' : ''}" style="--c:${colorVar(p.color)}" data-act="office" data-ds="${ds}" data-p="${esc(p.id)}" data-v="${on ? 0 : 1}" aria-label="${esc(p.name)} ${on ? 'in office' : 'not in office'}. Tap to switch.">${esc(p.name)}: ${on ? 'office' : 'not in office'}</button>`; }).join('')}</div>`;
 }
 function kidLines(ds) {
-  const kids = settings().kids;
+  const kids = kidsFor();
   if (!kids.length) return `<p class="empty">Add your kids in <a href="#family">Crew settings</a> to track who has them.</p>`;
   return kids.map(k => { const open = S.openKid === k.id + '|' + ds;
     return `<div class="kidline-wrap"><button class="kidline${open ? ' open' : ''}" data-act="kidexp" data-k="${esc(k.id)}" data-ds="${ds}" aria-expanded="${open}"><span class="kname"><span class="dot" style="--c:${colorVar(k.color)}"></span>${esc(k.name)}</span><span class="ksum">${kidSummary(k, ds)}</span><span class="chev" aria-hidden="true">›</span></button>
@@ -1522,9 +1608,9 @@ function wxMini(ds) {
 function dayWord(ds) { const t = todayStr(); return ds === t ? 'Today' : ds === addDays(t, 1) ? 'Tomorrow' : ds === addDays(t, -1) ? 'Yesterday' : DOW_LONG[dowOf(ds)]; }
 function renderDay(ds) {
   const t = todayStr(), nx = addDays(ds, 1);
-  const items = itemsOn(ds).map(i => ({ ...i, ds }));
-  const nItems = itemsOn(nx);
-  const due = S.tasks.filter(x => !x.done && x.due && (ds === t ? x.due <= t : x.due === ds)).sort((a, b) => a.due.localeCompare(b.due));
+  const items = itemsFor(ds).map(i => ({ ...i, ds }));
+  const nItems = itemsFor(nx);
+  const due = tasksFor(S.tasks).filter(x => !x.done && x.due && (ds === t ? x.due <= t : x.due === ds)).sort((a, b) => a.due.localeCompare(b.due));
   const dinner = dinnerFor(ds);
   const gaps = weekGaps(mondayOf(ds));
   return `<div class="calm" id="dayview">
@@ -1545,7 +1631,7 @@ function renderDay(ds) {
   <section class="panel" aria-labelledby="h-tom">
     <div class="panel-head"><h2 id="h-tom">${ds === t ? 'Tomorrow' : 'Next day'} · ${esc(DOW_LONG[dowOf(nx)])}</h2><button class="textlink" data-act="cgo" data-ds="${nx}">Open ›</button></div>
     ${tripBanner(nx).replace(/tripbanner/g, 'tripbanner slim')}
-    ${settings().kids.map(k => `<p class="calmline"><span class="kname"><span class="dot" style="--c:${colorVar(k.color)}"></span>${esc(k.name)}</span> <span class="ksum">${kidSummary(k, nx)}</span></p>`).join('')}
+    ${kidsFor().map(k => `<p class="calmline"><span class="kname"><span class="dot" style="--c:${colorVar(k.color)}"></span>${esc(k.name)}</span> <span class="ksum">${kidSummary(k, nx)}</span></p>`).join('')}
     <p class="calmline muted">${nItems.length ? `${nItems.length} event${nItems.length === 1 ? '' : 's'}: ${esc(nItems.slice(0, 3).map(i => i.title).join(', '))}${nItems.length > 3 ? '…' : ''}` : 'Nothing on the calendar.'}</p>
     ${gaps.length ? `<details class="gapsfold"><summary><span class="chip" style="--c:var(--gap)">${gaps.length} care gap${gaps.length === 1 ? '' : 's'} this week</span></summary>
       <div class="gaplist">${Object.entries(gaps.reduce((m, x) => { (m[x.ds] = m[x.ds] || []).push(x); return m; }, {})).map(([d, xs]) => `<div class="gapday"><b>${esc(DOW[dowOf(d)])} ${esc(shortDate(d))}</b><span class="gapbtns">${xs.map(x => `<button class="gapitem" data-act="care" data-kid="${esc(x.kid.id)}" data-block="${x.block.key}" data-ds="${d}">${settings().kids.length > 1 ? `${esc(x.kid.name)} · ` : ''}${esc(x.block.label)}</button>`).join('')}</span></div>`).join('')}</div></details>` : ''}
@@ -1556,8 +1642,8 @@ function renderDay(ds) {
 // ---------- Calendar: one day, opening out into its week ----------
 function setDay(ds) {
   S.day = ds; const ws = mondayOf(ds);
-  if (ws !== S.weekStart) { S.weekStart = ws; syncWatches(); syncNoSchoolWatches(); }
-  schedule();
+  if (ws !== S.weekStart) { S.weekStart = ws; syncNoSchoolWatches(); }
+  syncWatches(); schedule();
 }
 function weekStrip(ws) {
   const t = todayStr();
@@ -1565,16 +1651,22 @@ function weekStrip(ws) {
     return `<button type="button" role="tab" class="dsday${ds === S.day ? ' on' : ''}${ds === t ? ' today' : ''}" aria-selected="${ds === S.day}" data-act="cgo" data-ds="${ds}"><span class="dsd">${DOW[dowOf(ds)]}</span><span class="dsn tnum">${parseYmd(ds).getDate()}</span><span class="dsdots">${n ? `<i style="width:${Math.min(n, 4) * 6}px"></i>` : ''}</span>${gn ? '<i class="dsgap" aria-label="has care gaps"></i>' : ''}</button>`; }).join('')}</div>`;
 }
 function renderCalendar() {
-  const ds = S.day, wk = S.calMode === 'week', ws = mondayOf(ds), we = addDays(ws, 6), t = todayStr();
-  const step = wk ? 7 : 1;
-  const onNow = wk ? (t >= ws && t <= we) : ds === t;
+  fixWho();
+  const ds = S.day, mode = S.calMode, ws = mondayOf(ds), we = addDays(ws, 6), t = todayStr();
+  const f = firstOfMonth(ds);
+  const onNow = mode === 'week' ? (t >= ws && t <= we) : mode === 'month' ? t.slice(0, 7) === ds.slice(0, 7) : ds === t;
+  const unit = { day: 'day', week: 'week', month: 'month', agenda: 'four weeks' }[mode];
+  const ttl = mode === 'week' ? `${shortDate(ws)} – ${shortDate(we)}` : mode === 'month' ? monthName(f) : mode === 'agenda' ? `${shortDate(ds)} – ${shortDate(addDays(ds, 27))}` : `Week of ${shortDate(ws)}`;
+  const body = mode === 'week' ? renderWeek() : mode === 'month' ? `${gBlock()}${renderMonth()}` : mode === 'agenda' ? `${gBlock()}${renderAgenda()}` : weekStrip(ws) + renderDay(ds);
   return `<div class="calbar">
-    <div class="calnav"><button class="iconbtn" data-act="cnav" data-d="${-step}" aria-label="Previous ${wk ? 'week' : 'day'}">‹</button><button class="btn${onNow ? ' now' : ''}" data-act="cgo" data-ds="${t}">Today</button><button class="iconbtn" data-act="cnav" data-d="${step}" aria-label="Next ${wk ? 'week' : 'day'}">›</button></div>
-    <span class="calttl">${wk ? `${esc(shortDate(ws))} – ${esc(shortDate(we))}` : `Week of ${esc(shortDate(ws))}`}</span>
-    <span class="calacts">${S.sample ? '<button class="btn primary" data-act="quickadd">✦ Quick add</button>' : ''}${wk ? `<button class="btn" data-act="newtrip" data-ds="${ds}">✈ Trip</button>` : ''}
-      <span class="seg-ctl" role="group" aria-label="View"><button data-act="cmode" data-m="day" aria-pressed="${!wk}">Day</button><button data-act="cmode" data-m="week" aria-pressed="${wk}">Week</button></span></span>
+    <div class="calnav"><button class="iconbtn" data-act="cnav" data-d="-1" aria-label="Previous ${unit}">‹</button><button class="btn${onNow ? ' now' : ''}" data-act="cgo" data-ds="${t}">Today</button><button class="iconbtn" data-act="cnav" data-d="1" aria-label="Next ${unit}">›</button></div>
+    <span class="calttl${mode === 'month' ? ' big' : ''}">${esc(ttl)}</span>
+    <span class="calacts">${S.sample ? '<button class="btn primary" data-act="quickadd">✦ Quick add</button>' : ''}
+      <span class="seg-ctl" role="group" aria-label="View">${['day', 'week', 'month', 'agenda'].map(m => `<button data-act="cmode" data-m="${m}" aria-pressed="${mode === m}">${m[0].toUpperCase() + m.slice(1)}</button>`).join('')}</span></span>
   </div>
-  ${wk ? renderWeek() : weekStrip(ws) + renderDay(ds)}`;
+  ${whoBar()}
+  ${body}
+  <button class="fab" data-act="fab" aria-label="Add to ${esc(longDate(ds))}">+</button>`;
 }
 
 // ---------- Lists: tasks and checklists ----------
@@ -1607,27 +1699,27 @@ function renderWeek() {
   return `
   ${gBlock()}
   ${noSchoolBanner(ws, 7)}
-  ${people.length || gapCount ? `<div class="legend">${people.map(p => `<span class="chip" style="--c:${colorVar(p.color)}">${esc(p.name)}</span>`).join('')}${gapCount ? `<span class="chip" style="--c:var(--gap)">${gapCount} care gap${gapCount === 1 ? '' : 's'}</span>` : ''}</div>` : ''}
+  ${gapCount ? `<div class="legend"><span class="chip" style="--c:var(--gap)">${gapCount} care gap${gapCount === 1 ? '' : 's'}</span></div>` : ''}
   <div class="week" id="weekgrid">${days.map(ds => {
-    const its = itemsOn(ds).map(i => ({ ...i, ds }));
+    const its = itemsFor(ds).map(i => ({ ...i, ds }));
     const gn = ds >= t ? gapsFrom(ds, 1).length : 0;
     const school = isSchool(ds), hint = calNoSchool(ds);
     const dinner = dinnerFor(ds);
-    return `<section class="wday${ds === t ? ' is-today' : ''}" aria-label="${esc(longDate(ds))}">
-      <div class="wday-h"><button class="wdaygo" data-act="cday" data-ds="${ds}" aria-label="Open ${esc(longDate(ds))}"><span class="dn">${DOW[dowOf(ds)]}</span> <span class="dd">${esc(shortDate(ds))}</span></button>${gn ? `<span class="gapn">${gn} gap${gn === 1 ? '' : 's'}</span>` : ''}</div>
+    return `<section class="wday${ds === t ? ' is-today' : ''}${ds < t ? ' past' : ''}" data-drop="${ds}" aria-label="${esc(longDate(ds))}">
+      <div class="wday-h"><button class="wdaygo" data-act="cday" data-ds="${ds}" aria-label="Open ${esc(longDate(ds))}"><span class="dn">${DOW[dowOf(ds)]}</span> <span class="dnum tnum">${parseYmd(ds).getDate()}</span></button>${gn ? `<span class="gapn">${gn} gap${gn === 1 ? '' : 's'}</span>` : ''}</div>
       ${wxLine(ds)}
       ${tripsOn(ds).map(tr => `<button class="tripbar${tr.from === ds ? ' start' : ''}${tr.to === ds ? ' end' : ''}" data-act="trip" data-id="${esc(tr.id)}" title="${esc(tripName(tr))} · ${esc(tripWhen(tr))}">✈ ${esc(tripName(tr))}</button>`).join('')}
       ${settings().kids.length && !tripsOn(ds).some(tr => !tr.with && tripKids(tr).length === settings().kids.length && tr.from < ds && tr.to > ds) ? `<div class="wtype"><button class="pill${school ? ' on' : ''}${hint ? ' warn' : ''}" data-act="daytype" data-ds="${ds}" data-v="${school ? 0 : 1}" aria-label="${school ? 'School day' : 'No school'}. Tap to switch.">${school ? 'School day' : 'No school'}${hint ? ' ?' : ''}</button>${officePeople(ds).map(p => { const on = inOffice(p.id, ds); return `<button class="pill opill${on ? ' on' : ''}" style="--c:${colorVar(p.color)}" data-act="office" data-ds="${ds}" data-p="${esc(p.id)}" data-v="${on ? 0 : 1}" aria-label="${esc(p.name)} ${on ? 'in office' : 'not in office'}. Tap to switch.">${esc(p.name)}: ${on ? 'office' : 'not in office'}</button>`; }).join('')}</div>` : ''}
-      ${settings().kids.length ? `<div class="wcare">${settings().kids.map(k => `<div class="wkid">${settings().kids.length > 1 ? `<span class="kn"><span class="dot" style="--c:${colorVar(k.color)}"></span>${esc(k.name)}</span>` : ''}<div class="strip">${ (() => { const tr = tripFor(k.id, ds); const bl = blocksFor(k, ds);
+      ${kidsFor().length ? `<div class="wcare">${kidsFor().map(k => `<div class="wkid">${settings().kids.length > 1 ? `<span class="kn"><span class="dot" style="--c:${colorVar(k.color)}"></span>${esc(k.name)}</span>` : ''}<div class="strip">${ (() => { const tr = tripFor(k.id, ds); const bl = blocksFor(k, ds);
           return tr && bl.length && bl.every(b => ownerOf(k.id, b.key, ds).src === 'trip') ? `<button class="seg tripseg" data-act="trip" data-id="${esc(tr.id)}"><span class="so">${tr.with && person(tr.with) ? `With ${esc(person(tr.with).name)}` : 'On the trip'}</span></button>` : ''; })() || 
         blocksFor(k, ds).map(b => { const o = ownerOf(k.id, b.key, ds); const gap = !isCovered(o.v);
           return `<button class="seg ${gap ? 'gap' : o.v === 'na' ? 'na' : ''}" style="--c:${ownerColor(o.v)}" data-act="care" data-kid="${esc(k.id)}" data-block="${b.key}" data-ds="${ds}" aria-label="${esc(b.label)}: ${esc(ownerLabel(gap ? '' : o.v))}"><span class="sl">${esc(b.label)}</span><span class="so">${esc(gap ? 'Nobody' : o.v === 'na' ? '—' : o.v === 'trip' ? tripName(o.trip) : ownerLabel(o.v))}</span></button>`; }).join('')
       }</div></div>`).join('')}</div>` : ''}
       <div class="wev">${its.map(i => evItem(i, true)).join('')}</div>
-      ${(() => { const due = tasksDue(ds); const late = ds === t ? S.tasks.filter(x => !x.done && x.due && x.due < t) : [];
+      ${(() => { const due = tasksFor(tasksDue(ds)); const late = ds === t ? tasksFor(S.tasks).filter(x => !x.done && x.due && x.due < t) : [];
         const all = [...late, ...due]; if (!all.length) return '';
-        return `<ul class="wtasks" aria-label="Tasks due">${all.map(x => { const p = person(x.owner); return `<li class="${x.done ? 'done' : ''}"><input type="checkbox" id="wt-${esc(ds)}-${esc(x.id)}" data-act="tdone" data-id="${esc(x.id)}" ${x.done ? 'checked' : ''} aria-label="Done: ${esc(x.title)}"><button type="button" class="tedit" data-act="tedit" data-id="${esc(x.id)}">${esc(x.title)}${x.repeat ? ' <span class="small muted">↻</span>' : ''}${x.due < ds ? ' <span class="late small">overdue</span>' : ''}${p ? ` <span class="small muted">· ${esc(p.name)}</span>` : ''}</button></li>`; }).join('')}</ul>`; })()}
-      ${dinner ? `<button class="wdinner" ${dinner.act}><span class="sl">Dinner</span> ${esc(dinner.name)}</button>` : ''}
+        return `<ul class="wtasks" aria-label="Tasks due">${all.map(x => { const p = person(x.owner); return `<li class="${x.done ? 'done' : ''}" draggable="true" data-drag="task|${esc(x.id)}"><input type="checkbox" id="wt-${esc(ds)}-${esc(x.id)}" data-act="tdone" data-id="${esc(x.id)}" ${x.done ? 'checked' : ''} aria-label="Done: ${esc(x.title)}"><button type="button" class="tedit" data-act="tedit" data-id="${esc(x.id)}">${esc(x.title)}${x.repeat ? ' <span class="small muted">↻</span>' : ''}${x.due < ds ? ' <span class="late small">overdue</span>' : ''}${p ? ` <span class="small muted">· ${esc(p.name)}</span>` : ''}</button></li>`; }).join('')}</ul>`; })()}
+      ${dinner ? `<button class="wdinner" ${dinner.act}${dinner.drag ? ` draggable="true" data-drag="${dinner.drag}"` : ''}><span class="sl">Dinner</span> ${esc(dinner.name)}</button>` : ''}
       <div class="wadds"><button class="wadd" data-act="newev" data-ds="${ds}">+ Event</button><button class="wadd" data-act="newtask" data-ds="${ds}">+ Task</button></div>
     </section>`;
   }).join('')}</div>`;
@@ -1892,7 +1984,9 @@ function renderFamily() {
   </section>
   <section class="panel" aria-labelledby="h-kd">
     <div class="panel-head"><h2 id="h-kd">Kitchen display</h2><a class="btn" href="#kitchen">Open it</a></div>
-    <p class="small muted" style="margin:0">A big-text view for a tablet or old phone on the counter: today's care, events, weather, dinner and tomorrow. It updates by itself and dims at night. On that device, open the planner, tap Kitchen display, then Keep screen on.</p>
+    <p class="small muted" style="margin:0">A big-text view for a tablet or old phone on the counter: the clock and weather, today's care, events, dinner and tomorrow, and your family photos. It updates by itself and dims at night. On that device, open the planner, tap Kitchen display, then Keep screen on.</p>
+    <h3 class="eyebrow group-h">Family photos</h3>
+    ${photosPanel()}
   </section>
   <section class="panel" aria-labelledby="h-bk">
     <div class="panel-head"><h2 id="h-bk">Backups</h2></div>
@@ -1908,6 +2002,135 @@ function renderFamily() {
   </section>
   <section class="panel"><h2 style="margin-bottom:6px">Sharing</h2><p class="small muted" style="margin:0">To let another parent edit, share this page with them and give them edit access. Everything here except the Google Calendar events is shared; each person connects their own Google account.</p></section>`;
 }
+
+// ---------- who's who: people on an item, filters ----------
+const ownersOf = o => (o && Array.isArray(o.owners) && o.owners.length ? o.owners : (o && o.owner ? [o.owner] : []));
+function whoIds(it) { const m = it.kind === 'p' ? it.e : (S.gmeta[it.ev.id] || {}); return [...ownersOf(m), ...(m.kids || [])].filter(id => person(id) || kid(id)); }
+const memberColor = id => { const p = person(id) || kid(id); return p ? colorVar(p.color) : 'var(--o8)'; };
+function fixWho() { if (S.who && S.settings && !person(S.who) && !kid(S.who)) S.who = ''; }
+const isKidWho = () => S.who && !!kid(S.who);
+const itemsFor = ds => itemsOn(ds).filter(it => !S.who || whoIds(it).includes(S.who));
+const tasksFor = xs => !S.who ? xs : isKidWho() ? [] : xs.filter(x => x.owner === S.who);
+const kidsFor = () => isKidWho() ? settings().kids.filter(k => k.id === S.who) : settings().kids;
+function whoBar() {
+  const ms = [...settings().people, ...settings().kids]; if (!ms.length) return '';
+  return `<div class="whobar" role="group" aria-label="Show one person">${ms.map(m => `<button class="avatar${S.who === m.id ? ' on' : ''}${S.who && S.who !== m.id ? ' dim' : ''}" style="--c:${colorVar(m.color)}" data-act="who" data-id="${esc(m.id)}" aria-pressed="${S.who === m.id}" title="${esc(m.name)}"><span aria-hidden="true">${esc((m.name || '?').slice(0, 1))}</span><span class="sr">${esc(m.name)}</span></button>`).join('')}${S.who ? `<button class="whoall" data-act="who" data-id="">Everyone</button>` : ''}</div>`;
+}
+const dotsFor = ids => ids.length ? `<span class="pdots" aria-hidden="true">${ids.map(id => `<i style="--c:${memberColor(id)}"></i>`).join('')}</span>` : '';
+const canDragEv = it => it.kind === 'p' && !(it.e.repeat && it.e.repeat.days && it.e.repeat.days.length);
+
+// ---------- month and agenda ----------
+const monthName = ds => parseYmd(ds).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+const firstOfMonth = ds => ds.slice(0, 8) + '01';
+function renderMonth() {
+  const f = firstOfMonth(S.day), next = addMonths(f, 1), start = mondayOf(f), t = todayStr();
+  const weeks = []; for (let w = start; w < next; w = addDays(w, 7)) weeks.push(w);
+  return `<div class="month" role="grid" aria-label="${esc(monthName(f))}">
+    <div class="mhead" role="row">${[1, 2, 3, 4, 5, 6, 0].map(d => `<span role="columnheader">${DOW[d]}</span>`).join('')}</div>
+    ${weeks.map(ws => `<div class="mrow" role="row">${[...Array(7)].map((_, i) => { const ds = addDays(ws, i); const its = itemsFor(ds); const dn = dinnerFor(ds); const trs = tripsOn(ds); const gn = ds >= t ? gapsFrom(ds, 1).length : 0; const due = tasksFor(tasksDue(ds).filter(x => !x.done));
+      const chips = [...trs.map(tr => `<button class="mchip trip" data-act="trip" data-id="${esc(tr.id)}">${esc(tripName(tr))}</button>`),
+        ...its.map(it => { const ids = whoIds(it); const data = it.kind === 'p' ? `data-act="ev" data-id="${esc(it.e.id)}" data-ds="${ds}"` : `data-act="gev" data-id="${esc(it.ev.id)}" data-cal="${esc(it.cal)}"`;
+          return `<button class="mchip" style="--c:${ids.length ? memberColor(ids[0]) : 'var(--brass)'}" ${data}${canDragEv(it) ? ` draggable="true" data-drag="ev|${esc(it.e.id)}"` : ''}>${it.allDay ? '' : `<span class="mt">${esc(fmtTime(it.start).replace(/:00/, ''))}</span> `}${esc(it.title)}</button>`; }),
+        ...(dn ? [`<button class="mchip dinner" ${dn.act}${dn.drag ? ` draggable="true" data-drag="${dn.drag}"` : ''}>${esc(dn.name)}</button>`] : []),
+        ...due.map(x => `<button class="mchip task" data-act="tedit" data-id="${esc(x.id)}" draggable="true" data-drag="task|${esc(x.id)}">☐ ${esc(x.title)}</button>`)];
+      return `<div class="mcell${ds.slice(0, 7) !== f.slice(0, 7) ? ' other' : ''}${ds === t ? ' today' : ''}${ds < t ? ' past' : ''}" role="gridcell" data-drop="${ds}">
+        <button class="mnum" data-act="cday" data-ds="${ds}" aria-label="Open ${esc(longDate(ds))}"><span class="tnum">${parseYmd(ds).getDate()}</span>${gn ? '<i class="dsgap" aria-label="care gaps"></i>' : ''}</button>
+        ${chips.slice(0, 4).join('')}${chips.length > 4 ? `<button class="mmore" data-act="cday" data-ds="${ds}">+${chips.length - 4} more</button>` : ''}
+      </div>`; }).join('')}</div>`).join('')}
+  </div>`;
+}
+function renderAgenda() {
+  const t = todayStr(), from = S.day, out = [];
+  for (let i = 0; i < 28; i++) { const ds = addDays(from, i);
+    const its = itemsFor(ds), dns = dinnersOn(ds), trs = tripsOn(ds).filter(tr => tr.from === ds || ds === from), due = tasksFor(tasksDue(ds).filter(x => !x.done)), m = !dns.length && mealAt(ds, 'dinner');
+    if (!its.length && !dns.length && !trs.length && !due.length && !m) continue;
+    out.push(`<section class="aday${ds === t ? ' today' : ''}" data-drop="${ds}"><button class="ahead" data-act="cday" data-ds="${ds}"><span class="anum tnum">${parseYmd(ds).getDate()}</span><span class="adow">${esc(DOW_LONG[dowOf(ds)])}<br>${esc(MON[parseYmd(ds).getMonth()])}${ds === t ? '<br><b>Today</b>' : ''}</span></button>
+      <div class="abody">${trs.map(tr => `<button class="tripbanner slim" data-act="trip" data-id="${esc(tr.id)}"><span>${icon('road')} <b>${esc(tripName(tr))}</b></span><span class="small">${esc(tripWhen(tr))}</span></button>`).join('')}
+        <div class="evlist">${its.map(it => evItem({ ...it, ds })).join('')}</div>
+        ${dns.map(d => `<button class="adinner" data-act="dinner" data-id="${esc(d.id)}" draggable="true" data-drag="dinner|${esc(d.id)}"><span class="et">${esc(d.time ? fmtTime(d.time) : 'Dinner')}</span><span>${esc(dinnerName(d))}</span></button>`).join('')}
+        ${m ? `<button class="adinner" data-act="meal" data-ds="${ds}" data-slot="dinner"><span class="et">Dinner</span><span>${esc(m.name)}</span></button>` : ''}
+        ${due.length ? `<ul class="checklist">${due.map(taskLi).join('')}</ul>` : ''}</div></section>`); }
+  return `<div class="agenda">${out.length ? out.join('') : `<section class="panel"><p class="empty">Nothing planned in the four weeks from ${esc(shortDate(from))}${S.who ? ' for this person' : ''}.</p></section>`}</div>`;
+}
+
+// ---------- drag and drop: move planner events, tasks and dinners to another day ----------
+let dragging = null;
+document.addEventListener('dragstart', e => { const t = e.target.closest && e.target.closest('[data-drag]'); if (!t) return; dragging = t.dataset.drag; try { e.dataTransfer.setData('text/plain', dragging); e.dataTransfer.effectAllowed = 'move'; } catch {} t.classList.add('dragging'); document.body.classList.add('is-dragging'); });
+document.addEventListener('dragend', e => { dragging = null; document.body.classList.remove('is-dragging'); document.querySelectorAll('.dragging,.over').forEach(x => x.classList.remove('dragging', 'over')); });
+document.addEventListener('dragover', e => { if (!dragging) return; const z = e.target.closest && e.target.closest('[data-drop]'); if (!z) return; e.preventDefault(); document.querySelectorAll('.over').forEach(x => x !== z && x.classList.remove('over')); z.classList.add('over'); });
+document.addEventListener('drop', async e => {
+  const z = e.target.closest && e.target.closest('[data-drop]'); if (!z || !dragging) return; e.preventDefault();
+  const [kind, id] = dragging.split('|'), ds = z.dataset.drop; dragging = null; z.classList.remove('over');
+  if (!guard()) return;
+  const when = `${DOW_LONG[dowOf(ds)]}, ${shortDate(ds)}`;
+  if (kind === 'ev') { const ev = S.events.find(x => x.id === id); if (ev && ev.date !== ds) await write(() => S.db.doc('events/' + id).update({ date: ds }), `Moved to ${when}`); }
+  if (kind === 'task') { const x = S.tasks.find(y => y.id === id); if (x && x.due !== ds) await write(() => S.db.doc('tasks/' + id).update({ due: ds }), `Due ${when}`); }
+  if (kind === 'dinner') { const d = (S.dinners || []).find(y => y.id === id); if (d && d.date !== ds) await write(() => S.db.doc('dinners/' + id).update({ date: ds }), `Dinner moved to ${when}`); }
+});
+function addSheet(ds) {
+  openSheet(`<h3>Add to ${esc(longDate(ds))}</h3><div class="opts">
+    <button class="opt" data-x="ev">${icon('calendar')} Event</button><button class="opt" data-x="task">${icon('pit')} Task</button>
+    <button class="opt" data-x="dinner">${icon('notes')} Dinner with guests or out</button><button class="opt" data-x="trip">${icon('road')} Trip or stay</button></div>
+    <div class="actions"><button class="btn" data-act="close">Cancel</button></div>`, sh => {
+    sh.addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (!b) return; const x = b.dataset.x;
+      if (x === 'ev') eventSheet(null, ds); if (x === 'task') taskSheet(null, ds); if (x === 'dinner') dinnerSheet(null, ds, 'host'); if (x === 'trip') tripSheet(null, ds); });
+  });
+}
+
+// ---------- kitchen photos ----------
+const photoUrl = p => '/_blob/' + encodeURIComponent(p.asset);
+async function shrinkImage(file) {
+  try {
+    const bmp = await createImageBitmap(file); const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    return await new Promise(r => c.toBlob(b => r(b || file), 'image/jpeg', .85));
+  } catch { return file; }
+}
+async function addPhotos(files) {
+  if (!S.assets) { toast('Only people with edit access can add photos.'); return; }
+  if (!guard()) return;
+  const added = [];
+  for (const f of files) { if (!/^image\//.test(f.type)) continue; toast(`Uploading ${added.length + 1} of ${files.length}…`);
+    try { const r = await S.assets.upload(await shrinkImage(f)); added.push({ id: uid(), asset: r.id, at: Date.now() }); } catch (e) { toast(e && e.message ? e.message : "Couldn't upload that photo."); } }
+  if (added.length) await write(() => S.db.doc('family/photos').set({ items: [...(S.photos || []), ...added] }), `Added ${added.length} photo${added.length === 1 ? '' : 's'}`);
+}
+async function removePhoto(id) {
+  const p = (S.photos || []).find(x => x.id === id); if (!p || !guard()) return;
+  const ok = await write(() => S.db.doc('family/photos').set({ items: (S.photos || []).filter(x => x.id !== id) }), 'Photo removed');
+  if (ok && S.assets) try { await S.assets.delete(p.asset); } catch {}
+}
+function photosPanel() {
+  const ps = S.photos || [];
+  return `<div class="photos">${ps.map(p => `<span class="ph"><img src="${esc(photoUrl(p))}" alt="" loading="lazy"><button class="xbtn" data-act="phrm" data-id="${esc(p.id)}" aria-label="Remove photo">×</button></span>`).join('')}</div>
+    ${S.assets ? `<label class="btn" style="margin-top:10px;display:inline-block">Add photos<input type="file" id="ph-file" accept="image/*" multiple hidden></label>` : '<p class="small muted">Only people with edit access can add photos.</p>'}
+    <label class="field" style="margin-top:10px"><span>Slideshow after the kitchen display sits untouched for</span><select id="ph-idle">${[[0, 'Never'], [2, '2 minutes'], [5, '5 minutes'], [10, '10 minutes'], [30, '30 minutes']].map(([v, l]) => `<option value="${v}"${loadLocal('fp.saver', 5) === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+    <p class="small muted" style="margin:6px 0 0">${ps.length} photo${ps.length === 1 ? '' : 's'}. They also rotate on the kitchen display. This setting is kept on each device.</p>`;
+}
+// slideshow: after a quiet spell on the kitchen display, photos crossfade full screen with the clock; any tap wakes it
+let saverT = 0, saverI = 0, saverN = 0;
+function saverArm() {
+  clearTimeout(saverT); const mins = loadLocal('fp.saver', 5);
+  if (S.view !== 'kitchen' || !mins || !(S.photos || []).length) return;
+  saverT = setTimeout(saverOn, mins * 60000);
+}
+function saverOn() {
+  if (S.view !== 'kitchen' || document.getElementById('saver')) return;
+  const ps = S.photos || []; if (!ps.length) return;
+  const el = document.createElement('div'); el.id = 'saver'; el.setAttribute('role', 'button'); el.setAttribute('aria-label', 'Close the slideshow');
+  el.innerHTML = `<img class="sv a on" alt=""><img class="sv b" alt=""><div class="sv-clock"><span class="tnum" id="sv-time"></span><span id="sv-date"></span></div>`;
+  document.body.appendChild(el);
+  const imgs = el.querySelectorAll('img.sv'); let flip = 0;
+  const show = () => { const p = ps[saverN++ % ps.length]; const nx = imgs[flip ^ 1]; nx.src = photoUrl(p); nx.onload = () => { nx.classList.add('on'); imgs[flip].classList.remove('on'); flip ^= 1; };
+    document.getElementById('sv-time').textContent = clock(); document.getElementById('sv-date').textContent = longDate(todayStr()); };
+  imgs[0].src = photoUrl(ps[saverN++ % ps.length]); document.getElementById('sv-time').textContent = clock(); document.getElementById('sv-date').textContent = longDate(todayStr());
+  saverI = setInterval(show, 12000);
+  el.addEventListener('click', saverOff);
+}
+function saverOff() { clearInterval(saverI); const el = document.getElementById('saver'); if (el) el.remove(); saverArm(); }
+for (const x of ['pointerdown', 'keydown', 'touchstart']) document.addEventListener(x, () => { if (!document.getElementById('saver')) saverArm(); }, { passive: true });
+let kPhotoN = 0;
+setInterval(() => { const im = document.getElementById('k-photo'); const ps = S.photos || []; if (!im || ps.length < 2) return; kPhotoN = (kPhotoN + 1) % ps.length; im.src = photoUrl(ps[kPhotoN]); }, 15000);
 
 // ---------- The Family Club: shared bits ----------
 const ICONS = {
@@ -1945,7 +2168,7 @@ function dinnerName(d) {
 // The one dinner line a day shows: a dinner plan first, then anything left in the old meal plan.
 function dinnerFor(ds) {
   const d = dinnersOn(ds)[0];
-  if (d) return { name: dinnerName(d), act: `data-act="dinner" data-id="${esc(d.id)}"`, kind: d.kind };
+  if (d) return { name: dinnerName(d), act: `data-act="dinner" data-id="${esc(d.id)}"`, kind: d.kind, drag: 'dinner|' + d.id };
   const m = mealAt(ds, 'dinner');
   return m ? { name: m.name, act: `data-act="meal" data-ds="${ds}" data-slot="dinner"` } : null;
 }
@@ -2063,13 +2286,14 @@ function noteSheet(n0) {
 
 // ---------- Dashboard: this week ----------
 function renderDash() {
+  fixWho();
   const t = todayStr(), ws = mondayOf(t), days = [...Array(7)].map((_, i) => addDays(ws, i));
   const open = S.tasks.filter(x => !x.done);
   const pri = [...open.filter(x => x.priority), ...open.filter(x => !x.priority && x.due && x.due <= t), ...open.filter(x => !x.priority && x.due > t && x.due <= addDays(ws, 6))]
     .filter((x, i, a) => a.indexOf(x) === i).slice(0, 6);
   const up = [];
   for (let i = 0; i < 21 && up.length < 8; i++) { const ds = addDays(t, i); if (ds <= addDays(ws, 6)) continue;
-    for (const it of itemsOn(ds)) up.push({ ds, t: it.allDay ? 'All day' : fmtTime(it.start), title: it.title, it });
+    for (const it of itemsFor(ds)) up.push({ ds, t: it.allDay ? 'All day' : fmtTime(it.start), title: it.title, it });
     for (const d of dinnersOn(ds)) up.push({ ds, t: d.time ? fmtTime(d.time) : '', title: dinnerName(d), dn: d }); }
   const trips = (S.trips || []).filter(tr => tr.to >= t).sort((a, b) => a.from.localeCompare(b.from)).slice(0, 2);
   const gaps = weekGaps(ws);
@@ -2080,15 +2304,16 @@ function renderDash() {
       <p class="psub">${esc(longDate(t))}${wxMini(t) ? ' · ' + wxMini(t) : ''}</p></div>
     <div class="pacts">${S.sample ? '<button class="btn primary" data-act="quickadd">✦ Quick add</button>' : ''}<button class="btn" data-act="newdinner" data-k="host">+ Dinner</button></div>
   </header>
+  ${whoBar()}
   ${gBlock()}
   <div class="dash-grid">
     <section class="editorial" aria-label="This week">
-      ${days.map((ds, i) => { const its = itemsOn(ds), dn = dinnerFor(ds), gn = ds >= t ? gapsFrom(ds, 1).length : 0, trs = tripsOn(ds), due = tasksDue(ds).filter(x => !x.done);
+      ${days.map((ds, i) => { const its = itemsFor(ds), dn = dinnerFor(ds), gn = ds >= t ? gapsFrom(ds, 1).length : 0, trs = tripsOn(ds), due = tasksFor(tasksDue(ds)).filter(x => !x.done);
         return `<article class="eday${ds === t ? ' today' : ''}${ds < t ? ' past' : ''}">
           <button class="eday-h" data-act="cday" data-ds="${ds}" aria-label="Open ${esc(longDate(ds))}"><span class="enum tnum">${parseYmd(ds).getDate()}</span><span class="edow">${esc(DOW_LONG[dowOf(ds)])}${ds === t ? '<b>Today</b>' : ''}</span></button>
           <div class="eday-b">
             ${trs.map(tr => `<button class="etrip" data-act="trip" data-id="${esc(tr.id)}">${icon('road')} ${esc(tripName(tr))}</button>`).join('')}
-            ${its.length ? `<ul class="elist">${its.slice(0, 4).map(it => `<li><span class="et tnum">${esc(it.allDay ? 'All day' : fmtTime(it.start))}</span><span>${esc(it.title)}</span></li>`).join('')}${its.length > 4 ? `<li class="muted"><span class="et"></span><span>+ ${its.length - 4} more</span></li>` : ''}</ul>` : ''}
+            ${its.length ? `<ul class="elist">${its.slice(0, 4).map(it => `<li style="--c:${whoIds(it).length ? memberColor(whoIds(it)[0]) : 'transparent'}"><span class="et tnum">${esc(it.allDay ? 'All day' : fmtTime(it.start))}</span><span>${esc(it.title)}</span></li>`).join('')}${its.length > 4 ? `<li class="muted"><span class="et"></span><span>+ ${its.length - 4} more</span></li>` : ''}</ul>` : ''}
             ${dn ? `<button class="edinner" ${dn.act}><span class="et">Dinner</span> ${esc(dn.name)}</button>` : ''}
             ${due.length ? `<p class="edue"><span class="et">Due</span> ${esc(due.map(x => x.title).join(' · '))}</p>` : ''}
             ${!its.length && !dn && !due.length && !trs.length ? `<p class="equiet">${ds < t ? '—' : 'Nothing planned'}</p>` : ''}
@@ -2147,7 +2372,7 @@ function personWeek(pid, ws) {
   const kids = settings().kids, out = [];
   for (let i = 0; i < 7; i++) { const ds = addDays(ws, i); const care = [];
     for (const k of kids) for (const b of blocksFor(k, ds)) { const o = ownerOf(k.id, b.key, ds); if (o.v === pid) care.push(`${b.label}${kids.length > 1 ? ' (' + k.name + ')' : ''}`); }
-    const evs = itemsOn(ds).filter(it => (it.kind === 'p' ? it.e.owner : (S.gmeta[it.ev.id] || {}).owner) === pid);
+    const evs = itemsOn(ds).filter(it => ownersOf(it.kind === 'p' ? it.e : (S.gmeta[it.ev.id] || {})).includes(pid));
     out.push({ ds, care, evs, office: (settings().office[pid] || []).length ? inOffice(pid, ds) : null, due: S.tasks.filter(x => !x.done && x.owner === pid && x.due === ds) }); }
   return out;
 }
@@ -3140,7 +3365,7 @@ function eventSheet(ev, ds) {
       </div>
       <label class="toggles"><span><input type="checkbox" id="ef-allday" ${e.allDay ? 'checked' : ''}> All day</span></label>
       ${kids.length ? `<div class="field"><span>For</span><div class="daypick">${kids.map(k => `<label><input type="checkbox" name="ef-kid" value="${esc(k.id)}" ${e.kids.includes(k.id) ? 'checked' : ''}><span>${esc(k.name)}</span></label>`).join('')}</div></div>` : ''}
-      <label class="field"><span>Who's on it</span><select id="ef-owner"><option value="">Nobody in particular</option>${ppl.map(p => `<option value="${esc(p.id)}" ${e.owner === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></label>
+      ${ppl.length ? `<div class="field"><span>Who's going or on it</span><div class="daypick">${ppl.map(p => `<label><input type="checkbox" name="ef-own" value="${esc(p.id)}" ${ownersOf(e).includes(p.id) ? 'checked' : ''}><span>${esc(p.name)}</span></label>`).join('')}</div></div>` : ''}
       <div class="field"><span>Repeats weekly on</span><div class="daypick">${[1,2,3,4,5,6,0].map(d => `<label><input type="checkbox" name="ef-rep" value="${d}" ${rep.includes(d) ? 'checked' : ''}><span>${DOW[d]}</span></label>`).join('')}</div></div>
       <label class="field"><span>Repeat until (optional)</span><input type="date" id="ef-until" value="${esc((e.repeat && e.repeat.until) || '')}"></label>
       <label class="field"><span>Notes</span><span class="withmic"><textarea id="ef-notes">${esc(e.notes || '')}</textarea>${micBtn('ef-notes')}</span></label>
@@ -3167,10 +3392,11 @@ function eventSheet(ev, ds) {
         title: q('#ef-title').value.trim(), date: q('#ef-date').value, allDay: q('#ef-allday').checked,
         time: q('#ef-allday').checked ? '' : q('#ef-time').value, endTime: q('#ef-allday').checked ? '' : q('#ef-end').value,
         kids: [...sh.querySelectorAll('input[name="ef-kid"]:checked')].map(i => i.value),
-        owner: q('#ef-owner').value, notes: q('#ef-notes').value.trim(),
+        owners: [...sh.querySelectorAll('input[name="ef-own"]:checked')].map(i => i.value), notes: q('#ef-notes').value.trim(),
         repeat: days.length ? { days, until: q('#ef-until').value || '' } : null,
         skip: e.skip || [], gcal: e.gcal || null, createdAt: e.createdAt || Date.now(),
       };
+      next.owner = next.owners[0] || '';
       if (!next.title || !next.date) return;
       closeSheet();
       const ok = await write(() => S.db.doc('events/' + e.id).set(next), isNew ? 'Event added' : 'Saved');
@@ -3192,13 +3418,14 @@ function gEventSheet(gid, cal) {
     <p class="small muted" style="margin:0">${esc(when)}${ev.location ? ' · ' + esc(ev.location) : ''}<br><span class="src" style="--c:${calColor(cal)}"><i></i>${esc(calName(cal))}</span></p>
     <form id="gform2" class="opts" style="gap:12px">
       ${kids.length ? `<div class="field"><span>For</span><div class="daypick">${kids.map(k => `<label><input type="checkbox" name="gm-kid" value="${esc(k.id)}" ${(m.kids || []).includes(k.id) ? 'checked' : ''}><span>${esc(k.name)}</span></label>`).join('')}</div></div>` : ''}
-      <label class="field"><span>Who's on it</span><select id="gm-owner"><option value="">Nobody in particular</option>${ppl.map(p => `<option value="${esc(p.id)}" ${m.owner === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></label>
+      ${ppl.length ? `<div class="field"><span>Who's going or on it</span><div class="daypick">${ppl.map(p => `<label><input type="checkbox" name="gm-own" value="${esc(p.id)}" ${ownersOf(m).includes(p.id) ? 'checked' : ''}><span>${esc(p.name)}</span></label>`).join('')}</div></div>` : ''}
       <p class="gnote" style="margin:0">These notes stay in the planner; the Google event isn't changed.</p>
       <div class="actions">${link ? `<a class="btn left" href="${esc(link)}" target="_blank" rel="noopener">Open in Google Calendar</a>` : ''}<button type="button" class="btn" data-act="close">Cancel</button><button class="btn primary" type="submit">Save</button></div>
     </form>`, sh => {
     sh.querySelector('#gform2').addEventListener('submit', async f => {
       f.preventDefault();
-      const next = { owner: sh.querySelector('#gm-owner').value, kids: [...sh.querySelectorAll('input[name="gm-kid"]:checked')].map(i => i.value), title: ev.summary || '' };
+      const owners = [...sh.querySelectorAll('input[name="gm-own"]:checked')].map(i => i.value);
+      const next = { owners, owner: owners[0] || '', kids: [...sh.querySelectorAll('input[name="gm-kid"]:checked')].map(i => i.value), title: ev.summary || '' };
       closeSheet();
       await write(() => S.db.doc('gmeta/' + gid).set(next), 'Saved');
     });
@@ -3218,11 +3445,13 @@ function gErrorFor(err) {
   return { msg: "Couldn't load Google Calendar: " + ((err && err.message) || 'unknown error'), retract: false };
 }
 function gRange() {
-  const t = todayStr();
-  const ws = S.weekStart;
-  const start = ws < t ? ws : t;
-  const a = addDays(ws, 8), b = addDays(t, 2);
-  return { start, end: a > b ? a : b };
+  const t = todayStr(); let a, b;
+  if (S.view === 'calendar' && S.calMode === 'month') { const f = firstOfMonth(S.day); a = mondayOf(f); b = addDays(mondayOf(addMonths(f, 1)), 7); }
+  else if (S.view === 'calendar' && S.calMode === 'agenda') { a = S.day; b = addDays(S.day, 29); }
+  else if (S.view === 'calendar') { a = S.weekStart; b = addDays(S.weekStart, 8); }
+  else { a = mondayOf(t); b = addDays(t, 22); }
+  if (t >= a && t < b) return { start: a, end: b };
+  return { start: a < t ? a : t, end: b > addDays(t, 2) ? b : addDays(t, 2) };
 }
 function syncWatches() {
   if (!S.mcp || S.gState !== 'on') { for (const u of watches.values()) u(); watches.clear(); return; }
@@ -3331,8 +3560,11 @@ document.addEventListener('click', async e => {
   if (a === 'resprm') { const st = JSON.parse(JSON.stringify(settings())); const p = st.people.find(x => x.id === t.dataset.id); if (!p || !guard()) return; p.resp = (p.resp || []).filter((_, i) => i !== Number(t.dataset.i)); S.settings = st; schedule(); await saveSettings(st); return; }
   if (a === 'trippack') { const tr = (S.trips || []).find(x => x.id === t.dataset.id); if (!tr || !guard()) return; await newList(`Packing: ${tripName(tr)}`, STARTERS.Travel, { kind: 'pack', tripId: tr.id }); S.sub = { ...S.sub, road: 'packing' }; saveLocal('fp.sub', S.sub); schedule(); return; }
   if (a === 'cday') { S.calMode = 'day'; saveLocal('fp.calmode', 'day'); setDay(t.dataset.ds); scrollTo(0, 0); return; }
-  if (a === 'cnav') { setDay(addDays(S.day, Number(t.dataset.d))); return; }
-  if (a === 'cmode') { S.calMode = t.dataset.m; saveLocal('fp.calmode', S.calMode); schedule(); return; }
+  if (a === 'cnav') { const d = Number(t.dataset.d), m = S.calMode; setDay(m === 'month' ? addMonths(firstOfMonth(S.day), d) : addDays(S.day, d * (m === 'week' ? 7 : m === 'agenda' ? 28 : 1))); return; }
+  if (a === 'who') { S.who = t.dataset.id || ''; saveLocal('fp.who', S.who); schedule(); return; }
+  if (a === 'fab') { if (guard()) addSheet(S.day); return; }
+  if (a === 'phrm') { if (t.dataset.sure) await removePhoto(t.dataset.id); else { t.dataset.sure = '1'; t.textContent = 'Remove?'; t.classList.add('sure'); } return; }
+  if (a === 'cmode') { S.calMode = t.dataset.m; saveLocal('fp.calmode', S.calMode); syncWatches(); schedule(); return; }
   if (a === 'tfo') { S.tOwner = S.tOwner === t.dataset.v ? '' : t.dataset.v; schedule(); return; }
   if (a === 'tfa') { S.tArea = S.tArea === t.dataset.v ? '' : t.dataset.v; schedule(); return; }
   if (a === 'tq') { const inp = document.getElementById('t-due'); if (inp) { inp.value = t.dataset.ds; document.querySelectorAll('.tqd').forEach(b => b.setAttribute('aria-pressed', b === t)); } return; }
@@ -3368,6 +3600,8 @@ document.addEventListener('click', async e => {
 });
 document.addEventListener('change', async e => {
   const t = e.target;
+  if (t.id === 'ph-file') { const fs = [...(t.files || [])]; t.value = ''; if (fs.length) addPhotos(fs); return; }
+  if (t.id === 'ph-idle') { saveLocal('fp.saver', Number(t.value)); saverArm(); return; }
   if (t.id === 'bk-file') { const f = t.files && t.files[0]; t.value = ''; if (f) readRestoreFile(f); return; }
   const a = t.dataset && t.dataset.act; if (!a) return;
   if (a === 'cl-tick') { const l = listById(t.dataset.l); if (l && guard()) await saveListItems(l.id, (l.items || []).map(i => i.id === t.dataset.i ? { ...i, done: t.checked } : i)); return; }
@@ -3443,6 +3677,7 @@ function route() {
   if (S.view !== 'kitchen' && !document.querySelector('.cooking')) keepAwake(false);
   if (S.view === 'kitchen' && loadLocal('fp.kwake', false)) keepAwake(true);
   if (S.view === 'crew' && S.mcp && S.gState === 'on' && !S.gCals) loadCalendars();
+  syncWatches(); if (S.view === 'kitchen') saverArm(); else saverOff();
   schedule();
 }
 window.addEventListener('hashchange', route);
@@ -3474,6 +3709,7 @@ setInterval(() => { if (todayStr() !== lastDay) { const was = lastDay; lastDay =
   const pMcp = c.use('mcp'), pPerms = c.use('permissions'), pUser = c.use('user');
   c.use('sample').then(x => { S.sample = x; schedule(); });
   c.use('downloads').then(x => { S.downloads = x; schedule(); });
+  c.use('assets').then(x => { S.assets = x; schedule(); }).catch(() => {});
   c.use('dictation').then(x => { S.dict = x; if (x) { wireDictation(x); schedule(); } });
   pUser.then(async user => {
     S.user = user; if (!user) return;
@@ -3496,6 +3732,7 @@ setInterval(() => { if (todayStr() !== lastDay) { const was = lastDay; lastDay =
     db.collection('meals').where('date', '>=', addDays(todayStr(), -60)).onSnapshot(s => { const m = {}; s.docs.forEach(d => { m[d.id] = d.data(); }); S.meals = m; schedule(); }, err);
     setTimeout(() => maybeAutoBackup(false), 4000);
     db.doc('family/grocerymemo').onSnapshot(s => { const d = s.exists ? s.data() : null; S.memo = (d && d.items) || {}; schedule(); }, err);
+    db.doc('family/photos').onSnapshot(s => { const d = s.exists ? s.data() : null; S.photos = (d && Array.isArray(d.items)) ? d.items : []; saverArm(); schedule(); }, err);
     db.collection('trips').onSnapshot(s => { S.trips = s.docs.map(d => ({ id: d.id, ...d.data() })); schedule(); }, err);
     db.collection('dinners').onSnapshot(s => { S.dinners = s.docs.map(d => ({ id: d.id, ...d.data() })); schedule(); }, err);
     db.collection('guests').onSnapshot(s => { S.guests = s.docs.map(d => ({ id: d.id, ...d.data() })); schedule(); }, err);

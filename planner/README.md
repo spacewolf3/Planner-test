@@ -9,7 +9,7 @@ A shared planner for both parents: who has the kids, what's on the calendar, wha
 | Tab | What it's for |
 | --- | --- |
 | **Dashboard** | This week as an editorial calendar (one row per day: events, dinner, what's due, trips, care gaps), family priorities on a leather card, care still to cover, the next dinner and what's coming up after this week. |
-| **Calendar** | One day with a week strip on top that opens out to the full week. Care per child, school and office pills, events, dinner and tasks. **✈ Trip** is in the Week view. |
+| **Calendar** | Day, Week, Month and Agenda views. Family avatars at the top show one person's events (tap again or Everyone to clear). Events carry a stripe in the colour of who's on them and can have several people. Drag a planner event, task or dinner to another day in the Week, Month or Agenda view (Google events stay put). The round **+** button adds an event, task, dinner or trip to the day you're on. **✈ Trip** is in the add menu. |
 | **Pit Board** | Tasks (owner, due date, area, repeat, ★ family priority; grouped Overdue / Today / This week / Later / Someday, with each person's load at the top), Errands, Groceries (the shared grocery list) and Maintenance (repeating house jobs; the full house history stays in the House Book). |
 | **Crew** | A card per grown-up with this week's care, open tasks and standing responsibilities; tap one for their week day by day. The kids with today's care and gaps. **Settings** holds everything that used to be Setup. |
 | **Roadbook** | Dinners & reservations (hosting, going out, at someone's place: guests, time, restaurant and confirmation, menu, a getting-ready checklist, notes), trips as tickets with their own packing lists, and reusable packing lists. |
@@ -44,6 +44,8 @@ Save a recipe you want to try: paste its link plus the caption or recipe text, o
 The grocery list, pantry list and meal suggestions from Claude have been set aside for now; anything saved in them is kept.
 
 ## Kitchen display
+
+Family photos (added under Crew → Settings → Kitchen display) rotate on the kitchen display, and after a quiet spell (2–30 minutes, set per device) they play full screen with the clock. Tap to wake it. Photos are kept in the planner's own file storage, not the database.
 
 Add `#kitchen` to the planner's link (or tap Kitchen display in Setup) for a full-screen, big-text view meant for a tablet or old phone on the counter: the time, weather, who has the kids today, today's events, dinner (tap to cook) and tasks due, and tomorrow. It updates by itself, dims from 9pm to 6am, and can keep the screen on.
 
