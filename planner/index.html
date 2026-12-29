@@ -2,62 +2,14 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zhang-Wolfe Family Planner</title>
-<meta name="claude:search" content="A shared family planner with a day view that opens into a week, who has the kids each part of the day, family tasks with owners and due dates, dinner plans and checklists. Clean lines and racing-livery stripes in powder blue and orange. Also called a family calendar, household organizer or kitchen schedule.">
+<title>The Family Club</title>
+<meta name="claude:search" content="A shared family planner styled like a vintage motoring club: a weekly dashboard with an editorial calendar and family priorities, a shared calendar, a Pit Board of tasks, errands, groceries and upkeep, crew profiles, a Roadbook of dinners, reservations, trips and packing lists, and notes. Racing green, cognac leather and cream paper with houndstooth texture. Also called a family organizer or household dashboard.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="artifact-thumbnail" href="thumb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:opsz,wght@6..72,400..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
 /* Layout: sticky header with tabs; one working column (max 1180px); week = 7 columns on desktop, stacked day cards on phones. */
-:root {
-  --bg: #f4f6f8;
-  --surface: #ffffff;
-  --sunk: #e9eef3;
-  --line: #d3dbe3;
-  --fg: #0c1a2b;
-  --muted: #56657a;
-  --accent: #0f3557;
-  --accent-ink: #ffffff;
-  --accent-soft: #dcecf8;
-  --gulf: #9ccbea;
-  --gulf-deep: #6fb1dd;
-  --orange: #f26b1d;
-  --navy: #0c1a2b;
-  --gap: #c0262d;
-  --gap-soft: #fbe4e3;
-  --ok: #1f7a4d;
-  --na: #a3adb8;
-  --o1: #2f86b8; --o2: #e8742c; --o3: #6d5bc7; --o4: #c4961c;
-  --o5: #3c8c56; --o6: #1f5fae; --o7: #c74a86; --o8: #607080;
-  --font-display: "Archivo", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Archivo", "Helvetica Neue", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --radius: 6px;
-  --shadow: 0 1px 2px rgba(12, 26, 43, .06), 0 6px 18px rgba(12, 26, 43, .07);
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #08121d; --surface: #0f1d2b; --sunk: #172838; --line: #233649;
-    --fg: #e8eff6; --muted: #93a6ba; --accent: #9ccbea; --accent-ink: #08121d; --accent-soft: #16324a;
-    --gulf: #13324d; --gulf-deep: #9ccbea; --orange: #ff7f33; --navy: #e8eff6;
-    --gap: #ff7a70; --gap-soft: #3d1f1d; --ok: #6fcf94; --na: #5d6a76;
-    --o1: #6cb8e6; --o2: #f59a5c; --o3: #a58bf0; --o4: #e6be48;
-    --o5: #6cc27c; --o6: #6aa2f0; --o7: #ec7bb0; --o8: #95a5b5;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.28);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #08121d; --surface: #0f1d2b; --sunk: #172838; --line: #233649;
-  --fg: #e8eff6; --muted: #93a6ba; --accent: #9ccbea; --accent-ink: #08121d; --accent-soft: #16324a;
-  --gulf: #13324d; --gulf-deep: #9ccbea; --orange: #ff7f33; --navy: #e8eff6;
-  --gap: #ff7a70; --gap-soft: #3d1f1d; --ok: #6fcf94; --na: #5d6a76;
-  --o1: #6cb8e6; --o2: #f59a5c; --o3: #a58bf0; --o4: #e6be48;
-  --o5: #6cc27c; --o6: #6aa2f0; --o7: #ec7bb0; --o8: #95a5b5;
-  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.28);
-  color-scheme: dark;
-}
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15.5px; line-height: 1.45; overflow-x: clip; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--gulf); }
@@ -67,22 +19,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tnum { font-variant-numeric: tabular-nums; }
-
-header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--gulf); color: var(--navy); overflow: hidden; }
-/* livery: an orange band with a navy pinstripe along the bottom, and slanted stripes at the right */
-header.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: linear-gradient(var(--orange) 0 5px, transparent 5px 6px, var(--accent) 6px 9px); }
-header.top .livery { position: absolute; right: -40px; top: 0; bottom: 0; width: min(46vw, 420px); pointer-events: none; }
-.top-inner { position: relative; max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 12px 9px; }
-.brand { display: flex; align-items: center; gap: 12px; }
-.roundel { flex: none; width: 40px; height: 40px; }
-.brand h1 { font-size: 1.45rem; font-weight: 800; font-stretch: 125%; letter-spacing: .005em; line-height: 1; text-transform: none; }
-.brand h1 small { display: block; font-size: .72rem; font-weight: 600; font-stretch: 100%; letter-spacing: 0; margin-top: 3px; opacity: .78; }
-.brand .sync { font-size: .78rem; margin-left: auto; opacity: .8; }
-nav.tabs { display: flex; gap: 2px; overflow-x: auto; margin-top: 8px; scrollbar-width: none; }
-nav.tabs a { padding: 8px 14px 9px; text-decoration: none; color: var(--navy); opacity: .75; font-weight: 700; font-stretch: 112%; border-bottom: 3px solid transparent; white-space: nowrap; }
-nav.tabs a:hover { opacity: 1; }
-nav.tabs a[aria-current="page"] { opacity: 1; border-bottom-color: var(--navy); }
-nav.tabs .badge { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 5px; border-radius: 9px; background: var(--gap); color: #fff; font-size: .72rem; text-align: center; line-height: 18px; font-stretch: 100%; }
 
 main { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 18px 48px; display: grid; gap: 18px; }
 .banner { padding: 10px 14px; border-radius: var(--radius); background: var(--sunk); color: var(--fg); font-size: .9rem; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
@@ -567,24 +503,290 @@ table.pattern caption { text-align: left; font-size: .72rem; text-transform: upp
 .proposal .checklist li { align-items: flex-start; }
 .proposal .checklist input { margin-top: 3px; }
 @media (prefers-reduced-motion: no-preference) { .sheet { animation: rise .16s ease-out; } @keyframes rise { from { transform: translateY(12px); opacity: .6; } } }
+:root {
+  --bg: #ece3cf;
+  --surface: #f7f1e4;
+  --sunk: #e7dcc4;
+  --line: #d5c6a6;
+  --fg: #2b1d16;
+  --muted: #6c5848;
+  --accent: #1f3d2b;
+  --accent-ink: #f4ecda;
+  --accent-soft: #dde3cd;
+  --green: #1f3d2b; --green-deep: #142a1d;
+  --cognac: #9a4f22; --cognac-deep: #6c3415;
+  --brass: #a8864f; --brass-light: #cfb27a;
+  --pepita: #c6a23a;
+  --espresso: #2b1d16;
+  --parchment: #f2e8d3;
+  --orange: #9a4f22; --gulf-deep: #a8864f;
+  --gap: #a3271f;
+  --gap-soft: #f2d9cd;
+  --ok: #2f6b3f;
+  --na: #a89a86;
+  --o1: #2f5d47; --o2: #9a4f22; --o3: #5d4a7c; --o4: #a8864f;
+  --o5: #5f7d39; --o6: #2f4f6f; --o7: #8a3c4f; --o8: #6e6258;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-body: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --radius: 4px;
+  --shadow: 0 1px 2px rgba(43, 29, 22, .08), 0 8px 22px rgba(43, 29, 22, .09);
+  --houndstooth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 4 4'%3E%3Cpath fill='%232b1d16' fill-opacity='.05' d='M0 0h2v2H0zM2 1l1-1h1L2 2zM1 2L0 3v1l2-2zM4 2v1L3 4H2z'/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg) var(--houndstooth); color: var(--fg); font-family: var(--font-body); font-size: 16.5px; line-height: 1.5; overflow-x: clip; color-scheme: light; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--green); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; margin: 0; letter-spacing: 0; }
+h2 { font-size: 1.55rem; line-height: 1.1; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--cognac); outline-offset: 2px; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--green); color: var(--parchment); border-bottom: 1px solid var(--brass); box-shadow: 0 1px 0 var(--green-deep), 0 4px 14px rgba(20, 30, 20, .18); }
+.top-inner { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 12px 0; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; margin-right: auto; padding-bottom: 10px; }
+.crest { flex: none; width: 44px; height: 44px; }
+.brand h1 { font-size: 1.75rem; line-height: 1; color: var(--parchment); }
+.brand h1 small { display: block; font-family: var(--font-mono); font-size: .66rem; letter-spacing: .02em; color: var(--brass-light); margin-top: 5px; }
+.brand .sync { font-family: var(--font-mono); font-size: .72rem; color: var(--brass-light); margin-left: 12px; align-self: flex-end; }
+nav.tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; align-self: flex-end; }
+nav.tabs a { display: inline-flex; align-items: center; gap: 7px; padding: 10px 12px 12px; text-decoration: none; color: var(--parchment); opacity: .72; font-family: var(--font-mono); font-size: .8rem; font-weight: 500; border-bottom: 2px solid transparent; white-space: nowrap; }
+nav.tabs a:hover { opacity: 1; }
+nav.tabs a[aria-current="page"] { opacity: 1; border-bottom-color: var(--brass-light); color: #fff; }
+nav.tabs .lbl-s { display: none; }
+nav.tabs .badge { display: inline-block; min-width: 17px; padding: 0 4px; border-radius: 9px; background: var(--gap); color: #fff; font-size: .68rem; text-align: center; line-height: 17px; }
+.ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; vertical-align: -4px; }
+@media (max-width: 1000px) { .brand { margin-right: 0; flex-basis: 100%; padding-bottom: 4px; } nav.tabs { align-self: auto; } }
+
+main { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 22px 56px; display: grid; gap: 18px; }
+.banner { padding: 10px 14px; border-radius: var(--radius); background: var(--sunk); color: var(--fg); font-size: .92rem; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.banner.warn { background: var(--gap-soft); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; min-width: 0; box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 1px 2px rgba(43,29,22,.05); }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; padding-bottom: 8px; border-bottom: 1px solid var(--brass); }
+.eyebrow { font-family: var(--font-mono); font-size: .76rem; color: var(--muted); font-weight: 500; }
+.muted { color: var(--muted); }
+.small { font-size: .88rem; }
+.empty { color: var(--muted); font-size: .95rem; padding: 6px 0; font-style: italic; }
+
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 3px; padding: 7px 12px; font-family: var(--font-mono); font-weight: 500; font-size: .8rem; color: var(--fg); }
+.btn:hover { background: var(--sunk); }
+.btn.primary { background: var(--green); border-color: var(--green); color: var(--accent-ink); }
+.btn.primary:hover { background: var(--green-deep); }
+.btn.danger { color: var(--gap); }
+.btn.ghost { border-color: transparent; background: transparent; }
+.btn:disabled { opacity: .5; cursor: default; }
+.iconbtn { border: 1px solid var(--line); background: var(--surface); border-radius: 3px; width: 36px; height: 36px; display: inline-grid; place-items: center; font-weight: 600; }
+.chip { font-family: var(--font-mono); }
+.chip.ok { --c: var(--ok); }
+.seg-ctl { border-radius: 3px; }
+.seg-ctl button { font-family: var(--font-mono); font-size: .78rem; font-weight: 500; }
+.qchip { font-family: var(--font-mono); font-size: .78rem; font-weight: 500; border-radius: 3px; }
+.qchip.on, .qchip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--accent-ink); }
+.pill { font-family: var(--font-mono); border-radius: 3px; }
+.pill.on { background: var(--accent-soft); }
+textarea, input, select { background: #fbf7ee; }
+.sheet { background: var(--surface); border-radius: 6px; }
+.sheet h3 { font-size: 1.7rem; }
+.field > span { font-family: var(--font-mono); font-size: .74rem; font-weight: 500; }
+.toast { font-family: var(--font-mono); font-size: .82rem; background: var(--green); color: var(--accent-ink); }
+.textlink { font-family: var(--font-mono); font-size: .78rem; }
+.calm a, .panel-head a, main a { color: var(--cognac); }
+
+/* page headings: brass mono kicker over a serif title */
+.pagehead, .masthead { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 3px double var(--brass); }
+.pno { display: block; font-family: var(--font-mono); font-size: .76rem; color: var(--brass); font-weight: 500; }
+.ptitle { font-size: clamp(2.3rem, 6vw, 3.4rem); line-height: 1; margin-top: 2px; }
+.psub { margin: 6px 0 0; color: var(--muted); }
+.pacts { display: flex; gap: 8px; flex-wrap: wrap; }
+.subnav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+.subnav button { flex: none; border: 0; background: transparent; padding: 10px 12px; font-family: var(--font-mono); font-size: .8rem; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.subnav button span { color: var(--brass); }
+.subnav button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--cognac); }
+
+/* cognac leather with stitching */
+.leather { position: relative; background: var(--grain), radial-gradient(120% 90% at 20% 0%, #b36530 0%, transparent 60%), linear-gradient(160deg, #9a4f22, #6c3415); color: var(--parchment); border-radius: 8px; border: 0; padding: 20px 22px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,220,180,.18), 0 2px 4px rgba(43,29,22,.18), 0 10px 24px rgba(43,29,22,.16); }
+.leather::before { content: ""; position: absolute; inset: 6px; border: 1.5px dashed rgba(240, 214, 170, .5); border-radius: 5px; pointer-events: none; }
+.leather h3 { font-size: 1.8rem; color: #fbecd2; margin-bottom: 10px; }
+.leatherlink { display: inline-block; margin-top: 10px; border: 0; background: none; padding: 0; color: var(--brass-light) !important; font-family: var(--font-mono); font-size: .78rem; text-decoration: none; position: relative; }
+.prilist { list-style: none; margin: 0; padding: 0; display: grid; }
+.prilist li { display: grid; grid-template-columns: 30px 22px minmax(0, 1fr); gap: 8px; align-items: start; padding: 9px 0; border-top: 1px solid rgba(240, 214, 170, .25); }
+.prilist li:first-child { border-top: 0; }
+.prilist .pn { font-family: var(--font-mono); color: var(--brass-light); font-size: .85rem; padding-top: 2px; }
+.prilist input { width: 18px; height: 18px; margin-top: 4px; accent-color: var(--brass); }
+.prilist .tedit { color: inherit; display: grid; }
+.prilist .pt { font-size: 1.05rem; }
+.prilist .pm { font-family: var(--font-mono); font-size: .74rem; color: #e9cfa5; }
+.prilist .plate { color: #ffcab8; font-weight: 600; }
+.pempty { margin: 0; color: #ecd6b4; font-style: italic; }
+
+/* dashboard */
+.dash { display: grid; gap: 18px; }
+.dash-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 900px) { .dash-grid { grid-template-columns: 1fr; } }
+.dash-side { display: grid; gap: 16px; }
+.sideh { font-size: 1.4rem; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--brass); }
+.editorial { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 20px; }
+.eday { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); position: relative; }
+.eday:first-child { border-top: 0; }
+.eday.past { opacity: .55; }
+.eday.today::before { content: ""; position: absolute; left: -20px; top: 14px; bottom: 14px; width: 3px; background: var(--pepita); }
+.eday-h { display: grid; justify-items: start; align-content: start; border: 0; background: none; padding: 0; text-align: left; color: inherit; }
+.enum { font-family: var(--font-display); font-size: 3rem; line-height: .9; color: var(--fg); }
+.eday.today .enum { color: var(--cognac); }
+.edow { font-family: var(--font-mono); font-size: .74rem; color: var(--brass); margin-top: 4px; display: flex; gap: 6px; flex-wrap: wrap; }
+.edow b { color: var(--cognac); font-weight: 600; }
+.eday-b { display: grid; gap: 4px; align-content: start; min-width: 0; padding-top: 4px; }
+.elist { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+.elist li { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 10px; font-size: 1.02rem; overflow-wrap: anywhere; }
+.et { font-family: var(--font-mono); font-size: .74rem; color: var(--muted); padding-top: 3px; }
+.edinner, .edue { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 10px; margin: 0; border: 0; background: none; padding: 0; text-align: left; font-style: italic; color: var(--fg); }
+.edinner { color: var(--cognac); }
+.equiet { margin: 0; color: var(--muted); font-style: italic; }
+.etrip { justify-self: start; display: inline-flex; gap: 6px; align-items: center; border: 0; border-radius: 3px; background: var(--green); color: var(--accent-ink); padding: 3px 10px; font-family: var(--font-mono); font-size: .74rem; }
+.etrip .ico { width: 15px; height: 15px; vertical-align: 0; }
+.egap { justify-self: start; border: 1px dashed var(--gap); background: var(--gap-soft); color: var(--gap); border-radius: 3px; padding: 2px 9px; font-family: var(--font-mono); font-size: .72rem; }
+@media (max-width: 520px) { .eday { grid-template-columns: 64px minmax(0, 1fr); gap: 10px; } .enum { font-size: 2.4rem; } .edow { font-size: .7rem; } .elist li, .edinner, .edue { grid-template-columns: 1fr; gap: 0; } .editorial { padding: 2px 14px; } .eday.today::before { left: -14px; } }
+.uplist { list-style: none; margin: 0; padding: 0; display: grid; }
+.uplist li { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.uplist li:first-child { border-top: 0; }
+.ud, .uh { font-family: var(--font-mono); font-size: .74rem; color: var(--brass); }
+.uh { color: var(--muted); }
+.flagpanel { border-color: var(--gap); background: linear-gradient(var(--surface), var(--surface)) padding-box, repeating-linear-gradient(45deg, var(--gap) 0 8px, var(--surface) 8px 16px) border-box; border: 3px solid transparent; }
+.flagpanel h3 { font-size: 1.4rem; }
+.flagpanel p { margin: 2px 0 10px; }
+
+/* dinners */
+.dinners { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+@media (max-width: 400px) { .dinners { grid-template-columns: 1fr; } }
+.dinner { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 14px; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; color: var(--fg); }
+.dash-side .dinner { border: 0; padding: 0; background: none; }
+.dinner:hover { border-color: var(--brass); }
+.dinner.past { opacity: .7; }
+.dn-date { display: grid; justify-items: center; align-content: start; padding: 6px 0; border-right: 1px solid var(--brass); }
+.dn-num { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; }
+.dn-mon { font-family: var(--font-mono); font-size: .7rem; color: var(--brass); text-align: center; }
+.dn-body { display: grid; gap: 4px; min-width: 0; align-content: start; }
+.dn-who .chip { align-self: start; }
+.dn-kind { font-family: var(--font-mono); font-size: .72rem; color: var(--cognac); }
+.k-out .dn-kind { color: var(--green); }
+.dn-ttl { font-family: var(--font-display); font-size: 1.45rem; line-height: 1.1; overflow-wrap: anywhere; }
+.dn-who { display: flex; flex-wrap: wrap; gap: 4px; }
+.dn-line { font-size: .92rem; overflow-wrap: anywhere; }
+.dn-line b { font-family: var(--font-mono); font-size: .7rem; font-weight: 500; color: var(--muted); margin-right: 4px; }
+.dn-prep { display: flex; gap: 8px; align-items: center; font-family: var(--font-mono); font-size: .72rem; color: var(--muted); }
+.meter { flex: 1; max-width: 140px; height: 5px; background: var(--sunk); border-radius: 3px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--pepita); }
+.memo { border-left: 3px solid var(--pepita); padding: 2px 0 2px 12px; display: grid; gap: 2px; }
+.memo p { margin: 0; font-size: .92rem; }
+.hist { margin: 0; padding-left: 18px; display: grid; gap: 3px; font-size: .92rem; }
+
+/* tickets (trips) */
+.ticketgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+@media (max-width: 400px) { .ticketgrid { grid-template-columns: 1fr; } }
+.ticket { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 0; }
+.ticket.past { filter: saturate(.55); opacity: .85; }
+.tk-main { display: grid; gap: 3px; text-align: left; border: 0; background: none; color: inherit; padding: 20px 18px 20px 22px; }
+.tk-k { font-family: var(--font-mono); font-size: .72rem; color: var(--brass-light); }
+.tk-n { font-family: var(--font-display); font-size: 1.8rem; line-height: 1.05; color: #fbecd2; }
+.tk-d { font-size: .95rem; color: #f0dcc0; }
+.tk-stub { display: grid; place-items: center; padding: 14px 18px; border-left: 2px dotted rgba(240, 214, 170, .55); }
+.tk-stub .leatherlink { margin: 0; writing-mode: vertical-rl; transform: rotate(180deg); }
+
+/* crew */
+.crewgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.crewcard { display: grid; gap: 10px; text-align: left; padding: 18px 20px; }
+.crewcard.on { box-shadow: 0 0 0 3px var(--pepita), 0 10px 24px rgba(43,29,22,.2); }
+.cc-top { display: flex; align-items: center; gap: 10px; }
+.cc-badge { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--parchment); color: var(--c, var(--fg)); font-family: var(--font-display); font-size: 1.5rem; box-shadow: 0 0 0 2px var(--brass-light); }
+.cc-name { font-family: var(--font-display); font-size: 1.8rem; line-height: 1; color: #fbecd2; }
+.cc-stats { display: flex; gap: 14px; font-family: var(--font-mono); font-size: .72rem; color: #ecd6b4; }
+.cc-stats b { display: block; font-family: var(--font-display); font-size: 1.7rem; font-weight: 400; color: #fff4e0; line-height: 1; }
+.cc-sub { font-family: var(--font-mono); font-size: .7rem; color: var(--brass-light); }
+.pweek { list-style: none; margin: 0; padding: 0; }
+.pweek li { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.pweek li:first-child { border-top: 0; }
+.pweek li.today .pw-d { color: var(--cognac); }
+.pw-d { border: 0; background: none; padding: 2px 0 0; text-align: left; font-family: var(--font-mono); font-size: .78rem; color: var(--brass); }
+.pw-b { display: flex; flex-wrap: wrap; gap: 4px; }
+.tag { font-family: var(--font-mono); font-size: .72rem; padding: 2px 7px; border-radius: 3px; background: var(--sunk); }
+.tag.care { background: var(--accent-soft); }
+.tag.due { background: color-mix(in srgb, var(--pepita) 26%, var(--surface)); }
+.kidcards { display: grid; gap: 8px; }
+.kidcard { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.kidcard:first-child { border-top: 0; }
+.kidcard > span:nth-child(2) { display: grid; }
+.kidcard .cc-badge { background: color-mix(in srgb, var(--c) 18%, var(--surface)); box-shadow: 0 0 0 1px var(--brass); }
+
+/* notes */
+.notegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; align-items: start; }
+.note { display: grid; gap: 6px; text-align: left; background: #fbf6ea; border: 1px solid var(--line); border-radius: 2px; padding: 16px 18px 18px; color: var(--fg); box-shadow: 0 1px 2px rgba(43,29,22,.06); }
+.note:hover { border-color: var(--brass); }
+.note.pinned { border-top: 3px solid var(--cognac); }
+.nt { font-family: var(--font-display); font-size: 1.45rem; line-height: 1.1; }
+.nb { white-space: pre-line; overflow-wrap: anywhere; font-size: .98rem; line-height: 28px; background: repeating-linear-gradient(transparent 0 27px, rgba(168,134,79,.22) 27px 28px); }
+.nb b { font-family: var(--font-mono); font-size: .72rem; font-weight: 500; }
+
+/* tasks: priority star */
+.star-b { border: 0; background: none; padding: 2px 4px; color: var(--line); font-size: 1.05rem; line-height: 1; }
+.star-b[aria-pressed="true"] { color: var(--pepita); }
+.loadrow { background: var(--surface); }
+.lnum { font-family: var(--font-display); font-weight: 400; font-size: 2.2rem; }
+.tgroup { font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; }
+.tgroup span { font-family: var(--font-mono); }
+.tarea::before { background: var(--brass); }
+.tadd { background: var(--sunk); }
+h2.big { font-size: 2rem; font-weight: 400; }
+.dayhead h2 { font-weight: 400; font-size: clamp(2.2rem, 5vw, 3rem); }
+.dayhead .eyebrow { color: var(--cognac); }
+.dsday { border-radius: 3px; background: var(--surface); }
+.dsday .dsd { font-family: var(--font-mono); }
+.dsday .dsn { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; }
+.dsday.today .dsn { color: var(--cognac); }
+.dsday.today::after { background: var(--pepita); }
+.dsday.on .dsn { color: var(--accent-ink); }
+.wday { background: var(--surface); border-radius: var(--radius); }
+.wday-h .dn { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; }
+.wday.is-today { border-color: var(--brass); box-shadow: 0 0 0 1px var(--brass); }
+.wday.is-today .wday-h { box-shadow: inset 0 3px 0 var(--pepita); }
+.calttl { font-family: var(--font-mono); font-size: .8rem; color: var(--brass); }
+.ev .t, .seg .sl, .block .bl, .wdinner .sl, .mealcell .sl { font-family: var(--font-mono); }
+.tripbanner { background: var(--accent-soft); border-radius: 3px; }
+.tripbar { background: var(--green); font-family: var(--font-mono); font-weight: 500; }
+.kidline .kname, .calmline .kname { font-family: var(--font-body); }
+.k-card { background: var(--surface); }
+.k-dinner, .k-time, .k-date { font-family: var(--font-display); font-weight: 400; }
+
+/* phones: racing green tabs along the bottom */
+@media (max-width: 760px) {
+  .top-inner { padding-block: 10px; }
+  .brand { padding-bottom: 0; }
+  .brand h1 { font-size: 1.45rem; }
+  .crest { width: 38px; height: 38px; }
+  nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; margin: 0; background: var(--green); border-top: 1px solid var(--brass); justify-content: space-around; gap: 0;
+    padding: 0 max(2px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(2px, env(safe-area-inset-left, 0px)); box-shadow: 0 -3px 14px rgba(20, 30, 20, .2); }
+  nav.tabs a { flex: 1 1 0; min-width: 0; flex-direction: column; gap: 3px; padding: 8px 0 9px; border-bottom: 0; border-top: 2px solid transparent; font-size: .72rem; position: relative; }
+  nav.tabs a[aria-current="page"] { border-top-color: var(--brass-light); border-bottom-color: transparent; }
+  nav.tabs .lbl { display: none; } nav.tabs .lbl-s { display: inline; }
+  nav.tabs .badge { position: absolute; top: 3px; left: calc(50% + 6px); }
+  main { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+  body.kiosk nav.tabs { display: none; }
+}
 </style>
 
 <header class="top">
-  <svg class="livery" viewBox="0 0 420 120" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-    <polygon points="150,0 214,0 134,120 70,120" fill="var(--orange)"/>
-    <polygon points="226,0 238,0 158,120 146,120" fill="var(--accent)"/>
-    <polygon points="250,0 266,0 186,120 170,120" fill="var(--orange)"/>
-    <circle cx="372" cy="60" r="92" fill="none" stroke="var(--accent)" stroke-opacity=".14" stroke-width="18"/>
-  </svg>
   <div class="top-inner">
     <div class="brand">
-      <svg class="roundel" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff" stroke="var(--accent)" stroke-width="2"/><text x="20" y="24.4" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="12.5" fill="#0c1a2b" textLength="22" lengthAdjust="spacingAndGlyphs">ZW</text></svg>
-      <h1>Zhang-Wolfe<small>Family planner</small></h1><span class="sync" id="sync"></span></div>
+      <svg class="crest" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#a8864f"/><circle cx="22" cy="22" r="17.5" fill="#1f3d2b" stroke="#f2e8d3" stroke-width="1"/><path d="M8 26h28" stroke="#cfb27a" stroke-width=".8"/><text x="22" y="22.5" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="15" fill="#f2e8d3">FC</text><text x="22" y="32" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="4.4" fill="#cfb27a">2026</text></svg>
+      <h1>The Family Club<small>Est. 2026 · Your household, in motion</small></h1><span class="sync" id="sync"></span></div>
     <nav class="tabs" id="tabs" aria-label="Sections">
-      <a href="#calendar" data-v="calendar">Calendar</a>
-      <a href="#tasks" data-v="tasks">Tasks</a>
-      <a href="#meals" data-v="meals">Meals</a>
-      <a href="#family" data-v="family">Setup</a>
+      <a href="#dash" data-v="dash"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 16.5a8.5 8.5 0 1 1 17 0"/><path d="M12 16.5l4.2-5.2"/><circle cx="12" cy="16.5" r="1.3" fill="currentColor"/><path d="M6.2 11.2l1.2.9M12 7.9v1.5M17.8 11.2l-1.2.9"/></svg><span class="lbl">Dashboard</span><span class="lbl-s">Home</span></a>
+      <a href="#calendar" data-v="calendar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V9.8M10 3.5h4M12 3.5v3M17.6 7.4l1.4-1.4"/></svg><span class="lbl">Calendar</span><span class="lbl-s">Calendar</span><span class="badge" hidden></span></a>
+      <a href="#pit" data-v="pit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 21V3.5"/><path d="M5.5 4h13v9h-13"/><path d="M5.5 4h4.3v3H5.5zM14.1 4h4.4v3h-4.4zM9.8 7h4.3v3H9.8zM5.5 10h4.3v3H5.5zM14.1 10h4.4v3h-4.4z" fill="currentColor" stroke="none"/></svg><span class="lbl">Pit Board</span><span class="lbl-s">Pit</span></a>
+      <a href="#crew" data-v="crew"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5a8 8 0 0 1 16-1.5v2.5h-9l-2 3H5.2A1.2 1.2 0 0 1 4 19.3z"/><path d="M11 10.5h9"/></svg><span class="lbl">Crew</span><span class="lbl-s">Crew</span></a>
+      <a href="#road" data-v="road"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.2 8.8l-2 4.4-4.4 2 2-4.4z"/><path d="M12 3.5v1.6M12 18.9v1.6M3.5 12h1.6M18.9 12h1.6"/></svg><span class="lbl">Roadbook</span><span class="lbl-s">Roadbook</span></a>
+      <a href="#notes" data-v="notes"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="3.5" width="13" height="17" rx="1.2"/><path d="M8.5 3.5v17M11.5 8h4M11.5 11.5h4M11.5 15h2.5"/></svg><span class="lbl">Notes</span><span class="lbl-s">Notes</span></a>
     </nav>
   </div>
 </header>
@@ -627,7 +829,7 @@ const DEFAULT_SETTINGS = {
 
 // ---------- state ----------
 const S = {
-  view: 'calendar',
+  view: 'dash', sub: loadLocal('fp.sub', {}), crewSel: '', dinners: [], guests: [], notes: [],
   weekStart: null, day: null, calMode: loadLocal('fp.calmode', 'day'), tOwner: '', tArea: '',
   db: null, user: null, mcp: null, perms: null,
   dbReady: false, dbMissing: false, canWrite: true,
@@ -759,7 +961,7 @@ function startWeather() {
 }
 async function connectWeather() {
   if (!S.mcp) return;
-  if (!settings().weather) { location.hash = '#family'; toast('Choose your town under Setup → Weather first.'); return; }
+  if (!settings().weather) { location.hash = '#family'; toast('Choose your town under Crew → Settings → Weather first.'); return; }
   try {
     await S.mcp.callTool(AW, 'widgets-daily-claude', { queryParams: { locationKey: settings().weather.key } }, { cache: { staleTime: 30 * 60 * 1000 } });
     S.wxState = 'on'; S.wxErr = null; startWeather();
@@ -778,7 +980,7 @@ function wxLine(ds) {
 function weatherPanel(ds) {
   const place = settings().weather ? settings().weather.name : '';
   let body;
-  if (S.mcp && !settings().weather) body = '<p class="empty">Choose your town under <a href="#family">Setup → Weather</a> to see the forecast.</p>';
+  if (S.mcp && !settings().weather) body = '<p class="empty">Choose your town under <a href="#family">Crew → Settings → Weather</a> to see the forecast.</p>';
   else if (S.mcp === null) body = '<p class="gnote">Weather isn\'t available in this view.</p>';
   else if (S.wxState === 'ask') body = `<div class="gerr"><span>${esc(S.wxErr || `Show the forecast${place ? ` for ${place}` : ''} from AccuWeather.`)}</span><button class="btn primary" data-act="wxconnect">Show weather</button></div>`;
   else if (!wxDay(ds)) body = S.wxErr ? `<div class="gerr">${esc(S.wxErr)}</div>` : '<p class="empty">Loading the forecast…</p>';
@@ -811,7 +1013,7 @@ async function searchPlace(q) {
 // ---------- instant updates ----------
 // Every write updates what's on screen right away (and puts it back if the save fails),
 // instead of waiting for the store to echo the change.
-const LOCAL = { tasks: 'tasks', events: 'events', groceries: 'groceries', recipes: 'recipes', checklists: 'lists', trips: 'trips' };
+const LOCAL = { tasks: 'tasks', events: 'events', groceries: 'groceries', recipes: 'recipes', checklists: 'lists', trips: 'trips', dinners: 'dinners', guests: 'guests', notes: 'notes' };
 const LOCALMAP = { gmeta: 'gmeta', meals: 'meals', care: 'care' };
 function localGet(path) {
   const [c, id, extra] = String(path).split('/'); if (extra !== undefined || !id) return undefined;
@@ -878,7 +1080,7 @@ function loadCache() {
   try {
     const c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
     if (!c || !c.settings || Date.now() - (c.at || 0) > 14 * 864e5) return false;
-    for (const k of ['settings', 'patterns', 'rules', 'care', 'meals', 'events', 'tasks', 'groceries', 'recipes', 'lists', 'trips', 'pantry', 'memo', 'gmeta', 'g', 'gCals', 'wx', 'wxAt']) if (c[k] !== undefined && c[k] !== null) S[k] = c[k];
+    for (const k of ['settings', 'patterns', 'rules', 'care', 'meals', 'events', 'tasks', 'groceries', 'recipes', 'lists', 'trips', 'dinners', 'guests', 'notes', 'pantry', 'memo', 'gmeta', 'g', 'gCals', 'wx', 'wxAt']) if (c[k] !== undefined && c[k] !== null) S[k] = c[k];
     return true;
   } catch { return false; }
 }
@@ -1035,7 +1237,7 @@ function evItem(it, compact) {
 }
 function careRows(ds) {
   const kids = settings().kids;
-  if (!kids.length) return `<p class="empty">Add your kids in <a href="#family">Setup</a> to track who has them.</p>`;
+  if (!kids.length) return `<p class="empty">Add your kids in <a href="#family">Crew settings</a> to track who has them.</p>`;
   const school = isSchool(ds), hint = calNoSchool(ds);
   const typeRow = `<div class="daytype"><div class="seg-ctl" role="group" aria-label="School day or not">
       <button type="button" data-act="daytype" data-ds="${ds}" data-v="1" aria-pressed="${school}">School day</button>
@@ -1068,7 +1270,7 @@ const clock = () => { const d = new Date(); return fmtTime(`${pad(d.getHours())}
 const isNight = () => { const h = new Date().getHours(); return h >= 21 || h < 6; };
 function kCare(ds, compact) {
   const kids = settings().kids;
-  if (!kids.length) return '<p class="k-empty">Add your kids in Setup.</p>';
+  if (!kids.length) return '<p class="k-empty">Add your kids in Crew settings.</p>';
   return kids.map(k => `<div class="k-kid"><div class="k-kname"><span class="dot" style="--c:${colorVar(k.color)}"></span>${esc(k.name)}</div>
     <div class="k-blocks">${compact && blocksFor(k, ds).every(b => ownerOf(k.id, b.key, ds).v === 'na') ? '<span class="k-empty">No care needed</span>' : ''}${blocksFor(k, ds).map(b => { const o = ownerOf(k.id, b.key, ds); const gap = !isCovered(o.v);
       if (o.v === 'na' && compact) return '';
@@ -1081,7 +1283,7 @@ function kEvents(ds, max) {
 }
 function renderKitchen() {
   const t = todayStr(), tm = addDays(t, 1);
-  const w = wxDay(t), d = mealAt(t, 'dinner');
+  const w = wxDay(t), dn0 = dinnersOn(t)[0], d = mealAt(t, 'dinner') || (dn0 ? { name: dinnerName(dn0) } : null);
   const due = S.tasks.filter(x => !x.done && x.due && x.due <= t);
   return `<div class="kitchen${isNight() ? ' night' : ''}">
     <header class="k-top">
@@ -1139,11 +1341,11 @@ function saveListItems(id, items) {
   l.items = items; schedule();
   return write(() => S.db.doc('checklists/' + id).update({ items }));
 }
-function newList(name, texts) {
+function newList(name, texts, extra) {
   const id = uid();
-  return write(() => S.db.doc('checklists/' + id).set({ name, items: (texts || []).map(t => ({ id: uid(), text: t, done: false })), createdAt: Date.now() }), `Added ${name}`);
+  return write(() => S.db.doc('checklists/' + id).set({ name, items: (texts || []).map(t => ({ id: uid(), text: t, done: false })), createdAt: Date.now(), ...(extra || {}) }), `Added ${name}`);
 }
-function clNewSheet() {
+function clNewSheet(kind) {
   openSheet(`<h3>New checklist</h3>
     <form id="clnew" class="opts" style="gap:10px">
       <label class="field"><span>Name</span><input type="text" id="cln-name" placeholder="Camping, day trip, school mornings…" required></label>
@@ -1153,7 +1355,7 @@ function clNewSheet() {
     </form>`, sh => {
     const from = sh.querySelector('#cln-from'), nm = sh.querySelector('#cln-name');
     from.addEventListener('change', () => { if (from.value && !nm.value.trim()) nm.value = from.value; });
-    sh.querySelector('#clnew').addEventListener('submit', async e => { e.preventDefault(); const name = nm.value.trim(); if (!name) return; closeSheet(); await newList(name, STARTERS[from.value] || []); });
+    sh.querySelector('#clnew').addEventListener('submit', async e => { e.preventDefault(); const name = nm.value.trim(); if (!name) return; closeSheet(); await newList(name, STARTERS[from.value] || [], { kind: kind || 'pack' }); });
   });
 }
 function clEditSheet(id) {
@@ -1297,7 +1499,7 @@ function dayPills(ds) {
 }
 function kidLines(ds) {
   const kids = settings().kids;
-  if (!kids.length) return `<p class="empty">Add your kids in <a href="#family">Setup</a> to track who has them.</p>`;
+  if (!kids.length) return `<p class="empty">Add your kids in <a href="#family">Crew settings</a> to track who has them.</p>`;
   return kids.map(k => { const open = S.openKid === k.id + '|' + ds;
     return `<div class="kidline-wrap"><button class="kidline${open ? ' open' : ''}" data-act="kidexp" data-k="${esc(k.id)}" data-ds="${ds}" aria-expanded="${open}"><span class="kname"><span class="dot" style="--c:${colorVar(k.color)}"></span>${esc(k.name)}</span><span class="ksum">${kidSummary(k, ds)}</span><span class="chev" aria-hidden="true">›</span></button>
       ${open ? `<div class="kidedit">${kidBlocks(k, ds)}</div>` : ''}</div>`; }).join('');
@@ -1323,7 +1525,7 @@ function renderDay(ds) {
   const items = itemsOn(ds).map(i => ({ ...i, ds }));
   const nItems = itemsOn(nx);
   const due = S.tasks.filter(x => !x.done && x.due && (ds === t ? x.due <= t : x.due === ds)).sort((a, b) => a.due.localeCompare(b.due));
-  const dinnerOn = settings().mealSlots.includes('dinner'), dinner = mealAt(ds, 'dinner');
+  const dinner = dinnerFor(ds);
   const gaps = weekGaps(mondayOf(ds));
   return `<div class="calm" id="dayview">
   <div class="dayhead"><div><span class="eyebrow">${esc(dayWord(ds))}</span><h2>${esc(longDate(ds))}</h2>${wxMini(ds)}</div></div>
@@ -1337,7 +1539,7 @@ function renderDay(ds) {
   <section class="panel" aria-labelledby="h-cal">
     <div class="panel-head"><h2 id="h-cal">Schedule</h2><span class="dh-actions"><button class="btn small" data-act="newev" data-ds="${ds}">+ Event</button><button class="btn small" data-act="newtask" data-ds="${ds}">+ Task</button></span></div>
     <div class="evlist">${items.length ? items.map(i => evItem(i)).join('') : '<p class="empty">Nothing on the calendar.</p>'}</div>
-    ${dinnerOn || dinner ? `<p class="calmline"><span class="eyebrow">Dinner</span> <button class="linkish${dinner ? '' : ' faint'}" data-act="meal" data-ds="${ds}" data-slot="dinner">${dinner ? esc(dinner.name) : '+ Add'}</button></p>` : ''}
+    <p class="calmline"><span class="eyebrow">Dinner</span> ${dinner ? `<button class="linkish" ${dinner.act}>${esc(dinner.name)}</button>` : `<button class="linkish faint" data-act="newdinner" data-ds="${ds}" data-k="host">+ Guests or going out</button>`}</p>
     ${due.length ? `<ul class="checklist calm-tasks">${due.map(taskLi).join('')}</ul>` : ''}
   </section>
   <section class="panel" aria-labelledby="h-tom">
@@ -1410,7 +1612,7 @@ function renderWeek() {
     const its = itemsOn(ds).map(i => ({ ...i, ds }));
     const gn = ds >= t ? gapsFrom(ds, 1).length : 0;
     const school = isSchool(ds), hint = calNoSchool(ds);
-    const dinner = settings().mealSlots.includes('dinner') ? mealAt(ds, 'dinner') : null;
+    const dinner = dinnerFor(ds);
     return `<section class="wday${ds === t ? ' is-today' : ''}" aria-label="${esc(longDate(ds))}">
       <div class="wday-h"><button class="wdaygo" data-act="cday" data-ds="${ds}" aria-label="Open ${esc(longDate(ds))}"><span class="dn">${DOW[dowOf(ds)]}</span> <span class="dd">${esc(shortDate(ds))}</span></button>${gn ? `<span class="gapn">${gn} gap${gn === 1 ? '' : 's'}</span>` : ''}</div>
       ${wxLine(ds)}
@@ -1425,7 +1627,7 @@ function renderWeek() {
       ${(() => { const due = tasksDue(ds); const late = ds === t ? S.tasks.filter(x => !x.done && x.due && x.due < t) : [];
         const all = [...late, ...due]; if (!all.length) return '';
         return `<ul class="wtasks" aria-label="Tasks due">${all.map(x => { const p = person(x.owner); return `<li class="${x.done ? 'done' : ''}"><input type="checkbox" id="wt-${esc(ds)}-${esc(x.id)}" data-act="tdone" data-id="${esc(x.id)}" ${x.done ? 'checked' : ''} aria-label="Done: ${esc(x.title)}"><button type="button" class="tedit" data-act="tedit" data-id="${esc(x.id)}">${esc(x.title)}${x.repeat ? ' <span class="small muted">↻</span>' : ''}${x.due < ds ? ' <span class="late small">overdue</span>' : ''}${p ? ` <span class="small muted">· ${esc(p.name)}</span>` : ''}</button></li>`; }).join('')}</ul>`; })()}
-      ${dinner ? `<button class="wdinner" data-act="meal" data-ds="${ds}" data-slot="dinner"><span class="sl">Dinner</span> ${esc(dinner.name)}</button>` : ''}
+      ${dinner ? `<button class="wdinner" ${dinner.act}><span class="sl">Dinner</span> ${esc(dinner.name)}</button>` : ''}
       <div class="wadds"><button class="wadd" data-act="newev" data-ds="${ds}">+ Event</button><button class="wadd" data-act="newtask" data-ds="${ds}">+ Task</button></div>
     </section>`;
   }).join('')}</div>`;
@@ -1434,7 +1636,7 @@ function renderWeek() {
 // ---------- Tasks: the family's whole to-do load ----------
 const AREAS = [
   { key: 'home', label: 'Home' }, { key: 'kids', label: 'Kids' }, { key: 'school', label: 'School' }, { key: 'health', label: 'Health' },
-  { key: 'money', label: 'Money & admin' }, { key: 'social', label: 'Gifts & social' }, { key: 'errands', label: 'Errands' }, { key: 'car', label: 'Car & travel' },
+  { key: 'money', label: 'Money & admin' }, { key: 'social', label: 'Gifts & social' }, { key: 'errands', label: 'Errands' }, { key: 'upkeep', label: 'Maintenance' }, { key: 'car', label: 'Car & travel' },
 ];
 const areaLabel = k => (AREAS.find(a => a.key === k) || {}).label || '';
 const sundayOf = ds => addDays(mondayOf(ds), 6);
@@ -1451,7 +1653,7 @@ function dueText(ds) {
 }
 function taskLi(x) {
   const p = person(x.owner); const late = x.due && x.due < todayStr() && !x.done;
-  return `<li class="${x.done ? 'done' : ''}"><input type="checkbox" id="tk-${esc(x.id)}" data-act="tdone" data-id="${esc(x.id)}" ${x.done ? 'checked' : ''} aria-label="Done: ${esc(x.title)}">
+  return `<li class="${x.done ? 'done' : ''}"><button type="button" class="star-b" data-act="tprio" data-id="${esc(x.id)}" aria-pressed="${!!x.priority}" aria-label="Family priority: ${esc(x.title)}">★</button><input type="checkbox" id="tk-${esc(x.id)}" data-act="tdone" data-id="${esc(x.id)}" ${x.done ? 'checked' : ''} aria-label="Done: ${esc(x.title)}">
     <button type="button" class="grow tedit" data-act="tedit" data-id="${esc(x.id)}" aria-label="Edit ${esc(x.title)}"><span class="tt">${esc(x.title)}</span>${x.repeat ? ` <span class="rep" title="${esc(repeatLabel(x.repeat))}">↻ ${esc(repeatLabel(x.repeat).replace('Every ', '').replace(/^day$/, 'daily').replace(/^week$/, 'weekly').replace(/^month$/, 'monthly').replace(/^year$/, 'yearly'))}</span>` : ''}
       <span class="tmeta">${p ? `<span class="chip" style="--c:${colorVar(p.color)}">${esc(p.name)}</span>` : '<span class="chip anyone">Anyone</span>'}${x.area ? `<span class="tarea">${esc(areaLabel(x.area))}</span>` : ''}</span>${x.notes ? `<span class="tnote">${esc(x.notes)}</span>` : ''}</button>
     <button type="button" class="due tnum${late ? ' late' : ''}${x.due ? '' : ' nodue'}" data-act="tedit" data-id="${esc(x.id)}" aria-label="Change due date">${x.due ? esc(dueText(x.due)) : '+ Date'}</button>
@@ -1468,40 +1670,46 @@ function loadBoard(open) {
     <div class="loadrows">${rows.map(r => `<button class="loadrow${S.tOwner === r.id ? ' on' : ''}" style="--c:${r.c}" data-act="tfo" data-v="${esc(r.id)}" aria-pressed="${S.tOwner === r.id}"><span class="ln"><span class="dot"></span>${esc(r.name)}</span><span class="lnum tnum">${r.n}</span><span class="lsub">${r.n ? `${Math.round(r.n / total * 100)}% of open` : 'Nothing open'}${r.late ? ` · <b class="late">${r.late} overdue</b>` : ''}${r.wk ? ` · ${r.wk} this week` : ''}</span></button>`).join('')}</div>
   </div>`;
 }
-function renderTasks() {
+function renderTasks(mode) {
+  mode = mode || 'tasks';
   const t = todayStr(), sun = sundayOf(t);
+  const fixed = mode === 'errands' ? 'errands' : mode === 'upkeep' ? 'upkeep' : '';
+  const area = fixed || S.tArea;
   const all = S.tasks.filter(x => !x.done);
-  const pick = x => (!S.tOwner || (S.tOwner === '-' ? !(x.owner && person(x.owner)) : x.owner === S.tOwner)) && (!S.tArea || x.area === S.tArea);
-  const open = all.filter(pick).sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || (a.createdAt || 0) - (b.createdAt || 0));
+  const pick = x => (!S.tOwner || mode !== 'tasks' || (S.tOwner === '-' ? !(x.owner && person(x.owner)) : x.owner === S.tOwner)) && (!area || x.area === area);
+  const open = all.filter(pick).sort((a, b) => (b.priority ? 1 : 0) - (a.priority ? 1 : 0) || (a.due || '9999').localeCompare(b.due || '9999') || (a.createdAt || 0) - (b.createdAt || 0));
   const done = S.tasks.filter(x => x.done && pick(x)).sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0)).slice(0, 20);
   const groups = [
     { h: 'Overdue', xs: open.filter(x => x.due && x.due < t), cls: 'late' },
     { h: 'Today', xs: open.filter(x => x.due === t) },
     { h: 'This week', xs: open.filter(x => x.due > t && x.due <= sun) },
     { h: 'Later', xs: open.filter(x => x.due > sun) },
-    { h: 'Someday', xs: open.filter(x => !x.due), sub: 'No date yet' },
+    { h: 'Someday', xs: open.filter(x => !x.due) },
   ].filter(g => g.xs.length);
   const people = settings().people, used = new Set(all.map(x => x.area).filter(Boolean));
   const fo = S.tOwner ? (S.tOwner === '-' ? 'Anyone' : (person(S.tOwner) || {}).name) : '';
-  return `<section class="panel tasks" aria-labelledby="h-t">
-    <div class="panel-head"><h2 id="h-t" class="big">Family to-dos</h2>${S.sample ? '<button class="btn" data-act="quickadd">✦ Quick add</button>' : ''}</div>
-    ${all.length ? loadBoard(all) : ''}
+  const ph = mode === 'errands' ? 'Post office, dry cleaning, return the library books…' : mode === 'upkeep' ? 'Change the furnace filter, clean the gutters, test smoke alarms…' : 'Renew passports, RSVP to the party, book the dentist…';
+  const intro = mode === 'errands' ? 'Out-and-about jobs. Grab one when you are passing by.' : mode === 'upkeep' ? 'Regular house jobs. Tick one off and the next one is scheduled. The full house history stays in the House Book.' : '';
+  return `<section class="panel tasks" aria-label="${esc(mode === 'tasks' ? 'Tasks' : mode === 'errands' ? 'Errands' : 'Maintenance')}">
+    ${intro ? `<p class="small muted" style="margin:0">${esc(intro)}</p>` : ''}
+    ${mode === 'tasks' && all.length ? loadBoard(all) : ''}
     <form class="tadd" id="tform">
-      <span class="withmic"><input type="text" id="t-title" placeholder="Renew passports, RSVP to the party, book the dentist…" aria-label="New task" required>${micBtn('t-title')}</span>
+      <span class="withmic"><input type="text" id="t-title" placeholder="${esc(ph)}" aria-label="New task" required>${micBtn('t-title')}</span>
       <div class="tadd-row">
         <select id="t-owner" aria-label="Who owns it"><option value="">Anyone</option>${people.map(p => `<option value="${esc(p.id)}"${S.tOwner === p.id ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
-        <select id="t-area" aria-label="Area"><option value="">No area</option>${AREAS.map(a => `<option value="${a.key}"${S.tArea === a.key ? ' selected' : ''}>${esc(a.label)}</option>`).join('')}</select>
+        ${fixed ? `<input type="hidden" id="t-area" value="${fixed}">` : `<select id="t-area" aria-label="Area"><option value="">No area</option>${AREAS.map(a => `<option value="${a.key}"${S.tArea === a.key ? ' selected' : ''}>${esc(a.label)}</option>`).join('')}</select>`}
+        ${mode === 'upkeep' ? `<select id="t-repeat" aria-label="Repeats">${REPEATS.map(r => `<option value="${r.key}"${r.key === 'quarterly' ? ' selected' : ''}>${esc(r.label)}</option>`).join('')}</select>` : ''}
         <input type="date" id="t-due" aria-label="Due date">
-        <button class="btn primary" type="submit">Add task</button>
+        <button class="btn primary" type="submit">Add</button>
       </div>
       <div class="qchips">${dueChoices().map(c => `<button type="button" class="qchip tqd" data-act="tq" data-ds="${c.ds}" aria-pressed="false">${esc(c.label)}</button>`).join('')}</div>
     </form>
-    <div class="tfilters" role="group" aria-label="Filter by area">
+    ${mode === 'tasks' ? `<div class="tfilters" role="group" aria-label="Filter by area">
       <button class="qchip${S.tArea ? '' : ' on'}" data-act="tfa" data-v="${esc(S.tArea)}">All areas</button>${AREAS.filter(a => used.has(a.key) || S.tArea === a.key).map(a => `<button class="qchip${S.tArea === a.key ? ' on' : ''}" data-act="tfa" data-v="${a.key}" aria-pressed="${S.tArea === a.key}">${esc(a.label)}</button>`).join('')}
       ${fo ? `<button class="qchip on" data-act="tfo" data-v="${esc(S.tOwner)}">${esc(fo)} ×</button>` : ''}
-    </div>
+    </div>` : ''}
     ${groups.length ? groups.map(g => `<h3 class="tgroup ${g.cls || ''}">${esc(g.h)} <span class="tnum">${g.xs.length}</span></h3><ul class="checklist">${g.xs.map(taskLi).join('')}</ul>`).join('')
-      : `<p class="empty">${all.length ? 'Nothing open here. Clear a filter to see the rest.' : 'Nothing open. Add whatever is on your mind above: one place for both of you to see it.'}</p>`}
+      : `<p class="empty">${all.length && mode === 'tasks' ? 'Nothing open here. Clear a filter to see the rest.' : 'Nothing open.'}</p>`}
     ${done.length ? `<details class="tdone"><summary class="eyebrow">Done recently · ${done.length}</summary><ul class="checklist">${done.map(taskLi).join('')}</ul></details>` : ''}
   </section>`;
 }
@@ -1701,6 +1909,330 @@ function renderFamily() {
   <section class="panel"><h2 style="margin-bottom:6px">Sharing</h2><p class="small muted" style="margin:0">To let another parent edit, share this page with them and give them edit access. Everything here except the Google Calendar events is shared; each person connects their own Google account.</p></section>`;
 }
 
+// ---------- The Family Club: shared bits ----------
+const ICONS = {
+  dash: '<path d="M3.5 16.5a8.5 8.5 0 1 1 17 0"/><path d="M12 16.5l4.2-5.2"/><circle cx="12" cy="16.5" r="1.3" fill="currentColor"/><path d="M6.2 11.2l1.2.9M12 7.9v1.5M17.8 11.2l-1.2.9"/>',
+  calendar: '<circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V9.8M10 3.5h4M12 3.5v3M17.6 7.4l1.4-1.4"/>',
+  pit: '<path d="M5.5 21V3.5"/><path d="M5.5 4h13v9h-13"/><path d="M5.5 4h4.3v3H5.5zM14.1 4h4.4v3h-4.4zM9.8 7h4.3v3H9.8zM5.5 10h4.3v3H5.5zM14.1 10h4.4v3h-4.4z" fill="currentColor" stroke="none"/>',
+  crew: '<path d="M4 16.5a8 8 0 0 1 16-1.5v2.5h-9l-2 3H5.2A1.2 1.2 0 0 1 4 19.3z"/><path d="M11 10.5h9"/>',
+  road: '<circle cx="12" cy="12" r="8.5"/><path d="M15.2 8.8l-2 4.4-4.4 2 2-4.4z"/><path d="M12 3.5v1.6M12 18.9v1.6M3.5 12h1.6M18.9 12h1.6"/>',
+  notes: '<rect x="5.5" y="3.5" width="13" height="17" rx="1.2"/><path d="M8.5 3.5v17M11.5 8h4M11.5 11.5h4M11.5 15h2.5"/>',
+};
+const icon = k => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ''}</svg>`;
+const NUMS = n => String(n).padStart(2, '0');
+function isoWeek(ds) { const d = parseYmd(ds); const t = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 3 - ((d.getDay() + 6) % 7)); const y1 = new Date(t.getFullYear(), 0, 4); return 1 + Math.round(((t - y1) / 864e5 - 3 + ((y1.getDay() + 6) % 7)) / 7); }
+function subnav(key, tabs) {
+  const cur = S.sub[key] || tabs[0].k;
+  return `<div class="subnav" role="tablist">${tabs.map(t => `<button role="tab" data-act="sub" data-key="${key}" data-v="${t.k}" aria-selected="${cur === t.k}">${esc(t.l)}${t.n ? ` <span class="tnum">${t.n}</span>` : ''}</button>`).join('')}</div>`;
+}
+const subOf = (key, def) => S.sub[key] || def;
+function pageHead(no, title, sub, actions) {
+  return `<header class="pagehead"><div><span class="pno">${esc(no)}</span><h2 class="ptitle">${esc(title)}</h2>${sub ? `<p class="psub">${sub}</p>` : ''}</div>${actions ? `<div class="pacts">${actions}</div>` : ''}</header>`;
+}
+
+// ---------- Dinners: hosting, going out, at someone's place ----------
+const DKIND = { host: 'Hosting', out: 'Going out', theirs: 'At their place' };
+const DEFAULT_PREP = ['Plan the menu', 'Shop', 'Prep the day before', 'Set the table', 'Drinks and dessert'];
+const guestById = id => (S.guests || []).find(g => g.id === id);
+const dinnersOn = ds => (S.dinners || []).filter(d => d.date === ds).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+function dinnerName(d) {
+  const who = (d.guests || []).map(id => (guestById(id) || {}).name).filter(Boolean);
+  if (d.title) return d.title;
+  if (d.kind === 'out') return d.place ? `Out at ${d.place}` : 'Dinner out';
+  if (d.kind === 'theirs') return d.place ? `Dinner at ${d.place}` : 'Dinner out with friends';
+  return who.length ? `Hosting ${who.join(', ')}` : 'Hosting dinner';
+}
+// The one dinner line a day shows: a dinner plan first, then anything left in the old meal plan.
+function dinnerFor(ds) {
+  const d = dinnersOn(ds)[0];
+  if (d) return { name: dinnerName(d), act: `data-act="dinner" data-id="${esc(d.id)}"`, kind: d.kind };
+  const m = mealAt(ds, 'dinner');
+  return m ? { name: m.name, act: `data-act="meal" data-ds="${ds}" data-slot="dinner"` } : null;
+}
+function dinnerCard(d, past) {
+  const who = (d.guests || []).map(guestById).filter(Boolean);
+  const prep = d.prep || [], doneN = prep.filter(x => x.done).length;
+  const dd = parseYmd(d.date);
+  return `<button class="dinner${past ? ' past' : ''} k-${esc(d.kind || 'host')}" data-act="dinner" data-id="${esc(d.id)}">
+    <span class="dn-date"><span class="dn-num">${dd.getDate()}</span><span class="dn-mon">${esc(MON[dd.getMonth()])} · ${esc(DOW[dd.getDay()])}</span></span>
+    <span class="dn-body"><span class="dn-kind">${esc(DKIND[d.kind] || 'Hosting')}${d.time ? ` · ${esc(fmtTime(d.time))}` : ''}${d.party ? ` · ${esc(d.party)} people` : ''}</span>
+      <span class="dn-ttl">${esc(dinnerName(d))}</span>
+      ${who.length ? `<span class="dn-who">${who.map(g => `<span class="chip">${esc(g.name)}</span>`).join('')}</span>` : ''}
+      ${d.menu ? `<span class="dn-line"><b>Menu</b> ${esc(d.menu.split('\n').filter(Boolean).join(' · '))}</span>` : ''}
+      ${d.notes ? `<span class="dn-line"><b>Notes</b> ${esc(d.notes)}</span>` : ''}
+      ${d.kind !== 'host' && d.conf ? `<span class="dn-line"><b>Reservation</b> ${esc(d.conf)}</span>` : ''}
+      ${prep.length && d.kind === 'host' ? `<span class="dn-prep"><span class="meter"><i style="width:${Math.round(doneN / prep.length * 100)}%"></i></span><span class="tnum">${doneN}/${prep.length} ready</span></span>` : ''}
+    </span></button>`;
+}
+function dinnerSheet(d0, ds, kind) {
+  const isNew = !d0;
+  const d = d0 ? JSON.parse(JSON.stringify(d0)) : { id: uid(), kind: kind || 'host', date: ds || todayStr(), time: kind === 'out' ? '19:00' : '18:00', title: '', guests: [], party: '', place: '', conf: '', link: '', menu: '', notes: '', prep: (kind || 'host') === 'host' ? DEFAULT_PREP.map(t => ({ id: uid(), text: t, done: false })) : [] };
+  let sel = new Set(d.guests || []), newGuests = [];
+  const favs = (S.recipes || []).filter(r => r.rating === 'fav').slice(0, 8);
+  const guestChips = () => [...(S.guests || []), ...newGuests].map(g => `<button type="button" class="qchip" data-x="g" data-id="${esc(g.id)}" aria-pressed="${sel.has(g.id)}">${esc(g.name)}</button>`).join('');
+  const prepHtml = () => `<ul class="checklist">${(d.prep || []).map(x => `<li class="${x.done ? 'done' : ''}"><input type="checkbox" data-x="pt" data-id="${esc(x.id)}" ${x.done ? 'checked' : ''} aria-label="${esc(x.text)}"><span class="grow">${esc(x.text)}</span><button type="button" class="xbtn" data-x="prm" data-id="${esc(x.id)}" aria-label="Remove ${esc(x.text)}">×</button></li>`).join('')}</ul>`;
+  const memory = () => { const notes = [...sel].map(id => guestById(id)).filter(g => g && (g.likes || g.avoid)); const last = [...sel].map(id => lastWith(id, d.id)).filter(Boolean);
+    return notes.length || last.length ? `<div class="memo">${notes.map(g => `<p><b>${esc(g.name)}</b>${g.likes ? ` likes ${esc(g.likes)}` : ''}${g.avoid ? `${g.likes ? ';' : ''} avoid: <span class="late">${esc(g.avoid)}</span>` : ''}</p>`).join('')}${last.map(x => `<p class="muted">Last time with ${esc(x.g.name)} (${esc(shortDate(x.d.date))}): ${esc(x.d.menu ? x.d.menu.split('\n').filter(Boolean).join(', ') : dinnerName(x.d))}</p>`).join('')}</div>` : ''; };
+  openSheet(`
+    <h3>${isNew ? 'Plan a dinner' : 'Dinner plan'}</h3>
+    <form id="dnform" class="opts" style="gap:12px">
+      <div class="seg-ctl" role="group" aria-label="Kind">${Object.entries(DKIND).map(([k, l]) => `<button type="button" data-x="kind" data-k="${k}" aria-pressed="${d.kind === k}">${esc(l)}</button>`).join('')}</div>
+      <div class="fieldrow"><label class="field f-date"><span>Date</span><input type="date" id="dn-date" value="${esc(d.date)}" required></label><label class="field"><span>Time</span><input type="time" id="dn-time" value="${esc(d.time || '')}"></label></div>
+      <label class="field"><span>Name it (optional)</span><input type="text" id="dn-title" value="${esc(d.title || '')}" placeholder="Lins over for hot pot, Mama's birthday dinner…"></label>
+      <div class="field"><span>Who's coming</span><div class="qchips" id="dn-guests">${guestChips()}</div>
+        <div class="addrow"><input type="text" id="dn-newg" placeholder="Add a guest or family" aria-label="New guest"><button type="button" class="btn" data-x="addg">Add</button></div></div>
+      <div id="dn-memo">${memory()}</div>
+      <div class="fieldrow dn-out"${d.kind === 'host' ? ' hidden' : ''}><label class="field"><span>${d.kind === 'out' ? 'Restaurant' : 'Whose place'}</span><input type="text" id="dn-place" value="${esc(d.place || '')}"></label><label class="field"><span>Party size</span><input type="text" inputmode="numeric" id="dn-party" value="${esc(d.party || '')}"></label></div>
+      <div class="fieldrow dn-out"${d.kind === 'host' ? ' hidden' : ''}><label class="field"><span>Reservation or confirmation</span><input type="text" id="dn-conf" value="${esc(d.conf || '')}" placeholder="Under Wolfe, OpenTable #…"></label><label class="field"><span>Link</span><input type="url" id="dn-link" value="${esc(d.link || '')}" placeholder="https://"></label></div>
+      ${d.link ? `<a href="${esc(d.link)}" target="_blank" rel="noopener" class="small">Open the link ↗</a>` : ''}
+      <div class="dn-host"${d.kind !== 'host' ? ' hidden' : ''}>
+        <label class="field"><span>Menu</span><textarea id="dn-menu" rows="3" placeholder="One dish per line">${esc(d.menu || '')}</textarea></label>
+        ${favs.length ? `<div class="qchips" style="margin-top:6px">${favs.map(r => `<button type="button" class="qchip" data-x="fav" data-n="${esc(r.name)}">+ ${esc(r.name)}</button>`).join('')}</div>` : ''}
+        <div class="field" style="margin-top:10px"><span>Getting ready</span><div id="dn-prep">${prepHtml()}</div>
+          <div class="addrow"><input type="text" id="dn-newp" placeholder="Add a step" aria-label="New step"><button type="button" class="btn" data-x="addp">Add</button></div></div>
+      </div>
+      <label class="field"><span>Notes</span><textarea id="dn-notes" rows="2" placeholder="Allergies, kids' table, who brings dessert…">${esc(d.notes || '')}</textarea></label>
+      <div class="actions">
+        ${!isNew ? '<button type="button" class="btn danger left" data-x="del">Delete</button>' : ''}
+        <button type="button" class="btn" data-act="close">Cancel</button>
+        <button type="submit" class="btn primary">${isNew ? 'Save dinner' : 'Save'}</button>
+      </div>
+    </form>`, sh => {
+    const q = s => sh.querySelector(s);
+    const setKind = k => { d.kind = k; sh.querySelectorAll('[data-x="kind"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); sh.querySelectorAll('.dn-out').forEach(e => e.hidden = k === 'host'); q('.dn-host').hidden = k !== 'host'; const lab = q('.dn-out .field span'); if (lab) lab.textContent = k === 'out' ? 'Restaurant' : 'Whose place'; if (k === 'host' && !(d.prep || []).length) { d.prep = DEFAULT_PREP.map(t => ({ id: uid(), text: t, done: false })); q('#dn-prep').innerHTML = prepHtml(); } };
+    sh.addEventListener('click', async e => {
+      const b = e.target.closest('[data-x]'); if (!b) return;
+      const x = b.dataset.x;
+      if (x === 'kind') setKind(b.dataset.k);
+      if (x === 'g') { sel.has(b.dataset.id) ? sel.delete(b.dataset.id) : sel.add(b.dataset.id); b.setAttribute('aria-pressed', sel.has(b.dataset.id)); q('#dn-memo').innerHTML = memory(); }
+      if (x === 'addg') { const n = q('#dn-newg').value.trim(); if (!n) return; const g = { id: uid(), name: n }; newGuests.push(g); sel.add(g.id); q('#dn-newg').value = ''; q('#dn-guests').innerHTML = guestChips(); }
+      if (x === 'fav') { const m = q('#dn-menu'); m.value = (m.value.trim() ? m.value.trim() + '\n' : '') + b.dataset.n; b.remove(); }
+      if (x === 'addp') { const n = q('#dn-newp').value.trim(); if (!n) return; d.prep = [...(d.prep || []), { id: uid(), text: n, done: false }]; q('#dn-newp').value = ''; q('#dn-prep').innerHTML = prepHtml(); }
+      if (x === 'prm') { d.prep = (d.prep || []).filter(p => p.id !== b.dataset.id); q('#dn-prep').innerHTML = prepHtml(); }
+      if (x === 'del') { if (b.dataset.sure) { closeSheet(); await write(() => S.db.doc('dinners/' + d.id).delete(), 'Dinner removed'); } else { b.dataset.sure = '1'; b.textContent = 'Tap again to delete'; } }
+    });
+    sh.addEventListener('change', e => { const b = e.target.closest('[data-x="pt"]'); if (b) { d.prep = d.prep.map(p => p.id === b.dataset.id ? { ...p, done: b.checked } : p); b.closest('li').classList.toggle('done', b.checked); } });
+    q('#dn-form') ; q('#dnform').addEventListener('submit', async e => {
+      e.preventDefault();
+      const next = { kind: d.kind, date: q('#dn-date').value || todayStr(), time: q('#dn-time').value, title: q('#dn-title').value.trim(), guests: [...sel], party: q('#dn-party').value.trim(), place: q('#dn-place').value.trim(), conf: q('#dn-conf').value.trim(), link: q('#dn-link').value.trim(), menu: q('#dn-menu').value.trim(), notes: q('#dn-notes').value.trim(), prep: d.prep || [], createdAt: d.createdAt || Date.now() };
+      if (next.link && !/^https?:\/\//i.test(next.link)) next.link = 'https://' + next.link;
+      closeSheet();
+      for (const g of newGuests.filter(g => sel.has(g.id))) await write(() => S.db.doc('guests/' + g.id).set({ name: g.name, likes: '', avoid: '', notes: '', createdAt: Date.now() }));
+      await write(() => S.db.doc('dinners/' + d.id).set(next), isNew ? 'Dinner saved' : 'Saved');
+    });
+  });
+}
+function lastWith(gid, notId) {
+  const t = todayStr();
+  const xs = (S.dinners || []).filter(d => d.id !== notId && d.date < t && (d.guests || []).includes(gid)).sort((a, b) => b.date.localeCompare(a.date));
+  return xs[0] ? { g: guestById(gid), d: xs[0] } : null;
+}
+function guestSheet(g0) {
+  const isNew = !g0; const g = g0 ? { ...g0 } : { id: uid(), name: '', likes: '', avoid: '', notes: '' };
+  const hist = (S.dinners || []).filter(d => (d.guests || []).includes(g.id)).sort((a, b) => b.date.localeCompare(a.date));
+  openSheet(`<h3>${isNew ? 'New guest' : esc(g.name)}</h3>
+    <form id="gsform" class="opts" style="gap:12px">
+      <label class="field"><span>Name</span><input type="text" id="gs-name" value="${esc(g.name)}" placeholder="The Lins, Aya and Anyiang…" required></label>
+      <label class="field"><span>Loves</span><input type="text" id="gs-likes" value="${esc(g.likes || '')}" placeholder="Spicy food, natural wine, the kids' drawings"></label>
+      <label class="field"><span>Avoid</span><input type="text" id="gs-avoid" value="${esc(g.avoid || '')}" placeholder="Allergies, no pork, not a fan of fish"></label>
+      <label class="field"><span>Notes</span><textarea id="gs-notes" rows="2" placeholder="Kids' names and ages, bedtime, how they take their coffee">${esc(g.notes || '')}</textarea></label>
+      ${hist.length ? `<div class="field"><span>Dinners together</span><ul class="hist">${hist.map(d => `<li><span class="tnum">${esc(shortDate(d.date))}</span> ${esc(DKIND[d.kind] || '')}: ${esc(d.menu ? d.menu.split('\n').filter(Boolean).join(', ') : dinnerName(d))}</li>`).join('')}</ul></div>` : ''}
+      <div class="actions">${!isNew ? '<button type="button" class="btn danger left" data-x="del">Delete</button>' : ''}<button type="button" class="btn" data-act="close">Cancel</button><button type="submit" class="btn primary">Save</button></div>
+    </form>`, sh => {
+    sh.addEventListener('click', async e => { const b = e.target.closest('[data-x="del"]'); if (!b) return; if (b.dataset.sure) { closeSheet(); await write(() => S.db.doc('guests/' + g.id).delete(), 'Removed'); } else { b.dataset.sure = '1'; b.textContent = 'Tap again to delete'; } });
+    sh.querySelector('#gsform').addEventListener('submit', async e => { e.preventDefault(); const q = s => sh.querySelector(s).value.trim(); const name = q('#gs-name'); if (!name) return; closeSheet();
+      await write(() => S.db.doc('guests/' + g.id).set({ name, likes: q('#gs-likes'), avoid: q('#gs-avoid'), notes: q('#gs-notes'), createdAt: g.createdAt || Date.now() }), 'Saved'); });
+  });
+}
+
+// ---------- Notes: things to remember ----------
+function noteSheet(n0) {
+  const isNew = !n0; const n = n0 ? { ...n0 } : { id: uid(), title: '', body: '', pinned: false };
+  openSheet(`<h3>${isNew ? 'New note' : 'Note'}</h3>
+    <form id="nsform" class="opts" style="gap:12px">
+      <label class="field"><span>Title</span><input type="text" id="ns-title" value="${esc(n.title)}" placeholder="Wi-Fi password, gift ideas, sizes…"></label>
+      <label class="field"><span>Note</span><span class="withmic"><textarea id="ns-body" rows="7">${esc(n.body || '')}</textarea>${micBtn('ns-body')}</span></label>
+      <label class="toggles"><span><input type="checkbox" id="ns-pin" ${n.pinned ? 'checked' : ''}> Pin to the top</span></label>
+      <div class="actions">${!isNew ? '<button type="button" class="btn danger left" data-x="del">Delete</button>' : ''}<button type="button" class="btn" data-act="close">Cancel</button><button type="submit" class="btn primary">Save</button></div>
+    </form>`, sh => {
+    sh.addEventListener('click', async e => { const b = e.target.closest('[data-x="del"]'); if (!b) return; if (b.dataset.sure) { closeSheet(); await write(() => S.db.doc('notes/' + n.id).delete(), 'Note deleted'); } else { b.dataset.sure = '1'; b.textContent = 'Tap again to delete'; } });
+    sh.querySelector('#nsform').addEventListener('submit', async e => { e.preventDefault(); const title = sh.querySelector('#ns-title').value.trim(), body = sh.querySelector('#ns-body').value.trim(); if (!title && !body) return; closeSheet();
+      await write(() => S.db.doc('notes/' + n.id).set({ title, body, pinned: sh.querySelector('#ns-pin').checked, createdAt: n.createdAt || Date.now(), updatedAt: Date.now() }), 'Saved'); });
+  });
+}
+
+// ---------- Dashboard: this week ----------
+function renderDash() {
+  const t = todayStr(), ws = mondayOf(t), days = [...Array(7)].map((_, i) => addDays(ws, i));
+  const open = S.tasks.filter(x => !x.done);
+  const pri = [...open.filter(x => x.priority), ...open.filter(x => !x.priority && x.due && x.due <= t), ...open.filter(x => !x.priority && x.due > t && x.due <= addDays(ws, 6))]
+    .filter((x, i, a) => a.indexOf(x) === i).slice(0, 6);
+  const up = [];
+  for (let i = 0; i < 21 && up.length < 8; i++) { const ds = addDays(t, i); if (ds <= addDays(ws, 6)) continue;
+    for (const it of itemsOn(ds)) up.push({ ds, t: it.allDay ? 'All day' : fmtTime(it.start), title: it.title, it });
+    for (const d of dinnersOn(ds)) up.push({ ds, t: d.time ? fmtTime(d.time) : '', title: dinnerName(d), dn: d }); }
+  const trips = (S.trips || []).filter(tr => tr.to >= t).sort((a, b) => a.from.localeCompare(b.from)).slice(0, 2);
+  const gaps = weekGaps(ws);
+  const nextDinner = (S.dinners || []).filter(d => d.date >= t).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')))[0];
+  return `<div class="dash">
+  <header class="masthead">
+    <div><span class="pno">Lap ${isoWeek(t)} · Week of ${esc(shortDate(ws))}</span><h2 class="ptitle">This week</h2>
+      <p class="psub">${esc(longDate(t))}${wxMini(t) ? ' · ' + wxMini(t) : ''}</p></div>
+    <div class="pacts">${S.sample ? '<button class="btn primary" data-act="quickadd">✦ Quick add</button>' : ''}<button class="btn" data-act="newdinner" data-k="host">+ Dinner</button></div>
+  </header>
+  ${gBlock()}
+  <div class="dash-grid">
+    <section class="editorial" aria-label="This week">
+      ${days.map((ds, i) => { const its = itemsOn(ds), dn = dinnerFor(ds), gn = ds >= t ? gapsFrom(ds, 1).length : 0, trs = tripsOn(ds), due = tasksDue(ds).filter(x => !x.done);
+        return `<article class="eday${ds === t ? ' today' : ''}${ds < t ? ' past' : ''}">
+          <button class="eday-h" data-act="cday" data-ds="${ds}" aria-label="Open ${esc(longDate(ds))}"><span class="enum tnum">${parseYmd(ds).getDate()}</span><span class="edow">${esc(DOW_LONG[dowOf(ds)])}${ds === t ? '<b>Today</b>' : ''}</span></button>
+          <div class="eday-b">
+            ${trs.map(tr => `<button class="etrip" data-act="trip" data-id="${esc(tr.id)}">${icon('road')} ${esc(tripName(tr))}</button>`).join('')}
+            ${its.length ? `<ul class="elist">${its.slice(0, 4).map(it => `<li><span class="et tnum">${esc(it.allDay ? 'All day' : fmtTime(it.start))}</span><span>${esc(it.title)}</span></li>`).join('')}${its.length > 4 ? `<li class="muted"><span class="et"></span><span>+ ${its.length - 4} more</span></li>` : ''}</ul>` : ''}
+            ${dn ? `<button class="edinner" ${dn.act}><span class="et">Dinner</span> ${esc(dn.name)}</button>` : ''}
+            ${due.length ? `<p class="edue"><span class="et">Due</span> ${esc(due.map(x => x.title).join(' · '))}</p>` : ''}
+            ${!its.length && !dn && !due.length && !trs.length ? `<p class="equiet">${ds < t ? '—' : 'Nothing planned'}</p>` : ''}
+            ${gn ? `<button class="egap" data-act="cday" data-ds="${ds}">${gn} care gap${gn === 1 ? '' : 's'}</button>` : ''}
+          </div></article>`; }).join('')}
+    </section>
+    <div class="dash-side">
+      <section class="leather" aria-labelledby="h-pri">
+        <h3 id="h-pri">Family priorities</h3>
+        ${pri.length ? `<ol class="prilist">${pri.map((x, i) => { const p = person(x.owner); const late = x.due && x.due < t;
+          return `<li><span class="pn tnum">${NUMS(i + 1)}</span><input type="checkbox" id="pr-${esc(x.id)}" data-act="tdone" data-id="${esc(x.id)}" aria-label="Done: ${esc(x.title)}"><button class="tedit" data-act="tedit" data-id="${esc(x.id)}"><span class="pt">${esc(x.title)}</span><span class="pm">${p ? esc(p.name) : 'Anyone'}${x.due ? ` · <span class="${late ? 'plate' : ''}">${late ? 'overdue' : esc(dueText(x.due))}</span>` : ''}</span></button></li>`; }).join('')}</ol>`
+          : '<p class="pempty">Star a task on the Pit Board to make it a family priority.</p>'}
+        <a class="leatherlink" href="#pit">Pit Board ›</a>
+      </section>
+      ${gaps.length ? `<section class="panel flagpanel"><h3>Care to cover</h3><p class="small">${gaps.length} part${gaps.length === 1 ? '' : 's'} of the week without anyone yet.</p><div class="gapbtns">${gaps.slice(0, 6).map(x => `<button class="gapitem" data-act="care" data-kid="${esc(x.kid.id)}" data-block="${x.block.key}" data-ds="${x.ds}">${esc(DOW[dowOf(x.ds)])} · ${settings().kids.length > 1 ? esc(x.kid.name) + ' · ' : ''}${esc(x.block.label)}</button>`).join('')}</div></section>` : ''}
+      ${nextDinner ? `<section class="panel"><h3 class="sideh">Next at the table</h3>${dinnerCard(nextDinner)}</section>` : ''}
+      <section class="panel"><h3 class="sideh">Coming up</h3>
+        ${trips.map(tr => `<button class="tripbanner slim" data-act="trip" data-id="${esc(tr.id)}"><span>${icon('road')} <b>${esc(tripName(tr))}</b></span><span class="small">${esc(tripWhen(tr))}</span></button>`).join('')}
+        ${up.length ? `<ul class="uplist">${up.map(u => `<li><span class="ud tnum">${esc(DOW[dowOf(u.ds)])} ${parseYmd(u.ds).getDate()}</span><span class="ut">${esc(u.title)}</span><span class="uh tnum">${esc(u.t)}</span></li>`).join('')}</ul>` : '<p class="empty">Nothing on the calendar after this week yet.</p>'}
+      </section>
+    </div>
+  </div></div>`;
+}
+
+// ---------- Pit Board: tasks, errands, groceries, maintenance ----------
+function renderGroceryList() {
+  const st = settings(); const stores = st.stores.length ? st.stores : ['Grocery store'];
+  const items = S.groceries, groups = {}; for (const s of stores) groups[s] = [];
+  for (const it of items) { const s = stores.includes(it.store) ? it.store : stores[0]; groups[s].push(it); }
+  const anyDone = items.some(i => i.done);
+  return `<section class="panel" aria-labelledby="h-g">
+    <div class="panel-head"><h2 id="h-g">Grocery list</h2>${anyDone ? '<button class="btn" data-act="gclear">Clear checked</button>' : ''}</div>
+    <form class="addrow" id="gform">
+      <span class="withmic"><input type="text" id="g-name" placeholder="Milk, eggs, birthday candles…" aria-label="Item" required>${micBtn('g-name')}</span>
+      ${stores.length > 1 ? `<select id="g-store" aria-label="Store">${stores.map(s => `<option>${esc(s)}</option>`).join('')}</select>` : `<input type="hidden" id="g-store" value="${esc(stores[0])}">`}
+      <button class="btn primary" type="submit">Add</button>
+    </form>
+    ${quickGroceries()}
+    ${!items.length ? '<p class="empty" style="margin-top:10px">The list is empty. Anything either of you adds shows up on both phones.</p>' :
+      Object.entries(groups).filter(([, l]) => l.length).map(([s, l]) => `${stores.length > 1 ? `<h3 class="eyebrow group-h">${esc(s)}</h3>` : ''}<ul class="checklist">${
+        l.sort((a, b) => (a.done - b.done) || (a.createdAt || 0) - (b.createdAt || 0)).map(i => `<li class="${i.done ? 'done' : ''}"><input type="checkbox" id="gi-${esc(i.id)}" data-act="gdone" data-id="${esc(i.id)}" ${i.done ? 'checked' : ''} aria-label="Got ${esc(i.name)}"><label class="grow" for="gi-${esc(i.id)}">${esc(i.name)}</label><button class="xbtn" data-act="gdel" data-id="${esc(i.id)}" aria-label="Remove ${esc(i.name)}">×</button></li>`).join('')}</ul>`).join('')}
+  </section>`;
+}
+function renderPit() {
+  const open = S.tasks.filter(x => !x.done);
+  const tab = subOf('pit', 'tasks');
+  const tabs = [{ k: 'tasks', l: 'Tasks', n: open.length }, { k: 'errands', l: 'Errands', n: open.filter(x => x.area === 'errands').length }, { k: 'groceries', l: 'Groceries', n: S.groceries.filter(g => !g.done).length }, { k: 'upkeep', l: 'Maintenance', n: open.filter(x => x.area === 'upkeep').length }];
+  const late = open.filter(x => x.due && x.due < todayStr()).length;
+  return `${pageHead('Pit Board', 'What needs doing', `${open.length} open${late ? ` · <span class="late">${late} overdue</span>` : ''}`, S.sample ? '<button class="btn primary" data-act="quickadd">✦ Quick add</button>' : '')}
+  ${subnav('pit', tabs)}
+  ${tab === 'groceries' ? renderGroceryList() : renderTasks(tab)}`;
+}
+
+// ---------- Crew: profiles, schedules, responsibilities ----------
+function personWeek(pid, ws) {
+  const kids = settings().kids, out = [];
+  for (let i = 0; i < 7; i++) { const ds = addDays(ws, i); const care = [];
+    for (const k of kids) for (const b of blocksFor(k, ds)) { const o = ownerOf(k.id, b.key, ds); if (o.v === pid) care.push(`${b.label}${kids.length > 1 ? ' (' + k.name + ')' : ''}`); }
+    const evs = itemsOn(ds).filter(it => (it.kind === 'p' ? it.e.owner : (S.gmeta[it.ev.id] || {}).owner) === pid);
+    out.push({ ds, care, evs, office: (settings().office[pid] || []).length ? inOffice(pid, ds) : null, due: S.tasks.filter(x => !x.done && x.owner === pid && x.due === ds) }); }
+  return out;
+}
+function renderCrew() {
+  const st = settings(), t = todayStr(), ws = mondayOf(t);
+  const sel = S.crewSel || (st.people[0] && st.people[0].id) || '';
+  const open = S.tasks.filter(x => !x.done);
+  const tab = subOf('crew', 'crew');
+  if (tab === 'setup') return `${pageHead('Crew', 'Club settings', 'Who\'s in the family, care, calendars and backups.')}${subnav('crew', [{ k: 'crew', l: 'The crew' }, { k: 'setup', l: 'Settings' }])}${renderFamily()}`;
+  const cards = st.people.map(p => { const mine = open.filter(x => x.owner === p.id); const wk = personWeek(p.id, ws); const blocks = wk.reduce((n, d) => n + d.care.length, 0);
+    return `<button class="crewcard leather${sel === p.id ? ' on' : ''}" style="--c:${colorVar(p.color)}" data-act="crew" data-id="${esc(p.id)}" aria-pressed="${sel === p.id}">
+      <span class="cc-top"><span class="cc-badge">${esc((p.name || '?').slice(0, 1))}</span><span class="cc-name">${esc(p.name)}</span></span>
+      <span class="cc-stats"><span><b class="tnum">${blocks}</b> care</span><span><b class="tnum">${mine.length}</b> tasks</span><span><b class="tnum">${(p.resp || []).length}</b> duties</span></span>
+      ${(st.office[p.id] || []).length ? `<span class="cc-sub">In office ${esc(st.office[p.id].map(d => DOW[d]).join(', '))}</span>` : ''}
+    </button>`; }).join('');
+  const kidsHtml = st.kids.map(k => { const g = [...Array(7)].reduce((n, _, i) => { const ds = addDays(ws, i); return n + (ds >= t ? blocksFor(k, ds).filter(b => !isCovered(ownerOf(k.id, b.key, ds).v)).length : 0); }, 0);
+    return `<div class="kidcard" style="--c:${colorVar(k.color)}"><span class="cc-badge">${esc((k.name || '?').slice(0, 1))}</span><span><b>${esc(k.name)}</b><span class="small muted">${k.school === false ? 'Not in school' : 'In school'} · today: ${kidSummary(k, t)}</span></span>${g ? `<span class="chip" style="--c:var(--gap)">${g} gap${g === 1 ? '' : 's'}</span>` : '<span class="chip ok">Covered</span>'}</div>`; }).join('');
+  const p = person(sel);
+  const wk = p ? personWeek(p.id, ws) : [];
+  return `${pageHead('Crew', 'The family', 'Who covers what this week, and who owns which jobs.')}
+  ${subnav('crew', [{ k: 'crew', l: 'The crew' }, { k: 'setup', l: 'Settings' }])}
+  ${st.people.length ? `<div class="crewgrid">${cards}</div>` : `<section class="panel"><p class="empty">Add the grown-ups in <button class="textlink" data-act="sub" data-key="crew" data-v="setup">Settings</button>.</p></section>`}
+  ${p ? `<div class="two">
+    <section class="panel" aria-labelledby="h-pw"><div class="panel-head"><h2 id="h-pw">${esc(p.name)}'s week</h2><span class="pno">Week of ${esc(shortDate(ws))}</span></div>
+      <ol class="pweek">${wk.map(d => `<li class="${d.ds === t ? 'today' : ''}"><button class="pw-d" data-act="cday" data-ds="${d.ds}"><span class="tnum">${esc(DOW[dowOf(d.ds)])} ${parseYmd(d.ds).getDate()}</span></button><span class="pw-b">${d.office === true ? '<span class="tag">Office</span>' : ''}${d.care.map(c => `<span class="tag care">${esc(c)}</span>`).join('')}${d.evs.map(e => `<span class="tag">${esc(e.allDay ? '' : fmtTime(e.start) + ' ')}${esc(e.title)}</span>`).join('')}${d.due.map(x => `<span class="tag due">Due: ${esc(x.title)}</span>`).join('')}${!d.care.length && !d.evs.length && !d.due.length && d.office !== true ? '<span class="muted small">Free</span>' : ''}</span></li>`).join('')}</ol>
+    </section>
+    <section class="panel" aria-labelledby="h-resp"><div class="panel-head"><h2 id="h-resp">Responsibilities</h2></div>
+      <p class="small muted" style="margin:0 0 8px">The standing jobs ${esc(p.name)} owns: bills, laundry, the car, school forms.</p>
+      <div class="pchips">${(p.resp || []).map((r, i) => `<span class="pchip">${esc(r)}<button class="px" data-act="resprm" data-id="${esc(p.id)}" data-i="${i}" aria-label="Remove ${esc(r)}">×</button></span>`).join('') || '<span class="muted small">None yet.</span>'}</div>
+      <form class="addrow" id="respform" data-id="${esc(p.id)}" style="margin-top:10px"><input type="text" id="resp-in" placeholder="Add a responsibility" aria-label="New responsibility"><button class="btn" type="submit">Add</button></form>
+      <h3 class="eyebrow group-h">Open tasks</h3>
+      ${open.filter(x => x.owner === p.id).length ? `<ul class="checklist">${open.filter(x => x.owner === p.id).sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999')).slice(0, 8).map(taskLi).join('')}</ul>` : '<p class="empty">Nothing assigned.</p>'}
+    </section></div>` : ''}
+  ${st.kids.length ? `<section class="panel" aria-labelledby="h-kids"><div class="panel-head"><h2 id="h-kids">The kids</h2><a href="#calendar" class="small">Calendar ›</a></div><div class="kidcards">${kidsHtml}</div></section>` : ''}`;
+}
+
+// ---------- Roadbook: trips, dinners, packing lists ----------
+function renderRoad() {
+  const t = todayStr(), tab = subOf('road', 'dinners');
+  const dn = (S.dinners || []).slice().sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+  const upD = dn.filter(d => d.date >= t), pastD = dn.filter(d => d.date < t).reverse().slice(0, 12);
+  const trips = (S.trips || []).slice().sort((a, b) => a.from.localeCompare(b.from));
+  const upT = trips.filter(tr => tr.to >= t), pastT = trips.filter(tr => tr.to < t).reverse().slice(0, 6);
+  const packs = [...S.lists].filter(l => l.kind !== 'list').sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const tabs = [{ k: 'dinners', l: 'Dinners & reservations', n: upD.length }, { k: 'trips', l: 'Trips', n: upT.length }, { k: 'packing', l: 'Packing lists', n: packs.length }];
+  let body = '';
+  if (tab === 'trips') body = `<div class="panel-head"><h2>Trips and stays</h2><button class="btn primary" data-act="newtrip" data-ds="${t}">+ Trip</button></div>
+    ${upT.length ? `<div class="ticketgrid">${upT.map(tr => ticket(tr)).join('')}</div>` : '<section class="panel"><p class="empty">No trips ahead. Add one and it fills the care schedule for those days.</p></section>'}
+    ${pastT.length ? `<details class="tdone"><summary class="eyebrow">Past trips · ${pastT.length}</summary><div class="ticketgrid">${pastT.map(tr => ticket(tr, true)).join('')}</div></details>` : ''}`;
+  else if (tab === 'packing') body = `<div class="panel-head"><h2>Packing lists</h2><button class="btn primary" data-act="cl-new" data-kind="pack">+ New list</button></div>
+    ${packs.length ? `<div class="clgrid">${packs.map(clCard).join('')}</div>` : ''}
+    <div class="qchips">${Object.keys(STARTERS).filter(n => !packs.some(l => l.name === n)).map(n => `<button class="qchip" data-act="cl-starter" data-n="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div>`;
+  else body = `<div class="panel-head"><h2>Dinners & reservations</h2><span class="dh-actions"><button class="btn primary" data-act="newdinner" data-k="host">+ Hosting</button><button class="btn" data-act="newdinner" data-k="out">+ Going out</button><button class="btn" data-act="newdinner" data-k="theirs">+ At their place</button></span></div>
+    ${upD.length ? `<div class="dinners">${upD.map(d => dinnerCard(d)).join('')}</div>` : '<section class="panel"><p class="empty">No dinners planned. Ordinary nights need nothing here: add the ones with guests, a reservation, or an invitation.</p></section>'}
+    ${pastD.length ? `<details class="tdone"><summary class="eyebrow">Past dinners · ${pastD.length}</summary><div class="dinners">${pastD.map(d => dinnerCard(d, true)).join('')}</div></details>` : ''}`;
+  return `${pageHead('Roadbook', 'Plans and adventures', 'Dinners, reservations, trips and what to pack.')}${subnav('road', tabs)}${body}`;
+}
+function ticket(tr, past) {
+  const kids = tripKids(tr).map(id => kid(id)).filter(Boolean).map(k => k.name);
+  const pack = S.lists.find(l => l.tripId === tr.id);
+  const days = Math.round((parseYmd(tr.to) - parseYmd(tr.from)) / 864e5) + 1;
+  const until = Math.round((parseYmd(tr.from) - parseYmd(todayStr())) / 864e5);
+  return `<div class="ticket leather${past ? ' past' : ''}">
+    <button class="tk-main" data-act="trip" data-id="${esc(tr.id)}"><span class="tk-k">${until > 0 ? `In ${until} day${until === 1 ? '' : 's'}` : past ? 'Done' : 'Underway'} · ${days} day${days === 1 ? '' : 's'}</span><span class="tk-n">${esc(tripName(tr))}</span><span class="tk-d">${esc(tripWhen(tr))}</span>${kids.length ? `<span class="tk-d">${esc(kids.join(', '))}${tr.with && person(tr.with) ? ' with ' + esc(person(tr.with).name) : ''}</span>` : ''}</button>
+    <span class="tk-stub">${pack ? `<button class="leatherlink" data-act="sub" data-key="road" data-v="packing">Packing ${(pack.items || []).filter(i => i.done).length}/${(pack.items || []).length}</button>` : (past ? '' : `<button class="leatherlink" data-act="trippack" data-id="${esc(tr.id)}">+ Packing list</button>`)}</span>
+  </div>`;
+}
+
+// ---------- Notes: notes, lists, recipes, guests ----------
+function renderNotes() {
+  const tab = subOf('notes', 'notes');
+  const notes = (S.notes || []).slice().sort((a, b) => (b.pinned - a.pinned) || (b.updatedAt || 0) - (a.updatedAt || 0));
+  const lists = S.lists.filter(l => l.kind === 'list');
+  const guests = (S.guests || []).slice().sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+  const tabs = [{ k: 'notes', l: 'Notes', n: notes.length }, { k: 'lists', l: 'Lists', n: lists.length }, { k: 'recipes', l: 'Recipes', n: (S.recipes || []).length }, { k: 'guests', l: 'Guests', n: guests.length }];
+  let body;
+  if (tab === 'lists') body = `<div class="panel-head"><h2>Shared lists</h2><button class="btn primary" data-act="cl-new" data-kind="list">+ New list</button></div>${lists.length ? `<div class="clgrid">${lists.map(clCard).join('')}</div>` : '<section class="panel"><p class="empty">Gift ideas, books to read, places to try: lists you both add to.</p></section>'}`;
+  else if (tab === 'recipes') body = renderIdeas();
+  else if (tab === 'guests') body = `<div class="panel-head"><h2>Guests</h2><button class="btn primary" data-act="guest">+ Guest</button></div>
+    ${guests.length ? `<div class="notegrid">${guests.map(g => { const l = lastWith(g.id); return `<button class="note" data-act="guest" data-id="${esc(g.id)}"><span class="nt">${esc(g.name)}</span>${g.likes ? `<span class="nb"><b>Loves</b> ${esc(g.likes)}</span>` : ''}${g.avoid ? `<span class="nb"><b class="late">Avoid</b> ${esc(g.avoid)}</span>` : ''}${l ? `<span class="nb muted">Last here ${esc(shortDate(l.d.date))}${l.d.menu ? ': ' + esc(l.d.menu.split('\n').filter(Boolean).join(', ')) : ''}</span>` : ''}</button>`; }).join('')}</div>` : '<section class="panel"><p class="empty">Who comes to dinner, what they love, what to avoid and what you served last time. Guests added to a dinner show up here.</p></section>'}`;
+  else body = `<div class="panel-head"><h2>Things to remember</h2><button class="btn primary" data-act="note">+ Note</button></div>
+    ${notes.length ? `<div class="notegrid">${notes.map(n => `<button class="note${n.pinned ? ' pinned' : ''}" data-act="note" data-id="${esc(n.id)}">${n.title ? `<span class="nt">${esc(n.title)}</span>` : ''}<span class="nb">${esc((n.body || '').slice(0, 280))}${(n.body || '').length > 280 ? '…' : ''}</span></button>`).join('')}</div>` : '<section class="panel"><p class="empty">The Wi-Fi password, clothing sizes, the plumber\'s number, gift ideas.</p></section>'}`;
+  return `${pageHead('Notes', 'The glovebox', 'Notes, lists, recipes and guests.')}${subnav('notes', tabs)}${body}`;
+}
+
 function schedule() { scheduleRaw(); saveCache(); }
 function render() {
   const main = document.getElementById('main');
@@ -1713,7 +2245,7 @@ function render() {
   else if (!S.canWrite) top = `<div class="banner">You can view this planner but not change it. Ask the owner for edit access.</div>`;
   const v = S.view;
   document.body.classList.toggle('kiosk', v === 'kitchen');
-  const body = v === 'kitchen' ? renderKitchen() : v === 'tasks' ? renderListsPage() : v === 'meals' ? renderMeals() : v === 'family' ? renderFamily() : renderCalendar();
+  const body = v === 'kitchen' ? renderKitchen() : v === 'calendar' ? renderCalendar() : v === 'pit' ? renderPit() : v === 'crew' ? renderCrew() : v === 'road' ? renderRoad() : v === 'notes' ? renderNotes() : renderDash();
   main.innerHTML = top + body;
   for (const [id, val] of Object.entries(keep)) { const el = document.getElementById(id); if (el && el.tagName !== 'SELECT' && document.activeElement !== el && el.dataset.act !== 'rename' && el.dataset.act !== 'srename') { if (!el.value) el.value = val; } }
   if (focusId) { const el = document.getElementById(focusId); if (el) { el.value = keep[focusId] ?? el.value; el.focus(); if (sel) try { el.setSelectionRange(sel[0], sel[1]); } catch {} } }
@@ -1724,7 +2256,7 @@ function render() {
   // keep the current tab visible when the tab bar scrolls (phones)
   const nav = document.getElementById('tabs'), cur = nav.querySelector('a[aria-current="page"]');
   if (cur && nav.scrollWidth > nav.clientWidth) { const l = cur.offsetLeft - nav.offsetLeft, r = l + cur.offsetWidth; if (l < nav.scrollLeft || r > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = Math.max(0, l - 24); }
-  const wk = document.querySelector('#tabs a[data-v="calendar"]'); wk.innerHTML = `Calendar${gapsN ? `<span class="badge" aria-label="${gapsN} care gaps">${gapsN}</span>` : ''}`;
+  const bd = document.querySelector('#tabs a[data-v="calendar"] .badge'); bd.hidden = !gapsN; bd.textContent = gapsN || ''; bd.setAttribute('aria-label', `${gapsN} care gaps`);
 }
 let rq = 0; function scheduleRaw() { cancelAnimationFrame(rq); rq = requestAnimationFrame(render); }
 
@@ -2239,7 +2771,7 @@ async function usePlan(toList) {
 }
 
 // ---------- backups ----------
-const BACKUP_COLLECTIONS = ['care', 'events', 'groceries', 'tasks', 'gmeta', 'meals', 'recipes', 'checklists', 'trips'];
+const BACKUP_COLLECTIONS = ['care', 'events', 'groceries', 'tasks', 'gmeta', 'meals', 'recipes', 'checklists', 'trips', 'dinners', 'guests', 'notes'];
 async function collectBackup() {
   const out = { app: 'family-planner', version: 2, exportedAt: new Date().toISOString(), family: {} };
   for (const id of ['settings', 'patterns', 'pantry', 'grocerymemo']) { const s = await S.db.doc('family/' + id).get(); if (s.exists) out.family[id] = s.data(); }
@@ -2340,7 +2872,7 @@ function careSheet(kidId, block, ds) {
     <div class="opts">
       ${ppl.map(p => `<button class="opt" data-pick="${esc(p.id)}" aria-pressed="${o.v === p.id}"><span class="dot" style="--c:${colorVar(p.color)}"></span>${esc(p.name)}</button>`).join('')}
       <button class="opt" data-pick="na" aria-pressed="${o.v === 'na'}"><span class="dot" style="--c:var(--na)"></span>Not needed</button>
-      ${!ppl.length ? '<p class="small muted">Add people who can cover care in Setup.</p>' : ''}
+      ${!ppl.length ? '<p class="small muted">Add people who can cover care in Crew settings.</p>' : ''}
     </div>
     <div class="actions">
       ${o.src === 'day' ? `<button class="btn left" data-pick="__reset">Back to usual (${esc(ownerLabel(pat))})</button>` : ''}
@@ -2528,6 +3060,7 @@ function taskSheet(x, due) {
       ${t.due ? '<button type="button" class="textlink" data-x="nodate">Remove the due date</button>' : ''}
       <label class="field"><span>Repeats</span><select id="tf-repeat">${REPEATS.map(r => `<option value="${r.key}" ${(t.repeat || '') === r.key ? 'selected' : ''}>${esc(r.label)}</option>`).join('')}</select></label>
       <label class="field"><span>Notes</span><span class="withmic"><textarea id="tf-notes" rows="3" placeholder="Phone number, part number, where it is…">${esc(t.notes || '')}</textarea>${micBtn('tf-notes')}</span></label>
+      <label class="toggles"><span><input type="checkbox" id="tf-prio" ${t.priority ? 'checked' : ''}> Family priority (shows on the Dashboard)</span></label>
       ${!isNew ? `<label class="toggles"><span><input type="checkbox" id="tf-done" ${t.done ? 'checked' : ''}> Done</span></label>` : ''}
       <div class="actions">
         ${!isNew ? '<button type="button" class="btn danger left" data-x="del">Delete</button>' : ''}
@@ -2548,7 +3081,7 @@ function taskSheet(x, due) {
       const done = q('#tf-done') ? q('#tf-done').checked : false;
       const repeat = q('#tf-repeat').value;
       let due = q('#tf-due').value; if (repeat && !due) due = todayStr();
-      const next = { title, due, owner: q('#tf-owner').value, area: q('#tf-area').value, notes: q('#tf-notes').value.trim(), repeat, done: !!t.done, doneAt: t.doneAt || 0, nextId: t.nextId || '', createdAt: t.createdAt || Date.now() };
+      const next = { title, due, owner: q('#tf-owner').value, area: q('#tf-area').value, priority: q('#tf-prio').checked, notes: q('#tf-notes').value.trim(), repeat, done: !!t.done, doneAt: t.doneAt || 0, nextId: t.nextId || '', createdAt: t.createdAt || Date.now() };
       closeSheet();
       const ok = await write(() => S.db.doc('tasks/' + t.id).set(next), isNew ? 'Task added' : 'Task saved');
       if (ok && !isNew && done !== !!t.done) { S.tasks = S.tasks.map(y => y.id === t.id ? { ...next, id: t.id } : y); await completeTask(t.id, done); }
@@ -2758,14 +3291,14 @@ document.addEventListener('click', async e => {
   if (a === 'trip') { const tr = (S.trips || []).find(x => x.id === t.dataset.id); if (tr && guard()) tripSheet(tr); return; }
   if (a === 'kidexp') { const key = t.dataset.k + '|' + t.dataset.ds; S.openKid = S.openKid === key ? '' : key; schedule(); return; }
   if (a === 'care' && ownerOf(t.dataset.kid, t.dataset.block, t.dataset.ds).src === 'trip') { if (guard()) tripSheet(ownerOf(t.dataset.kid, t.dataset.block, t.dataset.ds).trip); return; }
-  if (a === 'care') { if (!settings().people.length) { toast('Add who can cover care in Setup first.'); location.hash = '#family'; return; } careSheet(t.dataset.kid, t.dataset.block, t.dataset.ds); return; }
+  if (a === 'care') { if (!settings().people.length) { toast('Add who can cover care in Crew settings first.'); location.hash = '#family'; return; } careSheet(t.dataset.kid, t.dataset.block, t.dataset.ds); return; }
   if (a === 'newev') { if (guard()) eventSheet(null, t.dataset.ds); return; }
   if (a === 'ev') { const ev = S.events.find(x => x.id === t.dataset.id); if (ev && guard()) eventSheet(ev, t.dataset.ds); return; }
   if (a === 'gev') { gEventSheet(t.dataset.id, t.dataset.cal); return; }
   if (a === 'mextra') {
     if (!guard()) return;
     const ds = t.dataset.ds, shown = daySlots(ds).map(s => s.key);
-    openSheet(`<h3>Add a meal · ${esc(longDate(ds))}</h3><p class="small muted" style="margin:0">Just for this day. To show a meal every day, turn it on in Setup.</p>
+    openSheet(`<h3>Add a meal · ${esc(longDate(ds))}</h3><p class="small muted" style="margin:0">Just for this day. To show a meal every day, turn it on in Crew settings.</p>
       <div class="opts">${MEAL_SLOTS.filter(s => !shown.includes(s.key)).map(s => `<button class="opt" data-slot="${s.key}">${esc(s.label)}</button>`).join('')}</div>
       <div class="actions"><button class="btn" data-act="close">Cancel</button></div>`, sh => {
       sh.addEventListener('click', e => { const b = e.target.closest('[data-slot]'); if (b) mealSheet(ds, b.dataset.slot); });
@@ -2774,8 +3307,8 @@ document.addEventListener('click', async e => {
   }
   if (a === 'kwake') { saveLocal('fp.kwake', true); await keepAwake(true); toast(cookLock ? 'The screen will stay on while this is open' : "This device won't keep the screen on. Set Auto-Lock to Never in its settings instead."); schedule(); return; }
   if (a === 'kcook') { cookSheet(t.dataset.id); return; }
-  if (a === 'cl-new') { if (guard()) clNewSheet(); return; }
-  if (a === 'cl-starter') { if (guard()) await newList(t.dataset.n, STARTERS[t.dataset.n] || []); return; }
+  if (a === 'cl-new') { if (guard()) clNewSheet(t.dataset.kind); return; }
+  if (a === 'cl-starter') { if (guard()) await newList(t.dataset.n, STARTERS[t.dataset.n] || [], { kind: 'pack' }); return; }
   if (a === 'cl-edit') { if (guard()) clEditSheet(t.dataset.l); return; }
   if (a === 'cl-reset') { const l = listById(t.dataset.l); if (l && guard()) await saveListItems(l.id, (l.items || []).map(i => ({ ...i, done: false }))); return; }
   if (a === 'cl-rm') { const l = listById(t.dataset.l); if (l && guard()) await saveListItems(l.id, (l.items || []).filter(i => i.id !== t.dataset.i)); return; }
@@ -2788,6 +3321,15 @@ document.addEventListener('click', async e => {
   if (a === 'ridea') { ideaSheet(t.dataset.id); return; }
   if (a === 'quickadd') { if (guard()) qaSheet(); return; }
   if (a === 'cgo') { setDay(t.dataset.ds); return; }
+  if (a === 'sub') { S.sub = { ...S.sub, [t.dataset.key]: t.dataset.v }; saveLocal('fp.sub', S.sub); schedule(); return; }
+  if (a === 'newdinner') { if (guard()) dinnerSheet(null, t.dataset.ds || (S.view === 'calendar' ? S.day : todayStr()), t.dataset.k); return; }
+  if (a === 'dinner') { const d = (S.dinners || []).find(x => x.id === t.dataset.id); if (d && guard()) dinnerSheet(d); return; }
+  if (a === 'guest') { if (guard()) guestSheet(t.dataset.id ? guestById(t.dataset.id) : null); return; }
+  if (a === 'note') { if (guard()) noteSheet(t.dataset.id ? (S.notes || []).find(x => x.id === t.dataset.id) : null); return; }
+  if (a === 'crew') { S.crewSel = t.dataset.id; schedule(); return; }
+  if (a === 'tprio') { const x = S.tasks.find(y => y.id === t.dataset.id); if (x && guard()) await write(() => S.db.doc('tasks/' + x.id).update({ priority: !x.priority }), x.priority ? '' : 'Marked a family priority'); return; }
+  if (a === 'resprm') { const st = JSON.parse(JSON.stringify(settings())); const p = st.people.find(x => x.id === t.dataset.id); if (!p || !guard()) return; p.resp = (p.resp || []).filter((_, i) => i !== Number(t.dataset.i)); S.settings = st; schedule(); await saveSettings(st); return; }
+  if (a === 'trippack') { const tr = (S.trips || []).find(x => x.id === t.dataset.id); if (!tr || !guard()) return; await newList(`Packing: ${tripName(tr)}`, STARTERS.Travel, { kind: 'pack', tripId: tr.id }); S.sub = { ...S.sub, road: 'packing' }; saveLocal('fp.sub', S.sub); schedule(); return; }
   if (a === 'cday') { S.calMode = 'day'; saveLocal('fp.calmode', 'day'); setDay(t.dataset.ds); scrollTo(0, 0); return; }
   if (a === 'cnav') { setDay(addDays(S.day, Number(t.dataset.d))); return; }
   if (a === 'cmode') { S.calMode = t.dataset.m; saveLocal('fp.calmode', S.calMode); schedule(); return; }
@@ -2869,11 +3411,13 @@ document.addEventListener('submit', async e => {
     f.querySelector('#g-name') && document.getElementById('g-name').focus();
     return;
   }
+  if (f.id === 'respform') { const inp = f.querySelector('#resp-in'), v = inp.value.trim(); if (!v || !guard()) return; inp.value = ''; const st = JSON.parse(JSON.stringify(settings())); const pp = st.people.find(x => x.id === f.dataset.id); if (!pp) return; pp.resp = [...(pp.resp || []), v]; S.settings = st; schedule(); await saveSettings(st); return; }
   if (f.id === 'tform') {
     const title = f.querySelector('#t-title').value.trim(); if (!title) return;
-    const owner = f.querySelector('#t-owner').value, due = f.querySelector('#t-due').value, area = f.querySelector('#t-area').value;
+    const owner = f.querySelector('#t-owner').value, area = f.querySelector('#t-area').value, rp = f.querySelector('#t-repeat'), repeat = rp ? rp.value : '';
+    let due = f.querySelector('#t-due').value; if (repeat && !due) due = todayStr();
     f.querySelector('#t-title').value = ''; f.querySelector('#t-due').value = ''; f.querySelectorAll('.tqd').forEach(b => b.setAttribute('aria-pressed', 'false'));
-    await write(() => S.db.collection('tasks').doc(uid()).set({ title, owner, due, area, done: false, createdAt: Date.now() }), 'Task added');
+    await write(() => S.db.collection('tasks').doc(uid()).set({ title, owner, due, area, repeat, done: false, createdAt: Date.now() }), 'Added');
     return;
   }
   if (f.dataset.add) {
@@ -2890,13 +3434,15 @@ document.addEventListener('input', e => { if (e.target.id === 'box-q') { clearTi
 
 function route() {
   const h = (location.hash || '').slice(1);
-  const alias = { groceries: 'meals', lists: 'tasks', today: 'calendar', week: 'calendar' };
+  const alias = { groceries: 'pit', lists: 'pit', tasks: 'pit', meals: 'road', family: 'crew', today: 'calendar', week: 'calendar' };
   if (h === 'today') { S.calMode = 'day'; S.day = todayStr(); S.weekStart = mondayOf(S.day); }
   if (h === 'week') S.calMode = 'week';
-  S.view = ['calendar','meals','tasks','family','kitchen'].includes(alias[h] || h) ? (alias[h] || h) : 'calendar';
+  if (h === 'family') S.sub.crew = 'setup';
+  if (h === 'groceries') S.sub.pit = 'groceries';
+  S.view = ['dash','calendar','pit','crew','road','notes','kitchen'].includes(alias[h] || h) ? (alias[h] || h) : 'dash';
   if (S.view !== 'kitchen' && !document.querySelector('.cooking')) keepAwake(false);
   if (S.view === 'kitchen' && loadLocal('fp.kwake', false)) keepAwake(true);
-  if (S.view === 'family' && S.mcp && S.gState === 'on' && !S.gCals) loadCalendars();
+  if (S.view === 'crew' && S.mcp && S.gState === 'on' && !S.gCals) loadCalendars();
   schedule();
 }
 window.addEventListener('hashchange', route);
@@ -2951,6 +3497,9 @@ setInterval(() => { if (todayStr() !== lastDay) { const was = lastDay; lastDay =
     setTimeout(() => maybeAutoBackup(false), 4000);
     db.doc('family/grocerymemo').onSnapshot(s => { const d = s.exists ? s.data() : null; S.memo = (d && d.items) || {}; schedule(); }, err);
     db.collection('trips').onSnapshot(s => { S.trips = s.docs.map(d => ({ id: d.id, ...d.data() })); schedule(); }, err);
+    db.collection('dinners').onSnapshot(s => { S.dinners = s.docs.map(d => ({ id: d.id, ...d.data() })); schedule(); }, err);
+    db.collection('guests').onSnapshot(s => { S.guests = s.docs.map(d => ({ id: d.id, ...d.data() })); schedule(); }, err);
+    db.collection('notes').onSnapshot(s => { S.notes = s.docs.map(d => ({ id: d.id, ...d.data() })); schedule(); }, err);
     db.collection('checklists').onSnapshot(s => { S.lists = s.docs.map(d => ({ id: d.id, ...d.data() })); schedule(); }, err);
     db.doc('family/pantry').onSnapshot(s => { const d = s.exists ? s.data() : null; S.pantry = (d && Array.isArray(d.items)) ? d.items : []; schedule(); }, err);
     db.collection('recipes').onSnapshot(s => { S.recipes = s.docs.map(d => ({ id: d.id, ...d.data() })); schedule(); }, err);

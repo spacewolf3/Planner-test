@@ -1,10 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" rx="112" fill="#9ccbea"/>
-  <clipPath id="c"><rect width="512" height="512" rx="112"/></clipPath>
-  <g clip-path="url(#c)">
-    <polygon points="-40,420 560,140 560,250 -40,530" fill="#f26b1d"/>
-    <polygon points="-40,548 560,268 560,292 -40,572" fill="#0f3557"/>
-  </g>
-  <circle cx="256" cy="246" r="150" fill="#ffffff" stroke="#0f3557" stroke-width="16"/>
-  <text x="256" y="292" text-anchor="middle" font-family="Archivo, 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="132" fill="#0c1a2b" textLength="214" lengthAdjust="spacingAndGlyphs">ZW</text>
+  <rect width="512" height="512" rx="112" fill="#1f3d2b"/>
+  <circle cx="256" cy="256" r="178" fill="#a8864f"/>
+  <circle cx="256" cy="256" r="150" fill="#1f3d2b" stroke="#f2e8d3" stroke-width="6"/>
+  <path d="M120 300h272" stroke="#cfb27a" stroke-width="4"/>
+  <text x="256" y="268" text-anchor="middle" font-family="'Instrument Serif', Georgia, serif" font-size="150" fill="#f2e8d3">FC</text>
+  <text x="256" y="356" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="40" fill="#cfb27a">2026</text>
 </svg>

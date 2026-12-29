@@ -1,4 +1,6 @@
-# Zhang-Wolfe Family Planner
+# The Family Club
+
+Est. 2026 · Your household, in motion. The family planner, styled like a vintage motoring club: racing green, cognac leather, parchment, espresso and pepita, with houndstooth texture, an editorial serif and a technical monospace.
 
 A shared planner for both parents: who has the kids, what's on the calendar, what's for dinner and what needs buying. Runs as a claude.ai artifact, from a phone, tablet or computer.
 
@@ -6,12 +8,16 @@ A shared planner for both parents: who has the kids, what's on the calendar, wha
 
 | Tab | What it's for |
 | --- | --- |
-| **Calendar** | Opens on today: who has each child (tap to change), school day and office pills, the day's events, dinner and anything due, and a look at the next day. A strip of the week's days sits on top; tap a day, use ‹ ›, or swipe on a phone. **Week** opens out to all seven days with weather, trip bars, care, events, tasks and dinner; tap a day's name to go back to it. **✈ Trip** is in the Week view. Quick add sits at the top. |
-| **Tasks** | The family's to-dos in one place: each has an owner, a due date, an area (Home, Kids, School, Health, Money & admin, Gifts & social, Errands, Car & travel), notes and an optional repeat. Grouped as Overdue, Today, This week, Later and Someday. Cards at the top show how many open tasks each person owns, with overdue counts; tap one to see just theirs. Reusable checklists sit below. |
-| **Meals** | A light weekly meal plan with quick picks (leftovers, eating out, dinner at someone's place) and a list of meal ideas to slot in. |
-| **Setup** | Kids, who can cover care, school and office days, care blocks, the usual weekly schedule, meals to plan, calendars, weather, kitchen display and backups. |
+| **Dashboard** | This week as an editorial calendar (one row per day: events, dinner, what's due, trips, care gaps), family priorities on a leather card, care still to cover, the next dinner and what's coming up after this week. |
+| **Calendar** | One day with a week strip on top that opens out to the full week. Care per child, school and office pills, events, dinner and tasks. **✈ Trip** is in the Week view. |
+| **Pit Board** | Tasks (owner, due date, area, repeat, ★ family priority; grouped Overdue / Today / This week / Later / Someday, with each person's load at the top), Errands, Groceries (the shared grocery list) and Maintenance (repeating house jobs; the full house history stays in the House Book). |
+| **Crew** | A card per grown-up with this week's care, open tasks and standing responsibilities; tap one for their week day by day. The kids with today's care and gaps. **Settings** holds everything that used to be Setup. |
+| **Roadbook** | Dinners & reservations (hosting, going out, at someone's place: guests, time, restaurant and confirmation, menu, a getting-ready checklist, notes), trips as tickets with their own packing lists, and reusable packing lists. |
+| **Notes** | Things to remember, shared lists, recipes (the meal ideas box) and guests (what they love, what to avoid, and what you served them last time). |
 
-Old links still work: #today and #week open the Calendar, #lists opens Tasks.
+Old links still work: #today and #week open the Calendar, #lists and #tasks open the Pit Board, #meals opens the Roadbook and #family opens Crew settings.
+
+The weekly meal grid is gone; anything saved in it still shows as that day's dinner.
 
 On phones the tabs sit along the bottom of the screen.
 
