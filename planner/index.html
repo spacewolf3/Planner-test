@@ -857,6 +857,9 @@ body.is-dragging [data-drop] { transition: background .12s, box-shadow .12s; }
 .sv-clock span:first-child { font-family: var(--font-display); font-size: 5rem; line-height: 1; }
 .sv-clock span:last-child { font-family: var(--font-mono); font-size: 1rem; }
 @media (prefers-reduced-motion: reduce) { #saver .sv { transition: none; } .avatar { transition: none; } }
+.kidc .cc-badge { background: var(--parchment); color: var(--c); }
+.crewcard .gapn { color: #ffb4a8; }
+.tag.gapt { background: color-mix(in srgb, var(--gap) 12%, var(--surface)); color: var(--gap); border: 1px dashed var(--gap); }
 </style>
 
 <header class="top">
@@ -2376,9 +2379,17 @@ function personWeek(pid, ws) {
     out.push({ ds, care, evs, office: (settings().office[pid] || []).length ? inOffice(pid, ds) : null, due: S.tasks.filter(x => !x.done && x.owner === pid && x.due === ds) }); }
   return out;
 }
+function kidWeek(k, ws) {
+  const t = todayStr(), out = [];
+  for (let i = 0; i < 7; i++) { const ds = addDays(ws, i);
+    const care = blocksFor(k, ds).map(b => ({ b, o: ownerOf(k.id, b.key, ds) })).filter(x => x.o.v !== 'na').map(({ b, o }) => { const gap = !isCovered(o.v);
+      return { label: b.label, who: gap ? 'Nobody yet' : o.v === 'trip' ? (o.trip ? tripName(o.trip) : 'Trip') : ownerLabel(o.v), gap: gap && ds >= t }; });
+    out.push({ ds, care, evs: itemsOn(ds).filter(it => whoIds(it).includes(k.id)), school: isSchool(ds) && k.school !== false }); }
+  return out;
+}
 function renderCrew() {
   const st = settings(), t = todayStr(), ws = mondayOf(t);
-  const sel = S.crewSel || (st.people[0] && st.people[0].id) || '';
+  const sel = (S.crewSel && (person(S.crewSel) || kid(S.crewSel))) ? S.crewSel : (st.people[0] && st.people[0].id) || (st.kids[0] && st.kids[0].id) || '';
   const open = S.tasks.filter(x => !x.done);
   const tab = subOf('crew', 'crew');
   if (tab === 'setup') return `${pageHead('Household', 'Settings', 'Who\'s in the family, care, calendars and backups.')}${subnav('crew', [{ k: 'crew', l: 'Family' }, { k: 'setup', l: 'Settings' }])}${renderFamily()}`;
@@ -2388,13 +2399,26 @@ function renderCrew() {
       <span class="cc-stats"><span><b class="tnum">${blocks}</b> care</span><span><b class="tnum">${mine.length}</b> tasks</span><span><b class="tnum">${(p.resp || []).length}</b> duties</span></span>
       ${(st.office[p.id] || []).length ? `<span class="cc-sub">In office ${esc(st.office[p.id].map(d => DOW[d]).join(', '))}</span>` : ''}
     </button>`; }).join('');
-  const kidsHtml = st.kids.map(k => { const g = [...Array(7)].reduce((n, _, i) => { const ds = addDays(ws, i); return n + (ds >= t ? blocksFor(k, ds).filter(b => !isCovered(ownerOf(k.id, b.key, ds).v)).length : 0); }, 0);
-    return `<div class="kidcard" style="--c:${colorVar(k.color)}"><span class="cc-badge">${esc((k.name || '?').slice(0, 1))}</span><span><b>${esc(k.name)}</b><span class="small muted">${k.school === false ? 'Not in school' : 'In school'} · today: ${kidSummary(k, t)}</span></span>${g ? `<span class="chip" style="--c:var(--gap)">${g} gap${g === 1 ? '' : 's'}</span>` : '<span class="chip ok">Covered</span>'}</div>`; }).join('');
-  const p = person(sel);
+  const kidCards = st.kids.map(k => { const kw = kidWeek(k, ws); const evN = kw.reduce((n, d) => n + d.evs.length, 0), gapN = kw.reduce((n, d) => n + d.care.filter(c => c.gap).length, 0);
+    return `<button class="crewcard leather kidc${sel === k.id ? ' on' : ''}" style="--c:${colorVar(k.color)}" data-act="crew" data-id="${esc(k.id)}" aria-pressed="${sel === k.id}">
+      <span class="cc-top"><span class="cc-badge">${esc((k.name || '?').slice(0, 1))}</span><span class="cc-name">${esc(k.name)}</span></span>
+      <span class="cc-stats"><span><b class="tnum">${evN}</b> events</span><span><b class="tnum${gapN ? ' gapn' : ''}">${gapN}</b> gaps</span></span>
+      <span class="cc-sub">${k.school === false ? 'Not in school yet' : 'In school'}</span>
+    </button>`; }).join('');
+  const p = person(sel), kd = kid(sel);
   const wk = p ? personWeek(p.id, ws) : [];
+  const kidPanel = kd ? (() => { const kw = kidWeek(kd, ws); const soon = []; for (let i = 0; i < 30 && soon.length < 6; i++) { const ds = addDays(t, i); for (const it of itemsOn(ds)) if (whoIds(it).includes(kd.id) && soon.length < 6) soon.push({ ds, it }); }
+    return `<div class="two">
+    <section class="panel" aria-labelledby="h-kw"><div class="panel-head"><h2 id="h-kw">${esc(kd.name)}'s week</h2><span class="pno">Week of ${esc(shortDate(ws))}</span></div>
+      <ol class="pweek">${kw.map(d => `<li class="${d.ds === t ? 'today' : ''}"><button class="pw-d" data-act="cday" data-ds="${d.ds}"><span class="tnum">${esc(DOW[dowOf(d.ds)])} ${parseYmd(d.ds).getDate()}</span></button><span class="pw-b">${d.school ? '<span class="tag">School</span>' : ''}${d.care.map(c => `<span class="tag ${c.gap ? 'gapt' : 'care'}">${esc(c.label)}: ${esc(c.who)}</span>`).join('')}${d.evs.map(it => `<span class="tag">${it.allDay ? '' : esc(fmtTime(it.start)) + ' '}${esc(it.title)}</span>`).join('')}${!d.care.length && !d.evs.length && !d.school ? '<span class="muted">Free</span>' : ''}</span></li>`).join('')}</ol>
+    </section>
+    <section class="panel" aria-labelledby="h-ks"><div class="panel-head"><h2 id="h-ks">Coming up</h2><a href="#calendar" class="small">Calendar ›</a></div>
+      <p class="small muted" style="margin:0 0 8px">${kd.school === false ? 'Not in school yet' : 'In school'} · today: ${kidSummary(kd, t)}</p>
+      ${soon.length ? `<div class="evlist">${soon.map(x => evItem({ ...x.it, ds: x.ds })).join('')}</div>` : `<p class="empty">Nothing on ${esc(kd.name)}'s calendar in the next month. Tick ${esc(kd.name)} under "For" on an event to see it here.</p>`}
+    </section></div>`; })() : '';
   return `${pageHead('Household', 'The family', 'Who covers what this week, and who owns which jobs.')}
   ${subnav('crew', [{ k: 'crew', l: 'Family' }, { k: 'setup', l: 'Settings' }])}
-  ${st.people.length ? `<div class="crewgrid">${cards}</div>` : `<section class="panel"><p class="empty">Add the grown-ups in <button class="textlink" data-act="sub" data-key="crew" data-v="setup">Settings</button>.</p></section>`}
+  ${st.people.length || st.kids.length ? `<div class="crewgrid">${cards}${kidCards}</div>` : `<section class="panel"><p class="empty">Add the grown-ups in <button class="textlink" data-act="sub" data-key="crew" data-v="setup">Settings</button>.</p></section>`}
   ${p ? `<div class="two">
     <section class="panel" aria-labelledby="h-pw"><div class="panel-head"><h2 id="h-pw">${esc(p.name)}'s week</h2><span class="pno">Week of ${esc(shortDate(ws))}</span></div>
       <ol class="pweek">${wk.map(d => `<li class="${d.ds === t ? 'today' : ''}"><button class="pw-d" data-act="cday" data-ds="${d.ds}"><span class="tnum">${esc(DOW[dowOf(d.ds)])} ${parseYmd(d.ds).getDate()}</span></button><span class="pw-b">${d.office === true ? '<span class="tag">Office</span>' : ''}${d.care.map(c => `<span class="tag care">${esc(c)}</span>`).join('')}${d.evs.map(e => `<span class="tag">${esc(e.allDay ? '' : fmtTime(e.start) + ' ')}${esc(e.title)}</span>`).join('')}${d.due.map(x => `<span class="tag due">Due: ${esc(x.title)}</span>`).join('')}${!d.care.length && !d.evs.length && !d.due.length && d.office !== true ? '<span class="muted small">Free</span>' : ''}</span></li>`).join('')}</ol>
@@ -2405,8 +2429,7 @@ function renderCrew() {
       <form class="addrow" id="respform" data-id="${esc(p.id)}" style="margin-top:10px"><input type="text" id="resp-in" placeholder="Add a responsibility" aria-label="New responsibility"><button class="btn" type="submit">Add</button></form>
       <h3 class="eyebrow group-h">Open tasks</h3>
       ${open.filter(x => x.owner === p.id).length ? `<ul class="checklist">${open.filter(x => x.owner === p.id).sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999')).slice(0, 8).map(taskLi).join('')}</ul>` : '<p class="empty">Nothing assigned.</p>'}
-    </section></div>` : ''}
-  ${st.kids.length ? `<section class="panel" aria-labelledby="h-kids"><div class="panel-head"><h2 id="h-kids">The kids</h2><a href="#calendar" class="small">Calendar ›</a></div><div class="kidcards">${kidsHtml}</div></section>` : ''}`;
+    </section></div>` : kidPanel}`;
 }
 
 // ---------- Plans: trips, dinners, packing lists ----------
