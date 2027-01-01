@@ -860,6 +860,12 @@ body.is-dragging [data-drop] { transition: background .12s, box-shadow .12s; }
 .kidc .cc-badge { background: var(--parchment); color: var(--c); }
 .crewcard .gapn { color: #ffb4a8; }
 .tag.gapt { background: color-mix(in srgb, var(--gap) 12%, var(--surface)); color: var(--gap); border: 1px dashed var(--gap); }
+.crewgrid { grid-auto-flow: row dense; }
+.crewdetail { grid-column: 1 / -1; animation: cdopen .18s ease-out; }
+.crewdetail .two { margin: 0; }
+.crewcard.on { transform: translateY(2px); }
+@keyframes cdopen { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .crewdetail { animation: none; } }
 </style>
 
 <header class="top">
@@ -2389,22 +2395,22 @@ function kidWeek(k, ws) {
 }
 function renderCrew() {
   const st = settings(), t = todayStr(), ws = mondayOf(t);
-  const sel = (S.crewSel && (person(S.crewSel) || kid(S.crewSel))) ? S.crewSel : (st.people[0] && st.people[0].id) || (st.kids[0] && st.kids[0].id) || '';
+  const sel = (S.crewSel && (person(S.crewSel) || kid(S.crewSel))) ? S.crewSel : '';
   const open = S.tasks.filter(x => !x.done);
   const tab = subOf('crew', 'crew');
   if (tab === 'setup') return `${pageHead('Household', 'Settings', 'Who\'s in the family, care, calendars and backups.')}${subnav('crew', [{ k: 'crew', l: 'Family' }, { k: 'setup', l: 'Settings' }])}${renderFamily()}`;
-  const cards = st.people.map(p => { const mine = open.filter(x => x.owner === p.id); const wk = personWeek(p.id, ws); const blocks = wk.reduce((n, d) => n + d.care.length, 0);
+  const cardList = st.people.map(p => { const mine = open.filter(x => x.owner === p.id); const wk = personWeek(p.id, ws); const blocks = wk.reduce((n, d) => n + d.care.length, 0);
     return `<button class="crewcard leather${sel === p.id ? ' on' : ''}" style="--c:${colorVar(p.color)}" data-act="crew" data-id="${esc(p.id)}" aria-pressed="${sel === p.id}">
       <span class="cc-top"><span class="cc-badge">${esc((p.name || '?').slice(0, 1))}</span><span class="cc-name">${esc(p.name)}</span></span>
       <span class="cc-stats"><span><b class="tnum">${blocks}</b> care</span><span><b class="tnum">${mine.length}</b> tasks</span><span><b class="tnum">${(p.resp || []).length}</b> duties</span></span>
       ${(st.office[p.id] || []).length ? `<span class="cc-sub">In office ${esc(st.office[p.id].map(d => DOW[d]).join(', '))}</span>` : ''}
-    </button>`; }).join('');
-  const kidCards = st.kids.map(k => { const kw = kidWeek(k, ws); const evN = kw.reduce((n, d) => n + d.evs.length, 0), gapN = kw.reduce((n, d) => n + d.care.filter(c => c.gap).length, 0);
+    </button>`; });
+  const kidList = st.kids.map(k => { const kw = kidWeek(k, ws); const evN = kw.reduce((n, d) => n + d.evs.length, 0), gapN = kw.reduce((n, d) => n + d.care.filter(c => c.gap).length, 0);
     return `<button class="crewcard leather kidc${sel === k.id ? ' on' : ''}" style="--c:${colorVar(k.color)}" data-act="crew" data-id="${esc(k.id)}" aria-pressed="${sel === k.id}">
       <span class="cc-top"><span class="cc-badge">${esc((k.name || '?').slice(0, 1))}</span><span class="cc-name">${esc(k.name)}</span></span>
       <span class="cc-stats"><span><b class="tnum">${evN}</b> events</span><span><b class="tnum${gapN ? ' gapn' : ''}">${gapN}</b> gaps</span></span>
       <span class="cc-sub">${k.school === false ? 'Not in school yet' : 'In school'}</span>
-    </button>`; }).join('');
+    </button>`; });
   const p = person(sel), kd = kid(sel);
   const wk = p ? personWeek(p.id, ws) : [];
   const kidPanel = kd ? (() => { const kw = kidWeek(kd, ws); const soon = []; for (let i = 0; i < 30 && soon.length < 6; i++) { const ds = addDays(t, i); for (const it of itemsOn(ds)) if (whoIds(it).includes(kd.id) && soon.length < 6) soon.push({ ds, it }); }
@@ -2416,10 +2422,7 @@ function renderCrew() {
       <p class="small muted" style="margin:0 0 8px">${kd.school === false ? 'Not in school yet' : 'In school'} · today: ${kidSummary(kd, t)}</p>
       ${soon.length ? `<div class="evlist">${soon.map(x => evItem({ ...x.it, ds: x.ds })).join('')}</div>` : `<p class="empty">Nothing on ${esc(kd.name)}'s calendar in the next month. Tick ${esc(kd.name)} under "For" on an event to see it here.</p>`}
     </section></div>`; })() : '';
-  return `${pageHead('Household', 'The family', 'Who covers what this week, and who owns which jobs.')}
-  ${subnav('crew', [{ k: 'crew', l: 'Family' }, { k: 'setup', l: 'Settings' }])}
-  ${st.people.length || st.kids.length ? `<div class="crewgrid">${cards}${kidCards}</div>` : `<section class="panel"><p class="empty">Add the grown-ups in <button class="textlink" data-act="sub" data-key="crew" data-v="setup">Settings</button>.</p></section>`}
-  ${p ? `<div class="two">
+  const detail = `${p ? `<div class="two">
     <section class="panel" aria-labelledby="h-pw"><div class="panel-head"><h2 id="h-pw">${esc(p.name)}'s week</h2><span class="pno">Week of ${esc(shortDate(ws))}</span></div>
       <ol class="pweek">${wk.map(d => `<li class="${d.ds === t ? 'today' : ''}"><button class="pw-d" data-act="cday" data-ds="${d.ds}"><span class="tnum">${esc(DOW[dowOf(d.ds)])} ${parseYmd(d.ds).getDate()}</span></button><span class="pw-b">${d.office === true ? '<span class="tag">Office</span>' : ''}${d.care.map(c => `<span class="tag care">${esc(c)}</span>`).join('')}${d.evs.map(e => `<span class="tag">${esc(e.allDay ? '' : fmtTime(e.start) + ' ')}${esc(e.title)}</span>`).join('')}${d.due.map(x => `<span class="tag due">Due: ${esc(x.title)}</span>`).join('')}${!d.care.length && !d.evs.length && !d.due.length && d.office !== true ? '<span class="muted small">Free</span>' : ''}</span></li>`).join('')}</ol>
     </section>
@@ -2430,6 +2433,10 @@ function renderCrew() {
       <h3 class="eyebrow group-h">Open tasks</h3>
       ${open.filter(x => x.owner === p.id).length ? `<ul class="checklist">${open.filter(x => x.owner === p.id).sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999')).slice(0, 8).map(taskLi).join('')}</ul>` : '<p class="empty">Nothing assigned.</p>'}
     </section></div>` : kidPanel}`;
+  return `${pageHead('Household', 'The family', 'Tap anyone for their week, jobs and what\'s coming up.')}
+  ${subnav('crew', [{ k: 'crew', l: 'Family' }, { k: 'setup', l: 'Settings' }])}
+  ${st.people.length || st.kids.length ? `<div class="crewgrid">${[...st.people, ...st.kids].map((m, i) => [...cardList, ...kidList][i] + (m.id === sel ? `<div class="crewdetail">${detail}</div>` : '')).join('')}</div>` : `<section class="panel"><p class="empty">Add the grown-ups in <button class="textlink" data-act="sub" data-key="crew" data-v="setup">Settings</button>.</p></section>`}
+`;
 }
 
 // ---------- Plans: trips, dinners, packing lists ----------
@@ -3578,7 +3585,7 @@ document.addEventListener('click', async e => {
   if (a === 'dinner') { const d = (S.dinners || []).find(x => x.id === t.dataset.id); if (d && guard()) dinnerSheet(d); return; }
   if (a === 'guest') { if (guard()) guestSheet(t.dataset.id ? guestById(t.dataset.id) : null); return; }
   if (a === 'note') { if (guard()) noteSheet(t.dataset.id ? (S.notes || []).find(x => x.id === t.dataset.id) : null); return; }
-  if (a === 'crew') { S.crewSel = t.dataset.id; schedule(); return; }
+  if (a === 'crew') { S.crewSel = S.crewSel === t.dataset.id ? '' : t.dataset.id; schedule(); return; }
   if (a === 'tprio') { const x = S.tasks.find(y => y.id === t.dataset.id); if (x && guard()) await write(() => S.db.doc('tasks/' + x.id).update({ priority: !x.priority }), x.priority ? '' : 'Marked a family priority'); return; }
   if (a === 'resprm') { const st = JSON.parse(JSON.stringify(settings())); const p = st.people.find(x => x.id === t.dataset.id); if (!p || !guard()) return; p.resp = (p.resp || []).filter((_, i) => i !== Number(t.dataset.i)); S.settings = st; schedule(); await saveSettings(st); return; }
   if (a === 'trippack') { const tr = (S.trips || []).find(x => x.id === t.dataset.id); if (!tr || !guard()) return; await newList(`Packing: ${tripName(tr)}`, STARTERS.Travel, { kind: 'pack', tripId: tr.id }); S.sub = { ...S.sub, road: 'packing' }; saveLocal('fp.sub', S.sub); schedule(); return; }
